@@ -1,7 +1,7 @@
 {
   "name": "mansour-maintenance",
   "version": "1.0.0",
-  "description": "Maintenance Management module – Mansour Holding Group platform",
+  "description": "Maintenance Management module \u2013 Mansour Holding Group platform",
   "type": "module",
   "private": true,
   "engines": {
@@ -11,7 +11,8 @@
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
     "seed": "node --disable-warning=ExperimentalWarning server/db/seed.js",
     "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
-    "check:i18n": "node scripts/check-i18n.js"
+    "check:i18n": "node scripts/check-i18n.js",
+    "fresh": "node --disable-warning=ExperimentalWarning server/db/fresh.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0"

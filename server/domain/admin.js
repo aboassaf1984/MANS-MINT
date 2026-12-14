@@ -3,7 +3,7 @@ import { badRequest, conflict, str, int, oneOf } from '../lib/http.js';
 import { audit } from '../lib/audit.js';
 import { getAllSettings, setSettings } from '../lib/settings.js';
 import { hashPassword } from '../lib/auth.js';
-import { nowIso } from '../lib/time.js';
+import { nowIso, isHM } from '../lib/time.js';
 import { toHalalas, toSar } from '../lib/money.js';
 import { mustGet, names } from './common.js';
 
@@ -86,6 +86,7 @@ export function listUsers(ctx) {
       roles: db.all('SELECT id, role_code, scope_type, scope_id FROM user_roles WHERE user_id = ?', u.id),
       teams: db.all('SELECT team_id FROM team_members WHERE user_id = ?', u.id).map((t) => t.team_id),
       skills: db.all('SELECT skill_code, level FROM technician_skills WHERE user_id = ?', u.id),
+      shifts: db.all('SELECT weekday, start_time, end_time FROM technician_shifts WHERE user_id = ? ORDER BY weekday, start_time', u.id),
     }));
 }
 
@@ -123,6 +124,14 @@ export function saveUser(ctx, id, body = {}) {
     if (Array.isArray(body.teams)) {
       db.run('DELETE FROM team_members WHERE user_id = ?', uid);
       for (const t of body.teams) db.insert('team_members', { team_id: int(t, 'teams'), user_id: uid });
+    }
+    if (Array.isArray(body.shifts)) {
+      db.run('DELETE FROM technician_shifts WHERE user_id = ?', uid);
+      for (const sh of body.shifts) {
+        const weekday = int(sh.weekday, 'shifts', { min: 0, max: 6 });
+        if (!isHM(sh.start_time) || !isHM(sh.end_time)) throw badRequest('errors.invalid_time', { field: 'shifts' });
+        db.insert('technician_shifts', { user_id: uid, weekday, start_time: sh.start_time, end_time: sh.end_time });
+      }
     }
     if (Array.isArray(body.skills)) {
       db.run('DELETE FROM technician_skills WHERE user_id = ?', uid);

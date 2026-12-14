@@ -133,7 +133,7 @@
   "cr_number": "Commercial registration",
   "phone": "Phone",
   "email": "Email",
-  "categories": "Service categories",
+  "categories": "Kinds of work",
   "work_order_id": "Work order",
   "username": "Username",
   "full_name": "Full name",
@@ -174,7 +174,11 @@
   "helper_ids": "Helpers",
   "until": "Until",
   "availability": "Availability",
-  "note": "Note"
+  "note": "Note",
+  "city": "City",
+  "branch_ids": "Sites",
+  "base_branch_id": "Team base",
+  "shifts": "Working hours"
  },
  "req": {
   "new": "New request",
@@ -430,6 +434,11 @@
      "handed_over": "Asset handed over by project"
     }
    }
+  },
+  "team": {
+   "create": "Team created",
+   "update": "Team updated",
+   "coverage_update": "Team coverage changed"
   }
  },
  "entity": {
@@ -631,24 +640,60 @@
   "settings": "Business rules",
   "roles": "Roles & permissions",
   "users": "Users",
-  "sites": "Sites & access windows",
+  "sites": "Sites & branches",
   "roles_hint": "For each permission choose how far it reaches: everything, the scope given on the user's role (company / branch / team), only own records, or only assigned tasks. Enforced by the server on every request.",
   "role": "Role",
   "new_user": "New user",
   "password_keep": "Leave empty to keep the current password",
   "active": "Active",
-  "teams": "Teams",
+  "teams": "Maintenance teams",
   "skills": "Skills (level 1–5)",
   "add_role": "Grant role",
   "scope_type": "Scope type",
   "scope": "Scope",
-  "sites_hint": "Opening hours say when a site operates. Access windows, when set, are the only times maintenance may be scheduled there (e.g. malls after closing).",
+  "sites_hint": "Add the company sites. Opening hours say when a site operates; access windows, if set, are the only times maintenance may be scheduled there (e.g. malls after closing).",
   "hours": "Opening hours",
   "access_windows": "Maintenance access windows",
   "always_open": "Open 24/7",
   "hours_hint": "An end time earlier than the start means the window crosses midnight.",
   "access_hint": "Leave empty if maintenance may happen during opening hours.",
-  "add_window": "Add window"
+  "add_window": "Add window",
+  "new_site": "New site",
+  "no_sites": "No sites yet. Start by adding the first one.",
+  "areas": "Areas in the site",
+  "areas_hint": "e.g. first floor, kitchen, electrical room. Requesters pick one to say where the problem is.",
+  "areas_after_save": "After saving, a \"General area\" is added automatically; open the site again to add more areas.",
+  "add_area": "Add area",
+  "area_saved": "Area saved",
+  "area_example": "e.g. First floor",
+  "code_hint": "Short English code, must be unique",
+  "optional_copy": "Optional – the Arabic name is used if empty",
+  "use_my_location": "Use my location",
+  "location_failed": "Could not get your location. Allow location access or type the coordinates.",
+  "preset_sun_thu": "Sun–Thu 8am–5pm",
+  "preset_every_day": "Every day 10am–11pm",
+  "preset_mall_nights": "Nights after mall closing 00:30–07:30",
+  "from": "From",
+  "to": "To",
+  "new_team": "New team",
+  "no_teams": "No teams yet. Add one, then add technicians to it under Users.",
+  "teams_hint": "A team receives requests for the sites and kinds of work it covers. Example: the HVAC team covers all sites for air conditioning only.",
+  "team_example": "e.g. HVAC team",
+  "team_leader": "Team leader",
+  "no_leader": "None – add one under Users",
+  "members": "Members",
+  "covers_sites": "Sites covered",
+  "covers_work": "Kinds of work",
+  "all_work": "All kinds of work",
+  "pick_work": "Pick at least one kind of work, or \"All kinds of work\"",
+  "select_all": "Select all",
+  "base_site": "Team base",
+  "base_site_hint": "Where technicians usually start from (for travel times)",
+  "team_members_hint": "To add a technician: open Users, open the technician and tick the team. To set the leader: give them the \"Team leader\" role for this team.",
+  "shifts": "Working hours (technicians)",
+  "shifts_hint": "Technicians only. A technician is only scheduled in these hours. Leave empty for other users.",
+  "preset_day_shift": "Day shift: Sun–Thu 07:30–16:30",
+  "preset_night_shift": "Night shift: Sat–Thu 22:00–07:00"
  },
  "settings_group": {
   "approval": "Approvals",
@@ -1082,5 +1127,11 @@
   "urgency_today": "Today",
   "urgency_this_week": "This week",
   "urgency_can_wait": "Can wait"
+ },
+ "location_kind": {
+  "area": "Area",
+  "floor": "Floor",
+  "room": "Room",
+  "zone": "Zone"
  }
 }

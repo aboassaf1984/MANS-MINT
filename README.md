@@ -42,6 +42,15 @@ npm test
 npm run check:i18n
 ```
 
+## Clean start (your real data)
+
+When you are ready to stop using the demo data, double-click `clean-start-windows.bat` (Windows) or `clean-start-mac.command` (Mac), or run `ADMIN_PASSWORD=... npm run fresh`. It:
+1. stops the system if it is running;
+2. copies the current `data` folder to `data-backup-<date>`, so nothing is lost;
+3. creates an empty system with the company, the built-in roles, skills and work categories, and one `admin` account with the password you choose.
+
+Then, under **Administration**: add the sites (each gets a "General area"; add more areas such as floors), the maintenance teams (which sites and which kinds of work each covers), and the users. When you add a user you pick their role; a requester is linked to a site and a team leader to a team. For technicians, tick their team, set their skills and use the day or night shift button for their working hours.
+
 ## Configuration
 
 Business rules are stored in the database and edited by an administrator under **Settings**, not in env vars. These include the approval thresholds (Finance > 5,000 SAR, Projects Manager > 25,000 SAR), overrun tolerance, SLA hours per priority, VAT, labour rate, the photo-on-completion rule, attendance geofence and grace period, and scheduler weights. Every change is audited.

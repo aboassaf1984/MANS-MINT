@@ -156,6 +156,7 @@ export function listBranchesAdmin(ctx) {
     ...b, name: names(b),
     hours: db.all('SELECT weekday, start_time, end_time FROM site_hours WHERE branch_id = ? ORDER BY weekday, start_time', b.id),
     access_windows: db.all('SELECT weekday, start_time, end_time, note FROM site_access_windows WHERE branch_id = ? ORDER BY weekday, start_time', b.id),
+    locations: db.all('SELECT * FROM locations WHERE branch_id = ? ORDER BY code', b.id).map((l) => ({ ...l, name: names(l) })),
   }));
 }
 
@@ -193,8 +194,20 @@ export function saveBranch(ctx, id, body = {}) {
       db.update('branches', id, row);
       audit(db, ctx, 'branch.update', 'branch', id, before, row);
     } else {
+      const others = db.all('SELECT id FROM branches WHERE active = 1').map((r) => r.id);
       bid = db.insert('branches', row);
       audit(db, ctx, 'branch.create', 'branch', bid, null, row);
+      // Every site starts with a general area, so requests can be raised before areas are defined.
+      db.insert('locations', { branch_id: bid, code: 'GEN', name_ar: 'الموقع العام', name_en: 'General area', name_ur: 'عمومی جگہ', kind: 'area' });
+      // A team that already covers every site also covers the new one, with the same categories.
+      if (others.length) {
+        for (const t of db.all('SELECT id FROM teams WHERE active = 1')) {
+          const covered = new Set(db.all('SELECT DISTINCT branch_id FROM team_coverage WHERE team_id = ?', t.id).map((r) => r.branch_id));
+          if (!others.every((b) => covered.has(b))) continue;
+          const cats = db.all('SELECT category_code FROM team_coverage WHERE team_id = ? AND branch_id = ?', t.id, others[0]);
+          for (const c of cats) db.insert('team_coverage', { team_id: t.id, branch_id: bid, category_code: c.category_code });
+        }
+      }
     }
     if (hours) {
       db.run('DELETE FROM site_hours WHERE branch_id = ?', bid);
@@ -257,5 +270,71 @@ export function saveMaterial(ctx, id, body = {}) {
     const mid = db.insert('materials', row);
     audit(db, ctx, 'material.create', 'material', mid, null, row);
     return { id: mid };
+  });
+}
+
+// ───────────── Teams ─────────────
+
+export function listTeamsAdmin(ctx) {
+  const { db, user } = ctx;
+  authorize(user, 'masterdata.manage');
+  return db.all('SELECT * FROM teams ORDER BY code').map((t) => {
+    const cov = db.all('SELECT branch_id, category_code FROM team_coverage WHERE team_id = ?', t.id);
+    const cats = [...new Set(cov.map((c) => c.category_code))];
+    return {
+      ...t, name: names(t),
+      branch_ids: [...new Set(cov.map((c) => c.branch_id))],
+      // null = every category
+      categories: cats.includes(null) || !cats.length ? null : cats,
+      members: db.all(`SELECT u.id, u.full_name FROM team_members tm JOIN users u ON u.id = tm.user_id WHERE tm.team_id = ? AND u.active = 1 ORDER BY u.full_name`, t.id),
+      leaders: db.all(`SELECT u.id, u.full_name FROM user_roles ur JOIN users u ON u.id = ur.user_id
+          WHERE ur.role_code = 'team_leader' AND ur.scope_type = 'team' AND ur.scope_id = ? AND u.active = 1`, t.id),
+    };
+  });
+}
+
+export function saveTeam(ctx, id, body = {}) {
+  const { db, user } = ctx;
+  authorize(user, 'masterdata.manage');
+  const company = db.get('SELECT id FROM companies WHERE active = 1 ORDER BY id LIMIT 1');
+  const row = {
+    company_id: int(body.company_id ?? company?.id, 'company_id'),
+    code: str(body.code, 'code', { max: 40 }),
+    name_ar: str(body.name_ar, 'name_ar', { max: 200 }),
+    name_en: str(body.name_en || body.name_ar, 'name_en', { max: 200 }),
+    name_ur: str(body.name_ur, 'name_ur', { optional: true, max: 200 }),
+    base_branch_id: int(body.base_branch_id, 'base_branch_id', { optional: true }),
+    active: body.active === false ? 0 : 1,
+  };
+  const branchIds = Array.isArray(body.branch_ids) ? [...new Set(body.branch_ids.map((b) => int(b, 'branch_ids')))] : null;
+  let cats = body.categories;
+  if (cats !== undefined && cats !== null) {
+    if (!Array.isArray(cats)) throw badRequest('errors.invalid_value', { field: 'categories' });
+    cats = [...new Set(cats.map(String))];
+    const known = new Set(db.all('SELECT code FROM service_categories').map((c) => c.code));
+    if (cats.some((c) => !known.has(c))) throw badRequest('errors.invalid_value', { field: 'categories' });
+    if (!cats.length) cats = null;
+  }
+  return db.tx(() => {
+    const dup = db.get('SELECT id FROM teams WHERE code = ?', row.code);
+    if (dup && dup.id !== id) throw conflict('errors.duplicate_code', { field: 'code' });
+    for (const b of branchIds || []) mustGet(db, 'SELECT id FROM branches WHERE id = ?', b);
+    let tid = id;
+    if (id) {
+      const before = mustGet(db, 'SELECT * FROM teams WHERE id = ?', id);
+      db.update('teams', id, row);
+      audit(db, ctx, 'team.update', 'team', id, before, row);
+    } else {
+      tid = db.insert('teams', row);
+      audit(db, ctx, 'team.create', 'team', tid, null, row);
+    }
+    if (branchIds) {
+      db.run('DELETE FROM team_coverage WHERE team_id = ?', tid);
+      for (const b of branchIds) {
+        for (const c of cats || [null]) db.insert('team_coverage', { team_id: tid, branch_id: b, category_code: c });
+      }
+      audit(db, ctx, 'team.coverage_update', 'team', tid, null, { branch_ids: branchIds, categories: cats || null });
+    }
+    return { id: tid };
   });
 }

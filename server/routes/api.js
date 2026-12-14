@@ -133,6 +133,9 @@ export function buildRouter() {
   r.put('/api/admin/branches/:id', (ctx) => md.saveBranch(ctx, id(ctx), ctx.body));
   r.post('/api/admin/locations', (ctx) => md.saveLocation(ctx, null, ctx.body));
   r.put('/api/admin/locations/:id', (ctx) => md.saveLocation(ctx, id(ctx), ctx.body));
+  r.get('/api/admin/teams', (ctx) => md.listTeamsAdmin(ctx));
+  r.post('/api/admin/teams', (ctx) => md.saveTeam(ctx, null, ctx.body));
+  r.put('/api/admin/teams/:id', (ctx) => md.saveTeam(ctx, id(ctx), ctx.body));
   r.post('/api/admin/materials', (ctx) => md.saveMaterial(ctx, null, ctx.body));
   r.put('/api/admin/materials/:id', (ctx) => md.saveMaterial(ctx, id(ctx), ctx.body));
 
