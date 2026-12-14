@@ -1,0 +1,83 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { startApp, newRequestBody } from './helpers.js';
+
+let app;
+before(async () => { app = await startApp({ withActivity: true }); });
+after(async () => { await app.close(); });
+
+test('no token → 401 on every protected route', async () => {
+  for (const p of ['/api/requests', '/api/work-orders', '/api/me', '/api/admin/settings']) {
+    assert.equal((await app.call(null, 'GET', p)).status, 401, p);
+  }
+});
+
+test('requester: own branch only, enforced by the API', async () => {
+  const other = await app.call('req.redsea', 'POST', '/api/requests', newRequestBody(app.ids, { branch_id: app.ids.b.factory, asset_id: app.ids.a['factory.gen'] }));
+  assert.equal(other.status, 403);
+  const list = await app.call('req.redsea', 'GET', '/api/requests');
+  assert.ok(list.body.items.length > 0);
+  assert.ok(list.body.items.every((r) => r.branch_id === app.ids.b.redsea));
+  const factoryReq = app.db.get('SELECT id FROM requests WHERE branch_id = ?', app.ids.b.factory);
+  assert.equal((await app.call('req.redsea', 'GET', `/api/requests/${factoryReq.id}`)).status, 403);
+  const factoryWo = app.db.get('SELECT id FROM work_orders WHERE branch_id = ?', app.ids.b.factory);
+  assert.equal((await app.call('req.redsea', 'GET', `/api/work-orders/${factoryWo.id}`)).status, 403);
+  // Asset from another branch can't be attached to an own-branch request.
+  const mixed = await app.call('req.redsea', 'POST', '/api/requests', newRequestBody(app.ids, { asset_id: app.ids.a['factory.gen'] }));
+  assert.equal(mixed.status, 400);
+  assert.equal(mixed.body.error, 'errors.asset_not_in_branch');
+});
+
+test('company-scoped requester sees all branches of the company', async () => {
+  const r = await app.call('req.hq', 'GET', '/api/requests');
+  const branches = new Set(r.body.items.map((x) => x.branch_id));
+  assert.ok(branches.size > 1);
+});
+
+test('team leader acts only inside their team scope', async () => {
+  const elecReq = app.db.get(`SELECT id FROM requests WHERE team_id = ? AND status = 'submitted'`, app.ids.t.general)
+    ?? (await app.call('req.redsea', 'POST', '/api/requests', newRequestBody(app.ids, { category_code: 'doors', asset_id: app.ids.a['redsea.door'] }))).body;
+  const r = await app.call('tl.hvac', 'POST', `/api/requests/${elecReq.id}/approve`, { estimated_cost: 100 });
+  assert.equal(r.status, 403);
+  const list = await app.call('tl.hvac', 'GET', '/api/requests');
+  assert.ok(list.body.items.every((x) => x.team_id === app.ids.t.hvac));
+});
+
+test('technician sees only own tasks and cannot touch others', async () => {
+  const wo = app.db.get(`SELECT id FROM work_orders WHERE status = 'open' LIMIT 1`);
+  const a = await app.call('planner', 'POST', `/api/work-orders/${wo.id}/assign`, { technician_id: app.ids.u['tech.imran'], planned_start: new Date(Date.now() + 3600000).toISOString() });
+  assert.equal(a.status, 200, JSON.stringify(a.body));
+  const imran = await app.call('tech.imran', 'GET', '/api/work-orders');
+  assert.deepEqual(imran.body.items.map((x) => x.id), [wo.id]);
+  assert.equal((await app.call('tech.bilal', 'GET', `/api/work-orders/${wo.id}`)).status, 403);
+  const task = app.db.get(`SELECT id FROM tasks WHERE work_order_id = ? AND status = 'assigned'`, wo.id);
+  const sync = await app.call('tech.bilal', 'POST', '/api/sync', { ops: [{ op_id: 'op-bilal-0001', kind: 'task.accept', payload: { task_id: task.id } }] });
+  assert.equal(sync.body.results[0].status, 'rejected');
+  assert.equal(sync.body.results[0].error, 'errors.forbidden');
+  assert.equal((await app.call('tech.imran', 'POST', `/api/work-orders/${wo.id}/approve-completion`)).status, 403);
+  assert.equal((await app.call('tech.imran', 'GET', '/api/requests')).body.total, 0);
+});
+
+test('executive is read-only', async () => {
+  assert.equal((await app.call('exec', 'GET', '/api/dashboard')).status, 200);
+  assert.equal((await app.call('exec', 'POST', '/api/requests', newRequestBody(app.ids))).status, 403);
+  assert.equal((await app.call('exec', 'PUT', '/api/admin/settings', { 'finance.vat_pct': 10 })).status, 403);
+});
+
+test('permissions are configurable per role at runtime', async () => {
+  const roles = await app.call('admin', 'GET', '/api/admin/roles');
+  const requester = roles.body.roles.find((r) => r.code === 'requester');
+  const without = { ...requester.permissions }; delete without['request.create'];
+  assert.equal((await app.call('admin', 'PUT', '/api/admin/roles/requester/permissions', { permissions: without })).status, 200);
+  assert.equal((await app.call('req.redsea', 'POST', '/api/requests', newRequestBody(app.ids))).status, 403);
+  await app.call('admin', 'PUT', '/api/admin/roles/requester/permissions', { permissions: requester.permissions });
+  assert.equal((await app.call('req.redsea', 'POST', '/api/requests', newRequestBody(app.ids))).status, 201);
+  const guard = await app.call('admin', 'PUT', '/api/admin/roles/admin/permissions', { permissions: {} });
+  assert.equal(guard.body.error, 'errors.cannot_remove_admin_roles');
+});
+
+test('audit log is only for auditors', async () => {
+  assert.equal((await app.call('planner', 'GET', '/api/admin/audit')).status, 403);
+  const r = await app.call('admin', 'GET', '/api/admin/audit?entity_type=request');
+  assert.ok(r.body.items.length > 0);
+});

@@ -1,0 +1,949 @@
+{
+ "app": {
+  "title": "مینٹیننس مینجمنٹ",
+  "company": "منصور ہولڈنگ گروپ · جدہ"
+ },
+ "nav": {
+  "main": "مرکزی نیویگیشن",
+  "menu": "مینو",
+  "my_tasks": "میرے کام",
+  "dashboard": "ڈیش بورڈ",
+  "requests": "درخواستیں",
+  "approvals": "میری منظوری کے منتظر",
+  "work_orders": "ورک آرڈرز",
+  "schedule": "شیڈولنگ",
+  "assets": "اثاثے",
+  "procurement": "خریداری",
+  "admin": "انتظامیہ",
+  "audit": "آڈٹ لاگ",
+  "notifications": "اطلاعات"
+ },
+ "common": {
+  "close": "بند کریں",
+  "cancel": "منسوخ",
+  "confirm": "تصدیق",
+  "loading": "لوڈ ہو رہا ہے…",
+  "empty": "دکھانے کو کچھ نہیں",
+  "no_attachments": "کوئی منسلکہ نہیں",
+  "attachments": "تصاویر اور منسلکات",
+  "search": "تلاش",
+  "all_statuses": "تمام حالتیں",
+  "all_priorities": "تمام ترجیحات",
+  "all_branches": "تمام برانچیں",
+  "all_teams": "تمام ٹیمیں",
+  "choose": "منتخب کریں…",
+  "choose_optional": "منتخب کریں (اختیاری)",
+  "none": "کوئی نہیں",
+  "saved": "محفوظ ہو گیا",
+  "add": "شامل کریں",
+  "add_photo": "تصویر شامل کریں",
+  "edit": "ترمیم",
+  "save": "محفوظ کریں",
+  "remove": "ہٹائیں",
+  "back": "واپس",
+  "minutes": "{n} منٹ",
+  "language": "زبان",
+  "calendar": "کیلنڈر"
+ },
+ "calendar": {
+  "both": "عیسوی + ہجری",
+  "gregory": "عیسوی",
+  "islamic-umalqura": "ہجری (ام القریٰ)"
+ },
+ "login": {
+  "username": "صارف نام",
+  "password": "پاس ورڈ",
+  "submit": "سائن ان"
+ },
+ "offline": {
+  "offline": "آف لائن · {n} زیر التوا",
+  "pending": "{n} مطابقت کے منتظر",
+  "started_offline": "کنکشن نہیں – محفوظ ڈیٹا دکھایا جا رہا ہے",
+  "rejected": "سرور نے آف لائن کارروائی مسترد کر دی",
+  "queued_upload": "{n} فائل اپ لوڈ کی قطار میں",
+  "queued": "محفوظ – خودبخود مطابقت ہو گی",
+  "showing_cached": "آپ آف لائن ہیں۔ کام {when} کے مطابق۔",
+  "task_pending": "اس کام پر {n} تبدیلیاں مطابقت کی منتظر ہیں",
+  "none": "سب کچھ مطابقت میں ہے",
+  "synced": "مطابقت مکمل",
+  "sync_now": "ابھی مطابقت کریں"
+ },
+ "fields": {
+  "branch_id": "برانچ / سائٹ",
+  "number": "نمبر",
+  "title": "عنوان",
+  "priority": "ترجیح",
+  "status": "حالت",
+  "estimated_cost": "تخمینی لاگت",
+  "created_at": "تاریخ تخلیق",
+  "category_code": "زمرہ",
+  "asset_id": "اثاثہ",
+  "location_id": "مقام",
+  "project_ref": "متعلقہ پروجیکٹ",
+  "description": "تفصیل",
+  "photos": "تصاویر",
+  "requester": "درخواست گزار",
+  "team_id": "ٹیم",
+  "sla_due_at": "SLA مقررہ وقت",
+  "reason": "وجہ",
+  "estimated_minutes": "تخمینی دورانیہ (منٹ)",
+  "required_skill": "درکار مہارت",
+  "comment": "تبصرہ",
+  "technician_id": "ٹیکنیشن",
+  "planned_start": "منصوبہ بند آغاز",
+  "planned_end": "منصوبہ بند اختتام",
+  "started_at": "شروع ہوا",
+  "completed_at": "مکمل ہوا",
+  "ended_at": "ختم ہوا",
+  "accepted_at": "قبول کیا",
+  "approved_budget": "منظور شدہ بجٹ",
+  "actual_cost": "اصل لاگت",
+  "overrun_status": "لاگت سے تجاوز",
+  "type": "قسم",
+  "amount": "رقم",
+  "progress_pct": "پیش رفت %",
+  "notes": "نوٹس",
+  "material_id": "مواد",
+  "qty": "مقدار",
+  "unit_cost": "فی یونٹ لاگت",
+  "unit_price": "فی یونٹ قیمت",
+  "added_by": "شامل کنندہ",
+  "minutes": "منٹ",
+  "supplier_id": "سپلائر",
+  "subtotal": "ذیلی کل",
+  "vat": "وی اے ٹی",
+  "total": "کل",
+  "valid_until": "تک کارآمد",
+  "code": "کوڈ",
+  "name": "نام",
+  "name_ar": "نام (عربی)",
+  "name_en": "نام (انگریزی)",
+  "name_ur": "نام (اردو)",
+  "type_code": "اثاثے کی قسم",
+  "manufacturer": "صانع",
+  "model": "ماڈل",
+  "serial_no": "سیریل نمبر",
+  "install_date": "تنصیب کی تاریخ",
+  "warranty_until": "وارنٹی تک",
+  "vat_number": "وی اے ٹی نمبر",
+  "cr_number": "کمرشل رجسٹریشن",
+  "phone": "فون",
+  "email": "ای میل",
+  "categories": "سروس زمرے",
+  "work_order_id": "ورک آرڈر",
+  "username": "صارف نام",
+  "full_name": "پورا نام",
+  "whatsapp": "واٹس ایپ نمبر",
+  "locale": "زبان",
+  "home_branch_id": "بنیادی برانچ",
+  "hourly_rate": "فی گھنٹہ اجرت (ریال)",
+  "password": "پاس ورڈ",
+  "lines": "سطور",
+  "client_ts": "ڈیوائس کا وقت",
+  "kind": "قسم",
+  "decision": "فیصلہ",
+  "score": "درجہ بندی",
+  "user_id": "صارف",
+  "ops": "کارروائیاں",
+  "assignments": "تفویضات",
+  "scope_id": "دائرہ",
+  "scope_type": "دائرے کی قسم",
+  "role_code": "کردار",
+  "permissions": "اجازتیں",
+  "entity_type": "ریکارڈ کی قسم",
+  "entity_id": "ریکارڈ",
+  "filename": "فائل کا نام",
+  "date": "تاریخ",
+  "days": "دن",
+  "company_id": "کمپنی",
+  "lat": "عرض بلد",
+  "lng": "طول بلد",
+  "hours": "اوقات کار",
+  "access_windows": "رسائی کے اوقات",
+  "teams": "ٹیمیں",
+  "level": "سطح",
+  "ref": "حوالہ",
+  "approval": {
+   "pm_threshold": "پروجیکٹس مینیجر حد"
+  }
+ },
+ "req": {
+  "new": "نئی درخواست",
+  "awaiting_hint": "وہ درخواستیں جن پر آپ فیصلہ کر سکتے ہیں۔",
+  "nothing_awaiting": "آپ کے لیے کچھ زیر التوا نہیں",
+  "asset_hint": "اگر معلوم ہو تو اثاثہ منتخب کریں، ورنہ مقام منتخب کریں۔",
+  "sla_hours": "SLA {n} گھنٹے",
+  "project_hint": "صرف اس صورت میں جب مسئلہ کسی جاری پروجیکٹ سے متعلق ہو (صرف حوالہ)۔",
+  "photos_hint": "تصاویر کمپریس ہو کر پس منظر میں اپ لوڈ ہوتی ہیں۔",
+  "submit": "درخواست جمع کریں",
+  "created": "درخواست {number} جمع ہو گئی",
+  "details": "درخواست کی تفصیل",
+  "approval_flow": "منظوری کا عمل",
+  "thresholds": "{a} سے زیادہ پر مالیات کی منظوری · {b} سے زیادہ پر پروجیکٹس مینیجر کی منظوری",
+  "approve": "منظور کریں",
+  "reject": "مسترد کریں",
+  "cancel": "درخواست منسوخ کریں",
+  "open_work_order": "ورک آرڈر {number}",
+  "cost_hint": "ریال میں، وی اے ٹی کے بغیر۔ اگلی منظوریوں کا تعین کرتی ہے۔",
+  "approved_toast": "منظور ہو گیا"
+ },
+ "step": {
+  "team_leader": "ٹیم لیڈر",
+  "finance": "مالیات",
+  "projects_manager": "پروجیکٹس مینیجر"
+ },
+ "step_state": {
+  "current": "فیصلے کا انتظار",
+  "todo": "اگلا",
+  "approved": "منظور",
+  "rejected": "مسترد"
+ },
+ "decision": {
+  "approved": "منظور",
+  "rejected": "مسترد"
+ },
+ "req_status": {
+  "submitted": "ٹیم لیڈر کا انتظار",
+  "pending_finance": "مالیات کا انتظار",
+  "pending_pm": "پروجیکٹس مینیجر کا انتظار",
+  "in_progress": "جاری",
+  "closed": "بند",
+  "rejected": "مسترد",
+  "cancelled": "منسوخ"
+ },
+ "wo_status": {
+  "open": "غیر شیڈول شدہ",
+  "scheduled": "شیڈول شدہ",
+  "in_progress": "جاری",
+  "completed": "مکمل – منظوری کا انتظار",
+  "pending_confirmation": "درخواست گزار کی تصدیق کا انتظار",
+  "closed": "بند",
+  "cancelled": "منسوخ"
+ },
+ "task_status": {
+  "assigned": "تفویض شدہ",
+  "accepted": "قبول شدہ",
+  "declined": "انکار شدہ",
+  "in_progress": "جاری",
+  "completed": "مکمل",
+  "reassigned": "دوبارہ تفویض",
+  "cancelled": "منسوخ"
+ },
+ "priority": {
+  "critical": "انتہائی اہم",
+  "high": "زیادہ",
+  "medium": "درمیانی",
+  "low": "کم"
+ },
+ "overrun": {
+  "none": "کوئی نہیں",
+  "pending": "تجاوز – منظوری کا انتظار",
+  "approved": "تجاوز منظور",
+  "rejected": "تجاوز مسترد"
+ },
+ "sla": {
+  "none": "SLA نہیں",
+  "on_track": "وقت پر",
+  "at_risk": "خطرے میں",
+  "breach": "خلاف ورزی ہو گی"
+ },
+ "quote_status": {
+  "draft": "مسودہ",
+  "received": "موصول",
+  "selected": "منتخب",
+  "rejected": "منتخب نہیں"
+ },
+ "mo_status": {
+  "requested": "مطلوب",
+  "ordered": "آرڈر کیا گیا",
+  "received": "موصول",
+  "cancelled": "منسوخ"
+ },
+ "mo_action": {
+  "ordered": "آرڈر شدہ نشان زد کریں",
+  "received": "موصول نشان زد کریں",
+  "cancelled": "منسوخ"
+ },
+ "asset_status": {
+  "operational": "فعال",
+  "degraded": "کمزور کارکردگی",
+  "down": "بند",
+  "retired": "ریٹائرڈ"
+ },
+ "active": {
+  "yes": "فعال",
+  "no": "غیر فعال"
+ },
+ "attachment_kind": {
+  "photo": "تصویر",
+  "before": "پہلے",
+  "after": "بعد میں",
+  "document": "دستاویز"
+ },
+ "cost_type": {
+  "material": "مواد",
+  "labor": "مزدوری",
+  "vendor": "وینڈر / ٹھیکیدار",
+  "other": "دیگر"
+ },
+ "audit": {
+  "title": "تاریخچہ",
+  "show": "تاریخچہ دکھائیں",
+  "system": "سسٹم",
+  "all_entities": "تمام ریکارڈ اقسام",
+  "entity_id": "ریکارڈ نمبر",
+  "action_prefix": "کارروائی (مثلاً request.)",
+  "at": "وقت",
+  "actor": "از",
+  "action": "کارروائی",
+  "entity": "ریکارڈ",
+  "changes": "تبدیلیاں",
+  "view_changes": "دیکھیں",
+  "before": "پہلے",
+  "after": "بعد"
+ },
+ "audit_action": {
+  "auth": {
+   "login": "سائن ان",
+   "logout_all": "ہر جگہ سے سائن آؤٹ"
+  },
+  "request": {
+   "create": "درخواست بنائی گئی",
+   "approve": "درخواست منظور",
+   "reject": "درخواست مسترد",
+   "cancel": "درخواست منسوخ"
+  },
+  "work_order": {
+   "create": "ورک آرڈر بنایا گیا",
+   "assign": "ٹیکنیشن کو تفویض",
+   "reassign": "دوبارہ تفویض",
+   "add_material": "مواد شامل",
+   "add_labor": "مزدوری شامل",
+   "add_cost": "لاگت کی سطر شامل",
+   "overrun_raised": "لاگت سے تجاوز درج",
+   "overrun_approved": "تجاوز منظور",
+   "overrun_rejected": "تجاوز مسترد",
+   "approve_completion": "تکمیل منظور",
+   "reject_completion": "تکمیل مسترد",
+   "confirm": "تصدیق اور درجہ بندی",
+   "dispute": "درخواست گزار نے دوبارہ کھولا",
+   "cancel": "ورک آرڈر منسوخ"
+  },
+  "task": {
+   "accept": "کام قبول",
+   "decline": "کام سے انکار",
+   "start": "کام شروع",
+   "progress": "پیش رفت اپ ڈیٹ",
+   "complete": "کام مکمل"
+  },
+  "attendance": {
+   "check_in": "حاضری درج",
+   "check_out": "روانگی درج"
+  },
+  "attachment": {
+   "upload": "فائل اپ لوڈ"
+  },
+  "asset": {
+   "create": "اثاثہ بنایا گیا",
+   "update": "اثاثہ اپ ڈیٹ"
+  },
+  "branch": {
+   "create": "برانچ بنائی گئی",
+   "update": "برانچ اپ ڈیٹ",
+   "hours_update": "اوقات کار تبدیل",
+   "access_windows_update": "رسائی کے اوقات تبدیل"
+  },
+  "location": {
+   "create": "مقام بنایا گیا",
+   "update": "مقام اپ ڈیٹ"
+  },
+  "material": {
+   "create": "مواد بنایا گیا",
+   "update": "مواد اپ ڈیٹ"
+  },
+  "supplier": {
+   "create": "سپلائر بنایا گیا",
+   "update": "سپلائر اپ ڈیٹ"
+  },
+  "quotation": {
+   "create": "کوٹیشن درج",
+   "select": "کوٹیشن منتخب"
+  },
+  "material_order": {
+   "create": "مواد کا آرڈر بنایا گیا",
+   "status": "مواد آرڈر کی حالت تبدیل"
+  },
+  "settings": {
+   "update": "ترتیبات تبدیل"
+  },
+  "role": {
+   "permissions_update": "کردار کی اجازتیں تبدیل"
+  },
+  "user": {
+   "create": "صارف بنایا گیا",
+   "update": "صارف اپ ڈیٹ",
+   "role_add": "کردار دیا گیا",
+   "role_remove": "کردار ہٹایا گیا",
+   "profile_update": "پروفائل اپ ڈیٹ"
+  },
+  "schedule": {
+   "apply": "شیڈول نافذ"
+  },
+  "integration": {
+   "masterdata": {
+    "company": {
+     "upserted": "کمپنی ہم آہنگ"
+    },
+    "branch": {
+     "upserted": "برانچ ہم آہنگ"
+    },
+    "location": {
+     "upserted": "مقام ہم آہنگ"
+    },
+    "asset": {
+     "upserted": "اثاثہ ہم آہنگ"
+    },
+    "supplier": {
+     "upserted": "سپلائر ہم آہنگ"
+    }
+   },
+   "projects": {
+    "project": {
+     "upserted": "پروجیکٹ حوالہ ہم آہنگ"
+    },
+    "asset": {
+     "handed_over": "پروجیکٹ سے اثاثہ حوالے"
+    }
+   }
+  }
+ },
+ "entity": {
+  "request": "درخواست",
+  "work_order": "ورک آرڈر",
+  "task": "کام",
+  "asset": "اثاثہ",
+  "attendance": "حاضری",
+  "quotation": "کوٹیشن",
+  "supplier": "سپلائر",
+  "settings": "ترتیبات",
+  "role": "کردار",
+  "user": "صارف",
+  "branch": "برانچ",
+  "schedule": "شیڈول",
+  "integration": "انضمام",
+  "location": "مقام",
+  "material": "مواد",
+  "material_order": "مواد آرڈر"
+ },
+ "dash": {
+  "range": "مدت",
+  "last_7": "پچھلے 7 دن",
+  "last_30": "پچھلے 30 دن",
+  "last_90": "پچھلے 90 دن",
+  "last_365": "پچھلے 12 ماہ",
+  "open_work_orders": "کھلے ورک آرڈرز",
+  "pending_approvals": "منظوری کی منتظر درخواستیں",
+  "overdue": "SLA سے تجاوز",
+  "overdue_hint": "کھلے اور مقررہ وقت سے آگے",
+  "sla_compliance": "SLA کی پابندی",
+  "closed_n": "{n} بند",
+  "avg_resolution": "اوسط حل کا وقت",
+  "hours": "{n} گھنٹے",
+  "avg_rating": "اوسط درجہ بندی",
+  "ratings_n": "{n} درجہ بندیاں",
+  "cost_actual": "بند کاموں کی لاگت",
+  "budget": "بجٹ",
+  "pending_overruns": "فیصلے کے منتظر تجاوزات",
+  "work_orders_by_status": "حالت کے لحاظ سے ورک آرڈرز",
+  "by_category": "زمرے کے لحاظ سے ورک آرڈرز",
+  "by_branch": "برانچ کے لحاظ سے",
+  "total": "کل",
+  "open": "کھلے",
+  "cost": "لاگت",
+  "rating": "درجہ",
+  "top_assets": "سب سے زیادہ ورک آرڈر والے اثاثے",
+  "work_orders": "ورک آرڈرز",
+  "technicians": "ٹیکنیشنز",
+  "completed": "مکمل",
+  "hours_worked": "گھنٹے"
+ },
+ "wo": {
+  "only_overruns": "صرف تجاوزات",
+  "cost_vs_budget": "لاگت / بجٹ",
+  "assign": "ٹیکنیشن تفویض کریں",
+  "reassign": "دوبارہ تفویض",
+  "approve_completion": "تکمیل منظور کریں",
+  "reject_completion": "ٹیکنیشن کو واپس",
+  "decide_overrun": "لاگت کے تجاوز پر فیصلہ",
+  "confirm_and_rate": "تصدیق اور درجہ بندی",
+  "dispute": "ٹھیک نہیں ہوا – دوبارہ کھولیں",
+  "cancel": "ورک آرڈر منسوخ کریں",
+  "view_request": "درخواست {number}",
+  "overrun_banner": "اصل لاگت {amount} منظور شدہ بجٹ {budget} سے زیادہ ہے۔ تکمیل کی منظوری سے پہلے پروجیکٹس مینیجر کی منظوری ضروری ہے۔",
+  "overrun_rejected_banner": "لاگت کا تجاوز مسترد: {reason}۔ لاگت درست کریں یا دوبارہ پیش کریں۔",
+  "details": "ورک آرڈر",
+  "completion_notes": "تکمیل کے نوٹس",
+  "rating": "درخواست گزار کی درجہ بندی",
+  "costs": "لاگت",
+  "vat": "وی اے ٹی ({pct}%)",
+  "total_with_vat": "کل بشمول وی اے ٹی",
+  "add_material": "مواد شامل کریں",
+  "add_labor": "مزدوری شامل کریں",
+  "add_cost": "لاگت کی سطر شامل کریں",
+  "tasks": "ٹیکنیشن کے کام",
+  "materials": "استعمال شدہ مواد",
+  "labor": "کام کا وقت",
+  "riyadh_time": "ریاض کا وقت",
+  "assign_hint": "ٹیکنیشن کو اطلاع ملے گی اور وہ قبول یا انکار کر سکتا ہے۔",
+  "other_material": "دیگر (فہرست میں نہیں)",
+  "amount_ex_vat": "رقوم وی اے ٹی کے بغیر",
+  "confirm_hint": "تصدیق کریں کہ کام مکمل ہوا اور سروس کی درجہ بندی کریں۔",
+  "rating_value": "5 میں سے {score}",
+  "rating_required": "براہ کرم درجہ بندی منتخب کریں",
+  "thanks_rating": "شکریہ – ورک آرڈر بند ہو گیا"
+ },
+ "sched": {
+  "date": "منصوبہ از",
+  "days": "دورانیہ",
+  "n_days": "{n} دن",
+  "include_scheduled": "پہلے سے شیڈول کام دوبارہ ترتیب دیں",
+  "run": "شیڈول تجویز کریں",
+  "intro": "قواعد پر مبنی منصوبہ ساز کام کو ترجیح اور SLA کے مطابق ترتیب دیتا ہے، پھر ہر کام کے لیے درست مہارت والا وہ ٹیکنیشن چنتا ہے جو سائٹ کے رسائی کے وقت اور اپنی شفٹ میں سب سے پہلے پہنچ سکے۔ تجویز دیکھیں اور منظور شدہ سطریں نافذ کریں۔",
+  "applied": "{n} ورک آرڈر تفویض ہو گئے",
+  "work_orders": "زیر غور ورک آرڈرز",
+  "scheduled": "شیڈول ہوئے",
+  "unassigned": "شیڈول نہ ہو سکے",
+  "sla_breaches": "SLA کی خلاف ورزیاں",
+  "at_risk_n": "{n} خطرے میں",
+  "travel": "سفر",
+  "timeline": "ٹیکنیشن ٹائم لائن",
+  "proposals": "تجویز کردہ تفویضات",
+  "apply_selected": "منتخب نافذ کریں",
+  "slot": "وقت",
+  "sla": "SLA",
+  "why": "کیوں",
+  "score": "اسکور",
+  "alternatives": "اگلے بہترین",
+  "nothing": "آپ کے دائرے میں کوئی غیر شیڈول ورک آرڈر نہیں",
+  "reason": "وجہ",
+  "no_technicians": "آپ کے دائرے میں کوئی ٹیکنیشن نہیں",
+  "existing": "پہلے سے طے",
+  "no_site_window": "اس مدت میں سائٹ تک رسائی کا وقت نہیں",
+  "no_skilled_technician": "کسی ٹیکنیشن کے پاس یہ مہارت نہیں: {skill}",
+  "no_team_technician": "تفویض شدہ ٹیم میں کوئی ماہر ٹیکنیشن نہیں",
+  "no_capacity": "شفٹوں اور رسائی کے اوقات میں کوئی خالی وقت نہیں",
+  "technicians_unavailable": "ماہر ٹیکنیشن غیر حاضر، چھٹی پر یا شفٹ سے باہر ہیں",
+  "reason_skill": "مہارت {skill} رکھتا ہے (سطح {level})",
+  "reason_travel": "{from} سے {minutes} منٹ سفر",
+  "reason_no_travel": "پہلے سے سائٹ پر – سفر نہیں",
+  "reason_access_window": "سائٹ کے رسائی کے وقت میں",
+  "reason_cross_team": "دوسری ٹیم سے (اجازت ہے)",
+  "reason_sla_breach": "SLA کے {minutes} منٹ بعد ختم",
+  "reason_sla_ok": "SLA سے پہلے ختم",
+  "reason_best_of": "{count} امیدواروں میں بہترین"
+ },
+ "attendance": {
+  "present": "حاضر",
+  "absent": "غیر حاضر",
+  "checked_out": "روانہ",
+  "unknown": "—"
+ },
+ "tech": {
+  "checked_in": "حاضری درج ہو گئی",
+  "checked_out": "روانگی درج ہو گئی",
+  "on_duty": "ڈیوٹی پر",
+  "off_duty": "حاضری درج نہیں",
+  "check_in": "حاضری لگائیں",
+  "check_out": "روانگی درج کریں",
+  "no_tasks": "کوئی کھلا کام نہیں",
+  "unscheduled": "وقت طے ہونا باقی",
+  "task_gone": "یہ کام اب آپ کو تفویض نہیں",
+  "accepted": "کام قبول ہو گیا",
+  "started": "کام شروع ہو گیا",
+  "accept": "کام قبول کریں",
+  "decline": "انکار",
+  "start": "کام شروع کریں",
+  "complete": "مکمل نشان زد کریں",
+  "completed": "کام مکمل ہو گیا",
+  "save_progress": "پیش رفت محفوظ کریں",
+  "navigate": "راستہ"
+ },
+ "assets": {
+  "all_types": "تمام اقسام",
+  "new": "نیا اثاثہ",
+  "details": "اثاثے کی تفصیل",
+  "summary": "مینٹیننس خلاصہ",
+  "total_cost": "کل مینٹیننس لاگت",
+  "history_work_orders": "ورک آرڈر تاریخچہ",
+  "history_requests": "درخواستوں کا تاریخچہ",
+  "source": "ماخذ"
+ },
+ "source": {
+  "local": "یہ ماڈیول",
+  "master": "مشترکہ ماسٹر ڈیٹا"
+ },
+ "proc": {
+  "quotations": "کوٹیشنز",
+  "suppliers": "سپلائرز",
+  "material_orders": "مواد کے آرڈرز",
+  "new_supplier": "نیا سپلائر",
+  "new_order": "مواد کا نیا آرڈر",
+  "new_quotation": "کوٹیشن درج کریں",
+  "select": "منتخب کریں",
+  "selected_toast": "کوٹیشن منتخب اور ورک آرڈر کی لاگت میں شامل",
+  "vat_hint": "15 ہندسے، 3 سے شروع اور ختم",
+  "lines": "سطور",
+  "add_line": "سطر شامل کریں"
+ },
+ "admin": {
+  "settings": "کاروباری قواعد",
+  "roles": "کردار اور اجازتیں",
+  "users": "صارفین",
+  "sites": "سائٹس اور رسائی کے اوقات",
+  "roles_hint": "ہر اجازت کے لیے اس کی حد منتخب کریں: سب کچھ، صارف کے کردار کا دائرہ (کمپنی / برانچ / ٹیم)، صرف اپنے ریکارڈ، یا صرف تفویض شدہ کام۔ سرور ہر درخواست پر نافذ کرتا ہے۔",
+  "role": "کردار",
+  "new_user": "نیا صارف",
+  "password_keep": "موجودہ پاس ورڈ رکھنے کے لیے خالی چھوڑیں",
+  "active": "فعال",
+  "teams": "ٹیمیں",
+  "skills": "مہارتیں (سطح 1–5)",
+  "add_role": "کردار دیں",
+  "scope_type": "دائرے کی قسم",
+  "scope": "دائرہ",
+  "sites_hint": "اوقات کار بتاتے ہیں کہ سائٹ کب چلتی ہے۔ رسائی کے اوقات، اگر مقرر ہوں، وہی واحد وقت ہیں جب مینٹیننس شیڈول ہو سکتی ہے (مثلاً مال بند ہونے کے بعد)۔",
+  "hours": "اوقات کار",
+  "access_windows": "مینٹیننس رسائی کے اوقات",
+  "always_open": "24/7 کھلا",
+  "hours_hint": "اگر اختتام آغاز سے پہلے ہو تو وقت آدھی رات کے بعد تک جاتا ہے۔",
+  "access_hint": "اگر اوقات کار میں مینٹیننس کی اجازت ہو تو خالی چھوڑیں۔",
+  "add_window": "وقت شامل کریں"
+ },
+ "settings_group": {
+  "approval": "منظوریاں",
+  "sla": "سروس لیول (حل کے گھنٹے)",
+  "finance": "لاگت",
+  "field": "فیلڈ ورک",
+  "scheduler": "شیڈولر",
+  "notifications": "اطلاعات اور ڈیٹا"
+ },
+ "settings": {
+  "approval": {
+   "finance_threshold": "مالیات کی منظوری اس سے زیادہ (ریال) – حد A",
+   "pm_threshold": "پروجیکٹس مینیجر کی منظوری اس سے زیادہ (ریال) – حد B",
+   "overrun_tolerance_pct": "تجاوز کی گنجائش (%)"
+  },
+  "sla": {
+   "hours": "ترجیح کے مطابق حل کے گھنٹے"
+  },
+  "finance": {
+   "vat_pct": "وی اے ٹی (%)"
+  },
+  "labor": {
+   "default_hourly_rate": "طے شدہ اجرت (ریال/گھنٹہ)"
+  },
+  "completion": {
+   "require_photo": "کام مکمل کرنے کے لیے تصویر لازمی"
+  },
+  "attendance": {
+   "geofence_m": "حاضری کا جغرافیائی دائرہ (میٹر)",
+   "grace_minutes": "غیر حاضر شمار (شفٹ شروع ہونے کے بعد منٹ)",
+   "max_backdate_hours": "آف لائن کارروائیاں قبول (گھنٹے پرانی تک)"
+  },
+  "scheduler": {
+   "weights": "اسکورنگ وزن",
+   "allow_cross_team": "دوسری ٹیموں کے ٹیکنیشن کی اجازت",
+   "critical_ignores_access_windows": "انتہائی اہم کام رسائی کے اوقات نظر انداز کرے",
+   "default_travel_minutes": "طے شدہ سفر کا وقت (منٹ)",
+   "avg_speed_kmh": "شہر میں اوسط رفتار (کلومیٹر/گھنٹہ)",
+   "buffer_minutes": "کاموں کے درمیان وقفہ (منٹ)"
+  },
+  "notifications": {
+   "email_enabled": "ای میل اطلاعات بھیجیں",
+   "whatsapp_enabled": "واٹس ایپ اطلاعات بھیجیں"
+  },
+  "masterdata": {
+   "allow_local_edit": "مشترکہ ماسٹر ڈیٹا میں مقامی ترمیم کی اجازت"
+  }
+ },
+ "settings_hint": {
+  "approval": {
+   "finance_threshold": "اس سے زیادہ تخمینی لاگت پر مالیات کی منظوری درکار ہے۔",
+   "pm_threshold": "حد A کے برابر یا زیادہ ہونا چاہیے۔",
+   "overrun_tolerance_pct": "0 = ہر تجاوز کے لیے پروجیکٹس مینیجر کی منظوری۔"
+  },
+  "labor": {
+   "default_hourly_rate": "جب ٹیکنیشن کی اپنی اجرت نہ ہو۔"
+  },
+  "scheduler": {
+   "weights": "کم اسکور جیتتا ہے۔ SLA فی تاخیر منٹ، سفر فی منٹ، آغاز/بوجھ فی گھنٹہ۔",
+   "default_travel_minutes": "جب سفر کا وقت یا مقام معلوم نہ ہو۔"
+  }
+ },
+ "settings_sub": {
+  "critical": "انتہائی اہم",
+  "high": "زیادہ",
+  "medium": "درمیانی",
+  "low": "کم",
+  "sla": "SLA تاخیر",
+  "travel": "سفر",
+  "start_hour": "دیر سے آغاز",
+  "load_hour": "کام کا بوجھ",
+  "skill": "مہارت کا بونس",
+  "cross_team": "دوسری ٹیم کا جرمانہ"
+ },
+ "perm_module": {
+  "requests": "درخواستیں",
+  "work_orders": "ورک آرڈرز اور شیڈولنگ",
+  "field": "فیلڈ ورک",
+  "assets": "اثاثے",
+  "procurement": "خریداری",
+  "reporting": "رپورٹنگ",
+  "admin": "انتظامیہ"
+ },
+ "perm": {
+  "request": {
+   "create": "درخواستیں بنائیں",
+   "view": "درخواستیں دیکھیں",
+   "cancel": "درخواستیں منسوخ کریں",
+   "approve_team": "ٹیم لیڈر کے طور پر منظوری",
+   "approve_finance": "مالیات کے طور پر منظوری",
+   "approve_pm": "پروجیکٹس مینیجر کے طور پر منظوری"
+  },
+  "wo": {
+   "view": "ورک آرڈرز دیکھیں",
+   "assign": "ٹیکنیشن تفویض / دوبارہ تفویض",
+   "add_material": "مواد شامل کریں",
+   "manage_costs": "لاگت اور مزدوری کا انتظام",
+   "approve_completion": "تکمیل کی منظوری",
+   "approve_overrun": "لاگت کے تجاوز کی منظوری",
+   "confirm": "تصدیق اور درجہ بندی",
+   "cancel": "ورک آرڈرز منسوخ کریں"
+  },
+  "schedule": {
+   "run": "شیڈولر چلائیں"
+  },
+  "task": {
+   "update": "اپنے کاموں پر کام"
+  },
+  "attendance": {
+   "record": "حاضری درج کریں",
+   "view": "حاضری دیکھیں"
+  },
+  "asset": {
+   "view": "اثاثے اور تاریخچہ دیکھیں",
+   "manage": "اثاثوں کا انتظام"
+  },
+  "supplier": {
+   "view": "سپلائرز دیکھیں",
+   "manage": "سپلائرز کا انتظام"
+  },
+  "quotation": {
+   "view": "کوٹیشنز دیکھیں",
+   "manage": "کوٹیشنز کا انتظام"
+  },
+  "material_order": {
+   "manage": "مواد آرڈرز کا انتظام"
+  },
+  "dashboard": {
+   "view": "ڈیش بورڈ دیکھیں"
+  },
+  "settings": {
+   "manage": "کاروباری قواعد کا انتظام"
+  },
+  "roles": {
+   "manage": "کردار اور اجازتوں کا انتظام"
+  },
+  "users": {
+   "manage": "صارفین کا انتظام"
+  },
+  "masterdata": {
+   "manage": "سائٹس اور فہرستوں کا انتظام"
+  },
+  "audit": {
+   "view": "آڈٹ لاگ دیکھیں"
+  },
+  "integration": {
+   "view": "انضمام کے واقعات پڑھیں"
+  }
+ },
+ "scope_mode": {
+  "all": "سب کچھ",
+  "scope": "کردار کے دائرے میں",
+  "own": "صرف اپنے ریکارڈ",
+  "assigned": "صرف تفویض شدہ",
+  "none": "— اجازت نہیں —"
+ },
+ "scope_type": {
+  "all": "سب",
+  "company": "کمپنی",
+  "branch": "برانچ",
+  "team": "ٹیم"
+ },
+ "role": {
+  "requester": "درخواست گزار",
+  "team_leader": "ٹیم لیڈر",
+  "planner": "پلانر / ڈسپیچر",
+  "technician": "ٹیکنیشن",
+  "procurement": "خریداری",
+  "finance": "مالیات",
+  "projects_manager": "پروجیکٹس مینیجر",
+  "executive": "ایگزیکٹو",
+  "admin": "سسٹم ایڈمنسٹریٹر"
+ },
+ "weekday": {
+  "0": "اتوار",
+  "1": "پیر",
+  "2": "منگل",
+  "3": "بدھ",
+  "4": "جمعرات",
+  "5": "جمعہ",
+  "6": "ہفتہ"
+ },
+ "weekday_short": {
+  "0": "اتوار",
+  "1": "پیر",
+  "2": "منگل",
+  "3": "بدھ",
+  "4": "جمعرات",
+  "5": "جمعہ",
+  "6": "ہفتہ"
+ },
+ "branch_type": {
+  "shop": "دکان",
+  "mall": "مال اسٹور",
+  "factory": "فیکٹری",
+  "office": "دفتر",
+  "warehouse": "گودام",
+  "showroom": "شوروم"
+ },
+ "notif": {
+  "mark_all_read": "سب کو پڑھا ہوا نشان زد کریں",
+  "empty": "کوئی اطلاع نہیں"
+ },
+ "profile": {
+  "account": "اکاؤنٹ",
+  "notifications": "اطلاعات کے ذرائع",
+  "notify_email": "ای میل",
+  "notify_whatsapp": "واٹس ایپ",
+  "offline": "آف لائن قطار",
+  "logout_all": "تمام آلات سے سائن آؤٹ",
+  "logout": "سائن آؤٹ"
+ },
+ "notify": {
+  "request_submitted": {
+   "title": "نئی مینٹیننس درخواست {number}",
+   "body": "{branch}: {title}۔ براہ کرم جائزہ لے کر منظور یا مسترد کریں۔"
+  },
+  "request_pending_finance": {
+   "title": "مالیات کی منظوری درکار – {number}",
+   "body": "تخمینی لاگت {amount} ریال مالیات کی حد سے زیادہ ہے۔"
+  },
+  "request_pending_pm": {
+   "title": "پروجیکٹس مینیجر کی منظوری درکار – {number}",
+   "body": "تخمینی لاگت {amount} ریال پروجیکٹس مینیجر کی حد سے زیادہ ہے۔"
+  },
+  "request_approved": {
+   "title": "درخواست {number} منظور",
+   "body": "ورک آرڈر بن گیا ہے اور شیڈول کیا جائے گا۔"
+  },
+  "request_rejected": {
+   "title": "درخواست {number} مسترد",
+   "body": "وجہ: {reason}"
+  },
+  "work_order_created": {
+   "title": "ورک آرڈر {number} شیڈول کرنا ہے",
+   "body": "{branch} پر نیا منظور شدہ کام۔"
+  },
+  "task_assigned": {
+   "title": "نیا کام {number}",
+   "body": "{branch} · منصوبہ {start}۔ قبول کرنے کے لیے ایپ کھولیں۔"
+  },
+  "task_unassigned": {
+   "title": "کام {number} دوبارہ تفویض",
+   "body": "یہ ورک آرڈر اب آپ کو تفویض نہیں۔"
+  },
+  "task_declined": {
+   "title": "کام سے انکار – {number}",
+   "body": "{technician}: {reason}۔ براہ کرم دوبارہ تفویض کریں۔"
+  },
+  "task_completed": {
+   "title": "کام مکمل – {number}",
+   "body": "{technician} نے کام مکمل کیا۔ براہ کرم جائزہ لے کر تکمیل منظور کریں۔"
+  },
+  "completion_approved": {
+   "title": "براہ کرم تصدیق کریں – {number}",
+   "body": "کام مکمل ہو گیا۔ تصدیق کر کے سروس کی درجہ بندی کریں۔"
+  },
+  "completion_rejected": {
+   "title": "واپس – {number}",
+   "body": "ٹیم لیڈر: {reason}"
+  },
+  "work_order_closed": {
+   "title": "بند – {number}",
+   "body": "درخواست گزار کی درجہ بندی: {score}/5"
+  },
+  "work_order_reopened": {
+   "title": "دوبارہ کھولا – {number}",
+   "body": "وجہ: {reason}"
+  },
+  "overrun_pending": {
+   "title": "لاگت سے تجاوز – {number}",
+   "body": "اصل {amount} ریال بمقابلہ منظور شدہ {budget} ریال۔ آپ کی منظوری درکار ہے۔"
+  },
+  "overrun_decided": {
+   "title": "تجاوز کا فیصلہ – {number}",
+   "body": "پروجیکٹس مینیجر کا فیصلہ: {decision}"
+  }
+ },
+ "errors": {
+  "bad_request": "غلط درخواست",
+  "unauthorized": "براہ کرم دوبارہ سائن ان کریں",
+  "forbidden": "آپ کو اس کی اجازت نہیں",
+  "not_found": "نہیں ملا",
+  "conflict": "موجودہ ڈیٹا سے تضاد",
+  "required": "لازمی: {field}",
+  "invalid_number": "غلط نمبر: {field}",
+  "invalid_value": "غلط قدر: {field}",
+  "too_long": "بہت طویل: {field} (زیادہ سے زیادہ {max})",
+  "invalid_date": "غلط تاریخ: {field}",
+  "invalid_time": "غلط وقت (HH:MM)",
+  "payload_too_large": "فائل بہت بڑی ہے",
+  "method_not_allowed": "اجازت نہیں",
+  "invalid_json": "غلط ڈیٹا",
+  "internal": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+  "network": "سرور سے رابطہ نہیں",
+  "timeout": "سرور نے جواب دینے میں بہت دیر کی",
+  "invalid_credentials": "غلط صارف نام یا پاس ورڈ",
+  "too_many_attempts": "بہت زیادہ کوششیں۔ چند منٹ بعد کوشش کریں۔",
+  "unknown_setting": "نامعلوم ترتیب",
+  "pm_threshold_below_finance": "پروجیکٹس مینیجر کی حد مالیات کی حد سے کم نہیں ہو سکتی",
+  "asset_not_in_branch": "اثاثہ اس برانچ کا نہیں",
+  "location_not_in_branch": "مقام اس برانچ کا نہیں",
+  "asset_or_location_required": "اثاثہ یا مقام منتخب کریں",
+  "unknown_project": "نامعلوم پروجیکٹ حوالہ",
+  "invalid_state": "موجودہ حالت میں یہ کارروائی ممکن نہیں",
+  "self_approval": "آپ اپنی درخواست منظور یا مسترد نہیں کر سکتے",
+  "not_a_technician": "منتخب صارف فعال ٹیکنیشن نہیں",
+  "end_before_start": "اختتام آغاز کے بعد ہونا چاہیے",
+  "task_not_active": "کام اب اس کارروائی کے لیے دستیاب نہیں",
+  "timestamp_out_of_range": "ڈیوائس کا وقت بہت پرانا یا مستقبل کا ہے",
+  "photo_required": "مکمل کرنے سے پہلے کم از کم ایک تصویر شامل کریں",
+  "overrun_unresolved": "پہلے پروجیکٹس مینیجر سے لاگت کے تجاوز کی منظوری لازمی ہے",
+  "unsupported_file_type": "صرف JPEG، PNG، WebP تصاویر اور PDF فائلیں قبول ہیں",
+  "empty_file": "فائل خالی ہے",
+  "unknown_operation": "نامعلوم کارروائی",
+  "forbidden_work_order": "آپ ان میں سے ایک ورک آرڈر شیڈول نہیں کر سکتے",
+  "master_data_readonly": "یہ ریکارڈ مشترکہ ماسٹر ڈیٹا سے ہے اور یہاں صرف پڑھا جا سکتا ہے",
+  "duplicate_code": "یہ کوڈ پہلے سے استعمال میں ہے",
+  "duplicate": "پہلے سے موجود",
+  "invalid_vat_number": "وی اے ٹی نمبر 15 ہندسوں کا، 3 سے شروع اور ختم",
+  "cannot_remove_admin_roles": "ایڈمنسٹریٹر کردار کو کردار کا انتظام برقرار رکھنا ہوگا",
+  "cannot_remove_own_admin": "آپ اپنا ایڈمنسٹریٹر کردار نہیں ہٹا سکتے",
+  "invalid_phone": "بین الاقوامی فارمیٹ استعمال کریں، مثلاً +9665XXXXXXXX",
+  "weak_password": "پاس ورڈ کم از کم 8 حروف کا ہو",
+  "invalid_event": "غلط انضمامی واقعہ",
+  "unknown_event_type": "نامعلوم واقعے کی قسم",
+  "unknown_reference": "نامعلوم حوالہ: {field}",
+  "bad_signature": "غلط دستخط"
+ }
+}

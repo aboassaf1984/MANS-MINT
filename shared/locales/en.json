@@ -1,0 +1,949 @@
+{
+ "app": {
+  "title": "Maintenance Management",
+  "company": "Mansour Holding Group · Jeddah"
+ },
+ "nav": {
+  "main": "Main navigation",
+  "menu": "Menu",
+  "my_tasks": "My tasks",
+  "dashboard": "Dashboard",
+  "requests": "Requests",
+  "approvals": "Awaiting my approval",
+  "work_orders": "Work orders",
+  "schedule": "Scheduling",
+  "assets": "Assets",
+  "procurement": "Procurement",
+  "admin": "Administration",
+  "audit": "Audit log",
+  "notifications": "Notifications"
+ },
+ "common": {
+  "close": "Close",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "loading": "Loading…",
+  "empty": "Nothing to show",
+  "no_attachments": "No attachments",
+  "attachments": "Photos & attachments",
+  "search": "Search",
+  "all_statuses": "All statuses",
+  "all_priorities": "All priorities",
+  "all_branches": "All branches",
+  "all_teams": "All teams",
+  "choose": "Choose…",
+  "choose_optional": "Choose (optional)",
+  "none": "None",
+  "saved": "Saved",
+  "add": "Add",
+  "add_photo": "Add photo",
+  "edit": "Edit",
+  "save": "Save",
+  "remove": "Remove",
+  "back": "Back",
+  "minutes": "{n} min",
+  "language": "Language",
+  "calendar": "Calendar"
+ },
+ "calendar": {
+  "both": "Gregorian + Hijri",
+  "gregory": "Gregorian",
+  "islamic-umalqura": "Hijri (Umm al-Qura)"
+ },
+ "login": {
+  "username": "Username",
+  "password": "Password",
+  "submit": "Sign in"
+ },
+ "offline": {
+  "offline": "Offline · {n} pending",
+  "pending": "{n} waiting to sync",
+  "started_offline": "No connection – showing saved data",
+  "rejected": "An offline action was refused by the server",
+  "queued_upload": "{n} file(s) queued for upload",
+  "queued": "Saved – will sync automatically",
+  "showing_cached": "You are offline. Tasks as of {when}.",
+  "task_pending": "{n} change(s) on this task are waiting to sync",
+  "none": "Everything is synced",
+  "synced": "Sync finished",
+  "sync_now": "Sync now"
+ },
+ "fields": {
+  "branch_id": "Branch / site",
+  "number": "Number",
+  "title": "Title",
+  "priority": "Priority",
+  "status": "Status",
+  "estimated_cost": "Estimated cost",
+  "created_at": "Created",
+  "category_code": "Category",
+  "asset_id": "Asset",
+  "location_id": "Location",
+  "project_ref": "Related project",
+  "description": "Description",
+  "photos": "Photos",
+  "requester": "Requested by",
+  "team_id": "Team",
+  "sla_due_at": "SLA due",
+  "reason": "Reason",
+  "estimated_minutes": "Estimated duration (minutes)",
+  "required_skill": "Required skill",
+  "comment": "Comment",
+  "technician_id": "Technician",
+  "planned_start": "Planned start",
+  "planned_end": "Planned end",
+  "started_at": "Started",
+  "completed_at": "Completed",
+  "ended_at": "Ended",
+  "accepted_at": "Accepted",
+  "approved_budget": "Approved budget",
+  "actual_cost": "Actual cost",
+  "overrun_status": "Overrun",
+  "type": "Type",
+  "amount": "Amount",
+  "progress_pct": "Progress %",
+  "notes": "Notes",
+  "material_id": "Material",
+  "qty": "Quantity",
+  "unit_cost": "Unit cost",
+  "unit_price": "Unit price",
+  "added_by": "Added by",
+  "minutes": "Minutes",
+  "supplier_id": "Supplier",
+  "subtotal": "Subtotal",
+  "vat": "VAT",
+  "total": "Total",
+  "valid_until": "Valid until",
+  "code": "Code",
+  "name": "Name",
+  "name_ar": "Name (Arabic)",
+  "name_en": "Name (English)",
+  "name_ur": "Name (Urdu)",
+  "type_code": "Asset type",
+  "manufacturer": "Manufacturer",
+  "model": "Model",
+  "serial_no": "Serial number",
+  "install_date": "Installed",
+  "warranty_until": "Warranty until",
+  "vat_number": "VAT number",
+  "cr_number": "Commercial registration",
+  "phone": "Phone",
+  "email": "Email",
+  "categories": "Service categories",
+  "work_order_id": "Work order",
+  "username": "Username",
+  "full_name": "Full name",
+  "whatsapp": "WhatsApp number",
+  "locale": "Language",
+  "home_branch_id": "Home branch",
+  "hourly_rate": "Hourly rate (SAR)",
+  "password": "Password",
+  "lines": "Lines",
+  "client_ts": "Device time",
+  "kind": "Kind",
+  "decision": "Decision",
+  "score": "Rating",
+  "user_id": "User",
+  "ops": "Operations",
+  "assignments": "Assignments",
+  "scope_id": "Scope",
+  "scope_type": "Scope type",
+  "role_code": "Role",
+  "permissions": "Permissions",
+  "entity_type": "Record type",
+  "entity_id": "Record",
+  "filename": "File name",
+  "date": "Date",
+  "days": "Days",
+  "company_id": "Company",
+  "lat": "Latitude",
+  "lng": "Longitude",
+  "hours": "Opening hours",
+  "access_windows": "Access windows",
+  "teams": "Teams",
+  "level": "Level",
+  "ref": "Reference",
+  "approval": {
+   "pm_threshold": "Projects Manager threshold"
+  }
+ },
+ "req": {
+  "new": "New request",
+  "awaiting_hint": "Requests at a step you can decide.",
+  "nothing_awaiting": "Nothing is waiting for you",
+  "asset_hint": "Choose the asset if known; otherwise choose the location.",
+  "sla_hours": "SLA {n} h",
+  "project_hint": "Only if the issue relates to an active project (read-only link).",
+  "photos_hint": "Photos are compressed and uploaded in the background.",
+  "submit": "Submit request",
+  "created": "Request {number} submitted",
+  "details": "Request details",
+  "approval_flow": "Approval workflow",
+  "thresholds": "Finance approval above {a} · Projects Manager approval above {b}",
+  "approve": "Approve",
+  "reject": "Reject",
+  "cancel": "Cancel request",
+  "open_work_order": "Work order {number}",
+  "cost_hint": "In SAR, excluding VAT. Decides which approvals follow.",
+  "approved_toast": "Approved"
+ },
+ "step": {
+  "team_leader": "Team leader",
+  "finance": "Finance",
+  "projects_manager": "Projects Manager"
+ },
+ "step_state": {
+  "current": "Waiting for decision",
+  "todo": "Next",
+  "approved": "Approved",
+  "rejected": "Rejected"
+ },
+ "decision": {
+  "approved": "Approve",
+  "rejected": "Reject"
+ },
+ "req_status": {
+  "submitted": "Awaiting team leader",
+  "pending_finance": "Awaiting finance",
+  "pending_pm": "Awaiting Projects Manager",
+  "in_progress": "In progress",
+  "closed": "Closed",
+  "rejected": "Rejected",
+  "cancelled": "Cancelled"
+ },
+ "wo_status": {
+  "open": "Unscheduled",
+  "scheduled": "Scheduled",
+  "in_progress": "In progress",
+  "completed": "Done – awaiting approval",
+  "pending_confirmation": "Awaiting requester confirmation",
+  "closed": "Closed",
+  "cancelled": "Cancelled"
+ },
+ "task_status": {
+  "assigned": "Assigned",
+  "accepted": "Accepted",
+  "declined": "Declined",
+  "in_progress": "In progress",
+  "completed": "Completed",
+  "reassigned": "Reassigned",
+  "cancelled": "Cancelled"
+ },
+ "priority": {
+  "critical": "Critical",
+  "high": "High",
+  "medium": "Medium",
+  "low": "Low"
+ },
+ "overrun": {
+  "none": "None",
+  "pending": "Overrun – awaiting approval",
+  "approved": "Overrun approved",
+  "rejected": "Overrun rejected"
+ },
+ "sla": {
+  "none": "No SLA",
+  "on_track": "On track",
+  "at_risk": "At risk",
+  "breach": "Will breach"
+ },
+ "quote_status": {
+  "draft": "Draft",
+  "received": "Received",
+  "selected": "Selected",
+  "rejected": "Not selected"
+ },
+ "mo_status": {
+  "requested": "Requested",
+  "ordered": "Ordered",
+  "received": "Received",
+  "cancelled": "Cancelled"
+ },
+ "mo_action": {
+  "ordered": "Mark ordered",
+  "received": "Mark received",
+  "cancelled": "Cancel"
+ },
+ "asset_status": {
+  "operational": "Operational",
+  "degraded": "Degraded",
+  "down": "Down",
+  "retired": "Retired"
+ },
+ "active": {
+  "yes": "Active",
+  "no": "Inactive"
+ },
+ "attachment_kind": {
+  "photo": "Photo",
+  "before": "Before",
+  "after": "After",
+  "document": "Document"
+ },
+ "cost_type": {
+  "material": "Material",
+  "labor": "Labour",
+  "vendor": "Vendor / contractor",
+  "other": "Other"
+ },
+ "audit": {
+  "title": "History",
+  "show": "Show history",
+  "system": "System",
+  "all_entities": "All record types",
+  "entity_id": "Record #",
+  "action_prefix": "Action (e.g. request.)",
+  "at": "Time",
+  "actor": "By",
+  "action": "Action",
+  "entity": "Record",
+  "changes": "Changes",
+  "view_changes": "View",
+  "before": "Before",
+  "after": "After"
+ },
+ "audit_action": {
+  "auth": {
+   "login": "Signed in",
+   "logout_all": "Signed out everywhere"
+  },
+  "request": {
+   "create": "Request created",
+   "approve": "Request approved",
+   "reject": "Request rejected",
+   "cancel": "Request cancelled"
+  },
+  "work_order": {
+   "create": "Work order created",
+   "assign": "Assigned to technician",
+   "reassign": "Reassigned",
+   "add_material": "Material added",
+   "add_labor": "Labour added",
+   "add_cost": "Cost line added",
+   "overrun_raised": "Cost overrun raised",
+   "overrun_approved": "Overrun approved",
+   "overrun_rejected": "Overrun rejected",
+   "approve_completion": "Completion approved",
+   "reject_completion": "Completion rejected",
+   "confirm": "Confirmed and rated",
+   "dispute": "Reopened by requester",
+   "cancel": "Work order cancelled"
+  },
+  "task": {
+   "accept": "Task accepted",
+   "decline": "Task declined",
+   "start": "Work started",
+   "progress": "Progress updated",
+   "complete": "Task completed"
+  },
+  "attendance": {
+   "check_in": "Check-in",
+   "check_out": "Check-out"
+  },
+  "attachment": {
+   "upload": "File uploaded"
+  },
+  "asset": {
+   "create": "Asset created",
+   "update": "Asset updated"
+  },
+  "branch": {
+   "create": "Branch created",
+   "update": "Branch updated",
+   "hours_update": "Opening hours changed",
+   "access_windows_update": "Access windows changed"
+  },
+  "location": {
+   "create": "Location created",
+   "update": "Location updated"
+  },
+  "material": {
+   "create": "Material created",
+   "update": "Material updated"
+  },
+  "supplier": {
+   "create": "Supplier created",
+   "update": "Supplier updated"
+  },
+  "quotation": {
+   "create": "Quotation recorded",
+   "select": "Quotation selected"
+  },
+  "material_order": {
+   "create": "Material order created",
+   "status": "Material order status changed"
+  },
+  "settings": {
+   "update": "Settings changed"
+  },
+  "role": {
+   "permissions_update": "Role permissions changed"
+  },
+  "user": {
+   "create": "User created",
+   "update": "User updated",
+   "role_add": "Role granted",
+   "role_remove": "Role removed",
+   "profile_update": "Profile updated"
+  },
+  "schedule": {
+   "apply": "Schedule applied"
+  },
+  "integration": {
+   "masterdata": {
+    "company": {
+     "upserted": "Company synced"
+    },
+    "branch": {
+     "upserted": "Branch synced"
+    },
+    "location": {
+     "upserted": "Location synced"
+    },
+    "asset": {
+     "upserted": "Asset synced"
+    },
+    "supplier": {
+     "upserted": "Supplier synced"
+    }
+   },
+   "projects": {
+    "project": {
+     "upserted": "Project reference synced"
+    },
+    "asset": {
+     "handed_over": "Asset handed over by project"
+    }
+   }
+  }
+ },
+ "entity": {
+  "request": "Request",
+  "work_order": "Work order",
+  "task": "Task",
+  "asset": "Asset",
+  "attendance": "Attendance",
+  "quotation": "Quotation",
+  "supplier": "Supplier",
+  "settings": "Settings",
+  "role": "Role",
+  "user": "User",
+  "branch": "Branch",
+  "schedule": "Schedule",
+  "integration": "Integration",
+  "location": "Location",
+  "material": "Material",
+  "material_order": "Material order"
+ },
+ "dash": {
+  "range": "Period",
+  "last_7": "Last 7 days",
+  "last_30": "Last 30 days",
+  "last_90": "Last 90 days",
+  "last_365": "Last 12 months",
+  "open_work_orders": "Open work orders",
+  "pending_approvals": "Requests awaiting approval",
+  "overdue": "Past SLA",
+  "overdue_hint": "Open and past their SLA due time",
+  "sla_compliance": "SLA compliance",
+  "closed_n": "{n} closed",
+  "avg_resolution": "Average resolution time",
+  "hours": "{n} h",
+  "avg_rating": "Average rating",
+  "ratings_n": "{n} ratings",
+  "cost_actual": "Cost of closed work",
+  "budget": "Budget",
+  "pending_overruns": "Overruns awaiting decision",
+  "work_orders_by_status": "Work orders by status",
+  "by_category": "Work orders by category",
+  "by_branch": "By branch",
+  "total": "Total",
+  "open": "Open",
+  "cost": "Cost",
+  "rating": "Rating",
+  "top_assets": "Assets with most work orders",
+  "work_orders": "Work orders",
+  "technicians": "Technicians",
+  "completed": "Completed",
+  "hours_worked": "Hours"
+ },
+ "wo": {
+  "only_overruns": "Overruns only",
+  "cost_vs_budget": "Cost / budget",
+  "assign": "Assign technician",
+  "reassign": "Reassign",
+  "approve_completion": "Approve completion",
+  "reject_completion": "Return to technician",
+  "decide_overrun": "Decide on cost overrun",
+  "confirm_and_rate": "Confirm & rate",
+  "dispute": "Not fixed – reopen",
+  "cancel": "Cancel work order",
+  "view_request": "Request {number}",
+  "overrun_banner": "Actual cost {amount} exceeds the approved budget {budget}. Projects Manager approval is required before completion can be approved.",
+  "overrun_rejected_banner": "The cost overrun was rejected: {reason}. Adjust the costs or raise it again.",
+  "details": "Work order",
+  "completion_notes": "Completion notes",
+  "rating": "Requester rating",
+  "costs": "Costs",
+  "vat": "VAT ({pct}%)",
+  "total_with_vat": "Total incl. VAT",
+  "add_material": "Add material",
+  "add_labor": "Add labour",
+  "add_cost": "Add cost line",
+  "tasks": "Technician tasks",
+  "materials": "Materials used",
+  "labor": "Labour time",
+  "riyadh_time": "Riyadh time",
+  "assign_hint": "The technician is notified and can accept or decline.",
+  "other_material": "Other (not in catalogue)",
+  "amount_ex_vat": "Amounts exclude VAT",
+  "confirm_hint": "Confirm the work is done and rate the service.",
+  "rating_value": "{score} of 5",
+  "rating_required": "Please choose a rating",
+  "thanks_rating": "Thank you – work order closed"
+ },
+ "sched": {
+  "date": "Plan from",
+  "days": "Horizon",
+  "n_days": "{n} day(s)",
+  "include_scheduled": "Re-plan already scheduled work",
+  "run": "Propose schedule",
+  "intro": "The rule-based planner orders work by priority and SLA, then picks for each job the technician with the right skill who can reach the site earliest within the site access window and their shift. Review the proposal, then apply the rows you accept.",
+  "applied": "{n} work orders assigned",
+  "work_orders": "Work orders considered",
+  "scheduled": "Placed",
+  "unassigned": "Could not be placed",
+  "sla_breaches": "SLA breaches",
+  "at_risk_n": "{n} at risk",
+  "travel": "Travel",
+  "timeline": "Technician timeline",
+  "proposals": "Proposed assignments",
+  "apply_selected": "Apply selected",
+  "slot": "Time slot",
+  "sla": "SLA",
+  "why": "Why",
+  "score": "Score",
+  "alternatives": "Next best",
+  "nothing": "No unscheduled work orders in your scope",
+  "reason": "Reason",
+  "no_technicians": "No technicians in your scope",
+  "existing": "Already planned",
+  "no_site_window": "The site has no access window in this period",
+  "no_skilled_technician": "No technician has the skill: {skill}",
+  "no_team_technician": "No skilled technician in the assigned team",
+  "no_capacity": "No free slot fits within shifts and access windows",
+  "technicians_unavailable": "Skilled technicians are absent, on leave or off shift",
+  "reason_skill": "Has the skill {skill} (level {level})",
+  "reason_travel": "{minutes} min travel from {from}",
+  "reason_no_travel": "Already on site – no travel",
+  "reason_access_window": "Fits the site access window",
+  "reason_cross_team": "From another team (cross-team allowed)",
+  "reason_sla_breach": "Finishes {minutes} min after the SLA",
+  "reason_sla_ok": "Finishes before the SLA",
+  "reason_best_of": "Best of {count} candidates"
+ },
+ "attendance": {
+  "present": "present",
+  "absent": "absent",
+  "checked_out": "checked out",
+  "unknown": "—"
+ },
+ "tech": {
+  "checked_in": "Checked in",
+  "checked_out": "Checked out",
+  "on_duty": "On duty",
+  "off_duty": "Not checked in",
+  "check_in": "Check in",
+  "check_out": "Check out",
+  "no_tasks": "No open tasks",
+  "unscheduled": "Time to be agreed",
+  "task_gone": "This task is no longer assigned to you",
+  "accepted": "Task accepted",
+  "started": "Work started",
+  "accept": "Accept task",
+  "decline": "Decline",
+  "start": "Start work",
+  "complete": "Mark complete",
+  "completed": "Task completed",
+  "save_progress": "Save progress",
+  "navigate": "Directions"
+ },
+ "assets": {
+  "all_types": "All types",
+  "new": "New asset",
+  "details": "Asset details",
+  "summary": "Maintenance summary",
+  "total_cost": "Total maintenance cost",
+  "history_work_orders": "Work order history",
+  "history_requests": "Request history",
+  "source": "Source"
+ },
+ "source": {
+  "local": "This module",
+  "master": "Shared master data"
+ },
+ "proc": {
+  "quotations": "Quotations",
+  "suppliers": "Suppliers",
+  "material_orders": "Material orders",
+  "new_supplier": "New supplier",
+  "new_order": "New material order",
+  "new_quotation": "Record quotation",
+  "select": "Select",
+  "selected_toast": "Quotation selected and added to work order costs",
+  "vat_hint": "15 digits, starts and ends with 3",
+  "lines": "Lines",
+  "add_line": "Add line"
+ },
+ "admin": {
+  "settings": "Business rules",
+  "roles": "Roles & permissions",
+  "users": "Users",
+  "sites": "Sites & access windows",
+  "roles_hint": "For each permission choose how far it reaches: everything, the scope given on the user's role (company / branch / team), only own records, or only assigned tasks. Enforced by the server on every request.",
+  "role": "Role",
+  "new_user": "New user",
+  "password_keep": "Leave empty to keep the current password",
+  "active": "Active",
+  "teams": "Teams",
+  "skills": "Skills (level 1–5)",
+  "add_role": "Grant role",
+  "scope_type": "Scope type",
+  "scope": "Scope",
+  "sites_hint": "Opening hours say when a site operates. Access windows, when set, are the only times maintenance may be scheduled there (e.g. malls after closing).",
+  "hours": "Opening hours",
+  "access_windows": "Maintenance access windows",
+  "always_open": "Open 24/7",
+  "hours_hint": "An end time earlier than the start means the window crosses midnight.",
+  "access_hint": "Leave empty if maintenance may happen during opening hours.",
+  "add_window": "Add window"
+ },
+ "settings_group": {
+  "approval": "Approvals",
+  "sla": "Service levels (hours to resolve)",
+  "finance": "Costs",
+  "field": "Field work",
+  "scheduler": "Scheduler",
+  "notifications": "Notifications & data"
+ },
+ "settings": {
+  "approval": {
+   "finance_threshold": "Finance approval above (SAR) – threshold A",
+   "pm_threshold": "Projects Manager approval above (SAR) – threshold B",
+   "overrun_tolerance_pct": "Overrun tolerance (%)"
+  },
+  "sla": {
+   "hours": "Hours to resolve, by priority"
+  },
+  "finance": {
+   "vat_pct": "VAT (%)"
+  },
+  "labor": {
+   "default_hourly_rate": "Default labour rate (SAR/hour)"
+  },
+  "completion": {
+   "require_photo": "Photo required to complete a task"
+  },
+  "attendance": {
+   "geofence_m": "Check-in geofence (metres)",
+   "grace_minutes": "Absent after (minutes past shift start)",
+   "max_backdate_hours": "Accept offline actions up to (hours old)"
+  },
+  "scheduler": {
+   "weights": "Scoring weights",
+   "allow_cross_team": "Allow technicians from other teams",
+   "critical_ignores_access_windows": "Critical work ignores access windows",
+   "default_travel_minutes": "Default travel time (minutes)",
+   "avg_speed_kmh": "Average city speed (km/h)",
+   "buffer_minutes": "Buffer between jobs (minutes)"
+  },
+  "notifications": {
+   "email_enabled": "Send email notifications",
+   "whatsapp_enabled": "Send WhatsApp notifications"
+  },
+  "masterdata": {
+   "allow_local_edit": "Allow local edits of shared master data"
+  }
+ },
+ "settings_hint": {
+  "approval": {
+   "finance_threshold": "Estimated cost above this needs Finance approval.",
+   "pm_threshold": "Must be ≥ threshold A.",
+   "overrun_tolerance_pct": "0 = every overrun needs Projects Manager approval."
+  },
+  "labor": {
+   "default_hourly_rate": "Used when a technician has no own rate."
+  },
+  "scheduler": {
+   "weights": "Lower total score wins. SLA is per late minute, travel per minute, start/load per hour.",
+   "default_travel_minutes": "Used when no travel time or coordinates are known."
+  }
+ },
+ "settings_sub": {
+  "critical": "Critical",
+  "high": "High",
+  "medium": "Medium",
+  "low": "Low",
+  "sla": "SLA lateness",
+  "travel": "Travel",
+  "start_hour": "Later start",
+  "load_hour": "Workload",
+  "skill": "Skill level bonus",
+  "cross_team": "Other team penalty"
+ },
+ "perm_module": {
+  "requests": "Requests",
+  "work_orders": "Work orders & scheduling",
+  "field": "Field work",
+  "assets": "Assets",
+  "procurement": "Procurement",
+  "reporting": "Reporting",
+  "admin": "Administration"
+ },
+ "perm": {
+  "request": {
+   "create": "Create requests",
+   "view": "View requests",
+   "cancel": "Cancel requests",
+   "approve_team": "Approve as team leader",
+   "approve_finance": "Approve as finance",
+   "approve_pm": "Approve as Projects Manager"
+  },
+  "wo": {
+   "view": "View work orders",
+   "assign": "Assign / reassign technicians",
+   "add_material": "Add materials",
+   "manage_costs": "Manage costs and labour",
+   "approve_completion": "Approve completion",
+   "approve_overrun": "Approve cost overruns",
+   "confirm": "Confirm and rate",
+   "cancel": "Cancel work orders"
+  },
+  "schedule": {
+   "run": "Run the scheduler"
+  },
+  "task": {
+   "update": "Work on own tasks"
+  },
+  "attendance": {
+   "record": "Record attendance",
+   "view": "View attendance"
+  },
+  "asset": {
+   "view": "View assets and history",
+   "manage": "Manage assets"
+  },
+  "supplier": {
+   "view": "View suppliers",
+   "manage": "Manage suppliers"
+  },
+  "quotation": {
+   "view": "View quotations",
+   "manage": "Manage quotations"
+  },
+  "material_order": {
+   "manage": "Manage material orders"
+  },
+  "dashboard": {
+   "view": "View dashboards"
+  },
+  "settings": {
+   "manage": "Manage business rules"
+  },
+  "roles": {
+   "manage": "Manage roles & permissions"
+  },
+  "users": {
+   "manage": "Manage users"
+  },
+  "masterdata": {
+   "manage": "Manage sites and catalogues"
+  },
+  "audit": {
+   "view": "View the audit log"
+  },
+  "integration": {
+   "view": "Read integration events"
+  }
+ },
+ "scope_mode": {
+  "all": "Everything",
+  "scope": "Within role scope",
+  "own": "Own records only",
+  "assigned": "Assigned to them only",
+  "none": "— Not allowed —"
+ },
+ "scope_type": {
+  "all": "All",
+  "company": "Company",
+  "branch": "Branch",
+  "team": "Team"
+ },
+ "role": {
+  "requester": "Requester",
+  "team_leader": "Team Leader",
+  "planner": "Planner / Dispatcher",
+  "technician": "Technician",
+  "procurement": "Procurement",
+  "finance": "Finance",
+  "projects_manager": "Projects Manager",
+  "executive": "Executive",
+  "admin": "System Administrator"
+ },
+ "weekday": {
+  "0": "Sunday",
+  "1": "Monday",
+  "2": "Tuesday",
+  "3": "Wednesday",
+  "4": "Thursday",
+  "5": "Friday",
+  "6": "Saturday"
+ },
+ "weekday_short": {
+  "0": "Sun",
+  "1": "Mon",
+  "2": "Tue",
+  "3": "Wed",
+  "4": "Thu",
+  "5": "Fri",
+  "6": "Sat"
+ },
+ "branch_type": {
+  "shop": "Shop",
+  "mall": "Mall store",
+  "factory": "Factory",
+  "office": "Office",
+  "warehouse": "Warehouse",
+  "showroom": "Showroom"
+ },
+ "notif": {
+  "mark_all_read": "Mark all as read",
+  "empty": "No notifications"
+ },
+ "profile": {
+  "account": "Account",
+  "notifications": "Notification channels",
+  "notify_email": "Email",
+  "notify_whatsapp": "WhatsApp",
+  "offline": "Offline queue",
+  "logout_all": "Sign out on all devices",
+  "logout": "Sign out"
+ },
+ "notify": {
+  "request_submitted": {
+   "title": "New maintenance request {number}",
+   "body": "{branch}: {title}. Please review and approve or reject."
+  },
+  "request_pending_finance": {
+   "title": "Finance approval needed – {number}",
+   "body": "Estimated cost {amount} SAR exceeds the finance threshold."
+  },
+  "request_pending_pm": {
+   "title": "Projects Manager approval needed – {number}",
+   "body": "Estimated cost {amount} SAR exceeds the Projects Manager threshold."
+  },
+  "request_approved": {
+   "title": "Request {number} approved",
+   "body": "A work order has been created and will be scheduled."
+  },
+  "request_rejected": {
+   "title": "Request {number} rejected",
+   "body": "Reason: {reason}"
+  },
+  "work_order_created": {
+   "title": "Work order {number} to schedule",
+   "body": "New approved work at {branch}."
+  },
+  "task_assigned": {
+   "title": "New task {number}",
+   "body": "{branch} · planned {start}. Open the app to accept."
+  },
+  "task_unassigned": {
+   "title": "Task {number} reassigned",
+   "body": "This work order is no longer assigned to you."
+  },
+  "task_declined": {
+   "title": "Task declined – {number}",
+   "body": "{technician}: {reason}. Please reassign."
+  },
+  "task_completed": {
+   "title": "Work done – {number}",
+   "body": "{technician} completed the work. Please review and approve completion."
+  },
+  "completion_approved": {
+   "title": "Please confirm – {number}",
+   "body": "The work is complete. Confirm and rate the service."
+  },
+  "completion_rejected": {
+   "title": "Returned – {number}",
+   "body": "Team leader: {reason}"
+  },
+  "work_order_closed": {
+   "title": "Closed – {number}",
+   "body": "Requester rating: {score}/5"
+  },
+  "work_order_reopened": {
+   "title": "Reopened – {number}",
+   "body": "Reason: {reason}"
+  },
+  "overrun_pending": {
+   "title": "Cost overrun – {number}",
+   "body": "Actual {amount} SAR vs approved {budget} SAR. Your approval is required."
+  },
+  "overrun_decided": {
+   "title": "Overrun decision – {number}",
+   "body": "Projects Manager decision: {decision}"
+  }
+ },
+ "errors": {
+  "bad_request": "Invalid request",
+  "unauthorized": "Please sign in again",
+  "forbidden": "You do not have permission for this",
+  "not_found": "Not found",
+  "conflict": "Conflict with current data",
+  "required": "Required: {field}",
+  "invalid_number": "Invalid number: {field}",
+  "invalid_value": "Invalid value: {field}",
+  "too_long": "Too long: {field} (max {max})",
+  "invalid_date": "Invalid date: {field}",
+  "invalid_time": "Invalid time (HH:MM)",
+  "payload_too_large": "File is too large",
+  "method_not_allowed": "Not allowed",
+  "invalid_json": "Invalid data",
+  "internal": "Something went wrong. Please try again.",
+  "network": "No connection to the server",
+  "timeout": "The server took too long to answer",
+  "invalid_credentials": "Wrong username or password",
+  "too_many_attempts": "Too many attempts. Try again in a few minutes.",
+  "unknown_setting": "Unknown setting",
+  "pm_threshold_below_finance": "The Projects Manager threshold must not be lower than the Finance threshold",
+  "asset_not_in_branch": "The asset does not belong to this branch",
+  "location_not_in_branch": "The location does not belong to this branch",
+  "asset_or_location_required": "Choose an asset or a location",
+  "unknown_project": "Unknown project reference",
+  "invalid_state": "This action is not possible in the current status",
+  "self_approval": "You cannot approve or reject your own request",
+  "not_a_technician": "The selected user is not an active technician",
+  "end_before_start": "End must be after start",
+  "task_not_active": "The task is no longer open for this action",
+  "timestamp_out_of_range": "The device time is too old or in the future",
+  "photo_required": "Add at least one photo before completing",
+  "overrun_unresolved": "The cost overrun must be approved by the Projects Manager first",
+  "unsupported_file_type": "Only JPEG, PNG, WebP images and PDF files are accepted",
+  "empty_file": "The file is empty",
+  "unknown_operation": "Unknown operation",
+  "forbidden_work_order": "You may not schedule one of these work orders",
+  "master_data_readonly": "This record comes from shared master data and is read-only here",
+  "duplicate_code": "This code is already used",
+  "duplicate": "Already exists",
+  "invalid_vat_number": "VAT number must be 15 digits starting and ending with 3",
+  "cannot_remove_admin_roles": "The administrator role must keep role management",
+  "cannot_remove_own_admin": "You cannot remove your own administrator role",
+  "invalid_phone": "Use international format, e.g. +9665XXXXXXXX",
+  "weak_password": "Password must be at least 8 characters",
+  "invalid_event": "Invalid integration event",
+  "unknown_event_type": "Unknown event type",
+  "unknown_reference": "Unknown reference: {field}",
+  "bad_signature": "Invalid signature"
+ }
+}

@@ -1,0 +1,949 @@
+{
+ "app": {
+  "title": "إدارة الصيانة",
+  "company": "مجموعة منصور القابضة · جدة"
+ },
+ "nav": {
+  "main": "التنقل الرئيسي",
+  "menu": "القائمة",
+  "my_tasks": "مهامي",
+  "dashboard": "لوحة المؤشرات",
+  "requests": "الطلبات",
+  "approvals": "بانتظار اعتمادي",
+  "work_orders": "أوامر العمل",
+  "schedule": "الجدولة",
+  "assets": "الأصول",
+  "procurement": "المشتريات",
+  "admin": "الإدارة",
+  "audit": "سجل التدقيق",
+  "notifications": "الإشعارات"
+ },
+ "common": {
+  "close": "إغلاق",
+  "cancel": "إلغاء",
+  "confirm": "تأكيد",
+  "loading": "جارٍ التحميل…",
+  "empty": "لا توجد بيانات",
+  "no_attachments": "لا توجد مرفقات",
+  "attachments": "الصور والمرفقات",
+  "search": "بحث",
+  "all_statuses": "كل الحالات",
+  "all_priorities": "كل الأولويات",
+  "all_branches": "كل الفروع",
+  "all_teams": "كل الفرق",
+  "choose": "اختر…",
+  "choose_optional": "اختر (اختياري)",
+  "none": "لا يوجد",
+  "saved": "تم الحفظ",
+  "add": "إضافة",
+  "add_photo": "إضافة صورة",
+  "edit": "تعديل",
+  "save": "حفظ",
+  "remove": "إزالة",
+  "back": "رجوع",
+  "minutes": "{n} دقيقة",
+  "language": "اللغة",
+  "calendar": "التقويم"
+ },
+ "calendar": {
+  "both": "ميلادي + هجري",
+  "gregory": "ميلادي",
+  "islamic-umalqura": "هجري (أم القرى)"
+ },
+ "login": {
+  "username": "اسم المستخدم",
+  "password": "كلمة المرور",
+  "submit": "تسجيل الدخول"
+ },
+ "offline": {
+  "offline": "غير متصل · {n} بانتظار المزامنة",
+  "pending": "{n} بانتظار المزامنة",
+  "started_offline": "لا يوجد اتصال – يتم عرض البيانات المحفوظة",
+  "rejected": "رفض الخادم إجراءً تم دون اتصال",
+  "queued_upload": "تمت إضافة {n} ملف لقائمة الرفع",
+  "queued": "تم الحفظ – ستتم المزامنة تلقائياً",
+  "showing_cached": "أنت غير متصل. المهام كما في {when}.",
+  "task_pending": "{n} تغيير على هذه المهمة بانتظار المزامنة",
+  "none": "كل البيانات متزامنة",
+  "synced": "اكتملت المزامنة",
+  "sync_now": "مزامنة الآن"
+ },
+ "fields": {
+  "branch_id": "الفرع / الموقع",
+  "number": "الرقم",
+  "title": "العنوان",
+  "priority": "الأولوية",
+  "status": "الحالة",
+  "estimated_cost": "التكلفة التقديرية",
+  "created_at": "تاريخ الإنشاء",
+  "category_code": "الفئة",
+  "asset_id": "الأصل",
+  "location_id": "الموقع الداخلي",
+  "project_ref": "المشروع المرتبط",
+  "description": "الوصف",
+  "photos": "الصور",
+  "requester": "مقدم الطلب",
+  "team_id": "الفريق",
+  "sla_due_at": "موعد اتفاقية الخدمة",
+  "reason": "السبب",
+  "estimated_minutes": "المدة التقديرية (دقيقة)",
+  "required_skill": "المهارة المطلوبة",
+  "comment": "ملاحظة",
+  "technician_id": "الفني",
+  "planned_start": "البداية المخططة",
+  "planned_end": "النهاية المخططة",
+  "started_at": "بدأ في",
+  "completed_at": "اكتمل في",
+  "ended_at": "انتهى في",
+  "accepted_at": "قُبل في",
+  "approved_budget": "الميزانية المعتمدة",
+  "actual_cost": "التكلفة الفعلية",
+  "overrun_status": "تجاوز التكلفة",
+  "type": "النوع",
+  "amount": "المبلغ",
+  "progress_pct": "نسبة الإنجاز %",
+  "notes": "ملاحظات",
+  "material_id": "المادة",
+  "qty": "الكمية",
+  "unit_cost": "تكلفة الوحدة",
+  "unit_price": "سعر الوحدة",
+  "added_by": "أضيف بواسطة",
+  "minutes": "الدقائق",
+  "supplier_id": "المورد",
+  "subtotal": "المجموع قبل الضريبة",
+  "vat": "ضريبة القيمة المضافة",
+  "total": "الإجمالي",
+  "valid_until": "صالح حتى",
+  "code": "الرمز",
+  "name": "الاسم",
+  "name_ar": "الاسم (عربي)",
+  "name_en": "الاسم (إنجليزي)",
+  "name_ur": "الاسم (أوردو)",
+  "type_code": "نوع الأصل",
+  "manufacturer": "الشركة المصنعة",
+  "model": "الطراز",
+  "serial_no": "الرقم التسلسلي",
+  "install_date": "تاريخ التركيب",
+  "warranty_until": "الضمان حتى",
+  "vat_number": "الرقم الضريبي",
+  "cr_number": "السجل التجاري",
+  "phone": "الهاتف",
+  "email": "البريد الإلكتروني",
+  "categories": "فئات الخدمة",
+  "work_order_id": "أمر العمل",
+  "username": "اسم المستخدم",
+  "full_name": "الاسم الكامل",
+  "whatsapp": "رقم واتساب",
+  "locale": "اللغة",
+  "home_branch_id": "الفرع الأساسي",
+  "hourly_rate": "أجر الساعة (ريال)",
+  "password": "كلمة المرور",
+  "lines": "البنود",
+  "client_ts": "وقت الجهاز",
+  "kind": "النوع",
+  "decision": "القرار",
+  "score": "التقييم",
+  "user_id": "المستخدم",
+  "ops": "العمليات",
+  "assignments": "التكليفات",
+  "scope_id": "النطاق",
+  "scope_type": "نوع النطاق",
+  "role_code": "الدور",
+  "permissions": "الصلاحيات",
+  "entity_type": "نوع السجل",
+  "entity_id": "السجل",
+  "filename": "اسم الملف",
+  "date": "التاريخ",
+  "days": "الأيام",
+  "company_id": "الشركة",
+  "lat": "خط العرض",
+  "lng": "خط الطول",
+  "hours": "ساعات العمل",
+  "access_windows": "نوافذ الدخول",
+  "teams": "الفرق",
+  "level": "المستوى",
+  "ref": "المرجع",
+  "approval": {
+   "pm_threshold": "حد مدير المشاريع"
+  }
+ },
+ "req": {
+  "new": "طلب جديد",
+  "awaiting_hint": "الطلبات الموجودة في مرحلة يمكنك اتخاذ القرار فيها.",
+  "nothing_awaiting": "لا يوجد ما ينتظر قرارك",
+  "asset_hint": "اختر الأصل إن كان معروفاً، وإلا فاختر الموقع.",
+  "sla_hours": "مدة الخدمة {n} ساعة",
+  "project_hint": "فقط إذا كانت المشكلة مرتبطة بمشروع قائم (ربط للاطلاع فقط).",
+  "photos_hint": "يتم ضغط الصور ورفعها في الخلفية.",
+  "submit": "إرسال الطلب",
+  "created": "تم إرسال الطلب {number}",
+  "details": "تفاصيل الطلب",
+  "approval_flow": "مسار الاعتماد",
+  "thresholds": "اعتماد المالية فوق {a} · اعتماد مدير المشاريع فوق {b}",
+  "approve": "اعتماد",
+  "reject": "رفض",
+  "cancel": "إلغاء الطلب",
+  "open_work_order": "أمر العمل {number}",
+  "cost_hint": "بالريال وبدون ضريبة القيمة المضافة. تحدد مراحل الاعتماد التالية.",
+  "approved_toast": "تم الاعتماد"
+ },
+ "step": {
+  "team_leader": "قائد الفريق",
+  "finance": "المالية",
+  "projects_manager": "مدير المشاريع"
+ },
+ "step_state": {
+  "current": "بانتظار القرار",
+  "todo": "لاحقاً",
+  "approved": "معتمد",
+  "rejected": "مرفوض"
+ },
+ "decision": {
+  "approved": "موافقة",
+  "rejected": "رفض"
+ },
+ "req_status": {
+  "submitted": "بانتظار قائد الفريق",
+  "pending_finance": "بانتظار المالية",
+  "pending_pm": "بانتظار مدير المشاريع",
+  "in_progress": "قيد التنفيذ",
+  "closed": "مغلق",
+  "rejected": "مرفوض",
+  "cancelled": "ملغى"
+ },
+ "wo_status": {
+  "open": "غير مجدول",
+  "scheduled": "مجدول",
+  "in_progress": "قيد التنفيذ",
+  "completed": "منجز – بانتظار الاعتماد",
+  "pending_confirmation": "بانتظار تأكيد مقدم الطلب",
+  "closed": "مغلق",
+  "cancelled": "ملغى"
+ },
+ "task_status": {
+  "assigned": "مُسند",
+  "accepted": "مقبول",
+  "declined": "معتذر عنه",
+  "in_progress": "قيد التنفيذ",
+  "completed": "مكتمل",
+  "reassigned": "أعيد إسناده",
+  "cancelled": "ملغى"
+ },
+ "priority": {
+  "critical": "حرجة",
+  "high": "عالية",
+  "medium": "متوسطة",
+  "low": "منخفضة"
+ },
+ "overrun": {
+  "none": "لا يوجد",
+  "pending": "تجاوز – بانتظار الاعتماد",
+  "approved": "تجاوز معتمد",
+  "rejected": "تجاوز مرفوض"
+ },
+ "sla": {
+  "none": "بلا موعد",
+  "on_track": "ضمن الموعد",
+  "at_risk": "معرض للتأخير",
+  "breach": "سيتجاوز الموعد"
+ },
+ "quote_status": {
+  "draft": "مسودة",
+  "received": "مستلم",
+  "selected": "مختار",
+  "rejected": "غير مختار"
+ },
+ "mo_status": {
+  "requested": "مطلوب",
+  "ordered": "تم الطلب",
+  "received": "مستلم",
+  "cancelled": "ملغى"
+ },
+ "mo_action": {
+  "ordered": "تأكيد الطلب",
+  "received": "تأكيد الاستلام",
+  "cancelled": "إلغاء"
+ },
+ "asset_status": {
+  "operational": "يعمل",
+  "degraded": "أداء منخفض",
+  "down": "متوقف",
+  "retired": "مستبعد"
+ },
+ "active": {
+  "yes": "نشط",
+  "no": "غير نشط"
+ },
+ "attachment_kind": {
+  "photo": "صورة",
+  "before": "قبل",
+  "after": "بعد",
+  "document": "مستند"
+ },
+ "cost_type": {
+  "material": "مواد",
+  "labor": "عمالة",
+  "vendor": "مورد / مقاول",
+  "other": "أخرى"
+ },
+ "audit": {
+  "title": "السجل",
+  "show": "عرض السجل",
+  "system": "النظام",
+  "all_entities": "كل أنواع السجلات",
+  "entity_id": "رقم السجل",
+  "action_prefix": "الإجراء (مثل request.)",
+  "at": "الوقت",
+  "actor": "بواسطة",
+  "action": "الإجراء",
+  "entity": "السجل",
+  "changes": "التغييرات",
+  "view_changes": "عرض",
+  "before": "قبل",
+  "after": "بعد"
+ },
+ "audit_action": {
+  "auth": {
+   "login": "تسجيل دخول",
+   "logout_all": "تسجيل خروج من كل الأجهزة"
+  },
+  "request": {
+   "create": "إنشاء طلب",
+   "approve": "اعتماد طلب",
+   "reject": "رفض طلب",
+   "cancel": "إلغاء طلب"
+  },
+  "work_order": {
+   "create": "إنشاء أمر عمل",
+   "assign": "إسناد لفني",
+   "reassign": "إعادة إسناد",
+   "add_material": "إضافة مواد",
+   "add_labor": "إضافة عمالة",
+   "add_cost": "إضافة بند تكلفة",
+   "overrun_raised": "رصد تجاوز في التكلفة",
+   "overrun_approved": "اعتماد التجاوز",
+   "overrun_rejected": "رفض التجاوز",
+   "approve_completion": "اعتماد الإنجاز",
+   "reject_completion": "رفض الإنجاز",
+   "confirm": "تأكيد وتقييم",
+   "dispute": "إعادة فتح من مقدم الطلب",
+   "cancel": "إلغاء أمر العمل"
+  },
+  "task": {
+   "accept": "قبول المهمة",
+   "decline": "الاعتذار عن المهمة",
+   "start": "بدء العمل",
+   "progress": "تحديث الإنجاز",
+   "complete": "إكمال المهمة"
+  },
+  "attendance": {
+   "check_in": "تسجيل حضور",
+   "check_out": "تسجيل انصراف"
+  },
+  "attachment": {
+   "upload": "رفع ملف"
+  },
+  "asset": {
+   "create": "إنشاء أصل",
+   "update": "تحديث أصل"
+  },
+  "branch": {
+   "create": "إنشاء فرع",
+   "update": "تحديث فرع",
+   "hours_update": "تعديل ساعات العمل",
+   "access_windows_update": "تعديل نوافذ الدخول"
+  },
+  "location": {
+   "create": "إنشاء موقع",
+   "update": "تحديث موقع"
+  },
+  "material": {
+   "create": "إنشاء مادة",
+   "update": "تحديث مادة"
+  },
+  "supplier": {
+   "create": "إنشاء مورد",
+   "update": "تحديث مورد"
+  },
+  "quotation": {
+   "create": "تسجيل عرض سعر",
+   "select": "اختيار عرض سعر"
+  },
+  "material_order": {
+   "create": "إنشاء طلب مواد",
+   "status": "تغيير حالة طلب المواد"
+  },
+  "settings": {
+   "update": "تعديل الإعدادات"
+  },
+  "role": {
+   "permissions_update": "تعديل صلاحيات الدور"
+  },
+  "user": {
+   "create": "إنشاء مستخدم",
+   "update": "تحديث مستخدم",
+   "role_add": "منح دور",
+   "role_remove": "سحب دور",
+   "profile_update": "تحديث الملف الشخصي"
+  },
+  "schedule": {
+   "apply": "تطبيق الجدولة"
+  },
+  "integration": {
+   "masterdata": {
+    "company": {
+     "upserted": "مزامنة شركة"
+    },
+    "branch": {
+     "upserted": "مزامنة فرع"
+    },
+    "location": {
+     "upserted": "مزامنة موقع"
+    },
+    "asset": {
+     "upserted": "مزامنة أصل"
+    },
+    "supplier": {
+     "upserted": "مزامنة مورد"
+    }
+   },
+   "projects": {
+    "project": {
+     "upserted": "مزامنة مرجع مشروع"
+    },
+    "asset": {
+     "handed_over": "استلام أصل من مشروع"
+    }
+   }
+  }
+ },
+ "entity": {
+  "request": "طلب",
+  "work_order": "أمر عمل",
+  "task": "مهمة",
+  "asset": "أصل",
+  "attendance": "حضور",
+  "quotation": "عرض سعر",
+  "supplier": "مورد",
+  "settings": "الإعدادات",
+  "role": "دور",
+  "user": "مستخدم",
+  "branch": "فرع",
+  "schedule": "جدولة",
+  "integration": "تكامل",
+  "location": "موقع",
+  "material": "مادة",
+  "material_order": "طلب مواد"
+ },
+ "dash": {
+  "range": "الفترة",
+  "last_7": "آخر 7 أيام",
+  "last_30": "آخر 30 يوماً",
+  "last_90": "آخر 90 يوماً",
+  "last_365": "آخر 12 شهراً",
+  "open_work_orders": "أوامر العمل المفتوحة",
+  "pending_approvals": "طلبات بانتظار الاعتماد",
+  "overdue": "متجاوزة لموعد الخدمة",
+  "overdue_hint": "مفتوحة وتجاوزت موعدها",
+  "sla_compliance": "الالتزام بموعد الخدمة",
+  "closed_n": "{n} مغلق",
+  "avg_resolution": "متوسط زمن الإنجاز",
+  "hours": "{n} ساعة",
+  "avg_rating": "متوسط التقييم",
+  "ratings_n": "{n} تقييم",
+  "cost_actual": "تكلفة الأعمال المغلقة",
+  "budget": "الميزانية",
+  "pending_overruns": "تجاوزات بانتظار القرار",
+  "work_orders_by_status": "أوامر العمل حسب الحالة",
+  "by_category": "أوامر العمل حسب الفئة",
+  "by_branch": "حسب الفرع",
+  "total": "الإجمالي",
+  "open": "مفتوح",
+  "cost": "التكلفة",
+  "rating": "التقييم",
+  "top_assets": "الأصول الأكثر أعطالاً",
+  "work_orders": "أوامر العمل",
+  "technicians": "الفنيون",
+  "completed": "مكتملة",
+  "hours_worked": "الساعات"
+ },
+ "wo": {
+  "only_overruns": "التجاوزات فقط",
+  "cost_vs_budget": "التكلفة / الميزانية",
+  "assign": "إسناد لفني",
+  "reassign": "إعادة إسناد",
+  "approve_completion": "اعتماد الإنجاز",
+  "reject_completion": "إعادة للفني",
+  "decide_overrun": "البت في تجاوز التكلفة",
+  "confirm_and_rate": "تأكيد وتقييم",
+  "dispute": "لم يتم الإصلاح – إعادة فتح",
+  "cancel": "إلغاء أمر العمل",
+  "view_request": "الطلب {number}",
+  "overrun_banner": "التكلفة الفعلية {amount} تتجاوز الميزانية المعتمدة {budget}. يلزم اعتماد مدير المشاريع قبل اعتماد الإنجاز.",
+  "overrun_rejected_banner": "تم رفض تجاوز التكلفة: {reason}. عدّل التكاليف أو أعد رفعه.",
+  "details": "أمر العمل",
+  "completion_notes": "ملاحظات الإنجاز",
+  "rating": "تقييم مقدم الطلب",
+  "costs": "التكاليف",
+  "vat": "ضريبة القيمة المضافة ({pct}%)",
+  "total_with_vat": "الإجمالي شامل الضريبة",
+  "add_material": "إضافة مواد",
+  "add_labor": "إضافة عمالة",
+  "add_cost": "إضافة بند تكلفة",
+  "tasks": "مهام الفنيين",
+  "materials": "المواد المستخدمة",
+  "labor": "وقت العمل",
+  "riyadh_time": "بتوقيت الرياض",
+  "assign_hint": "سيتم إشعار الفني ويمكنه القبول أو الاعتذار.",
+  "other_material": "أخرى (غير مدرجة)",
+  "amount_ex_vat": "المبالغ بدون ضريبة القيمة المضافة",
+  "confirm_hint": "أكّد إنجاز العمل وقيّم الخدمة.",
+  "rating_value": "{score} من 5",
+  "rating_required": "يرجى اختيار التقييم",
+  "thanks_rating": "شكراً لك – تم إغلاق أمر العمل"
+ },
+ "sched": {
+  "date": "التخطيط من",
+  "days": "المدى",
+  "n_days": "{n} يوم",
+  "include_scheduled": "إعادة جدولة الأعمال المجدولة",
+  "run": "اقتراح الجدولة",
+  "intro": "يرتب المخطط القائم على القواعد الأعمال حسب الأولوية وموعد الخدمة، ثم يختار لكل عمل الفني صاحب المهارة المناسبة الذي يمكنه الوصول أولاً ضمن نافذة دخول الموقع ووردية الفني. راجع المقترح ثم طبّق الأسطر التي توافق عليها.",
+  "applied": "تم إسناد {n} أمر عمل",
+  "work_orders": "أوامر العمل المدروسة",
+  "scheduled": "تمت جدولتها",
+  "unassigned": "تعذرت جدولتها",
+  "sla_breaches": "تجاوزات موعد الخدمة",
+  "at_risk_n": "{n} معرضة للتأخير",
+  "travel": "التنقل",
+  "timeline": "الجدول الزمني للفنيين",
+  "proposals": "الإسنادات المقترحة",
+  "apply_selected": "تطبيق المحدد",
+  "slot": "الفترة الزمنية",
+  "sla": "موعد الخدمة",
+  "why": "السبب",
+  "score": "الدرجة",
+  "alternatives": "البدائل التالية",
+  "nothing": "لا توجد أوامر عمل غير مجدولة ضمن نطاقك",
+  "reason": "السبب",
+  "no_technicians": "لا يوجد فنيون ضمن نطاقك",
+  "existing": "مخطط مسبقاً",
+  "no_site_window": "لا توجد نافذة دخول للموقع في هذه الفترة",
+  "no_skilled_technician": "لا يوجد فني لديه مهارة: {skill}",
+  "no_team_technician": "لا يوجد فني مؤهل في الفريق المسند",
+  "no_capacity": "لا توجد فترة متاحة ضمن الورديات ونوافذ الدخول",
+  "technicians_unavailable": "الفنيون المؤهلون غائبون أو في إجازة أو خارج الوردية",
+  "reason_skill": "لديه مهارة {skill} (المستوى {level})",
+  "reason_travel": "{minutes} دقيقة تنقل من {from}",
+  "reason_no_travel": "موجود في الموقع – بدون تنقل",
+  "reason_access_window": "ضمن نافذة دخول الموقع",
+  "reason_cross_team": "من فريق آخر (مسموح بين الفرق)",
+  "reason_sla_breach": "ينتهي بعد موعد الخدمة بـ {minutes} دقيقة",
+  "reason_sla_ok": "ينتهي قبل موعد الخدمة",
+  "reason_best_of": "الأفضل من بين {count} مرشحين"
+ },
+ "attendance": {
+  "present": "حاضر",
+  "absent": "غائب",
+  "checked_out": "انصرف",
+  "unknown": "—"
+ },
+ "tech": {
+  "checked_in": "تم تسجيل الحضور",
+  "checked_out": "تم تسجيل الانصراف",
+  "on_duty": "على رأس العمل",
+  "off_duty": "لم يسجل الحضور",
+  "check_in": "تسجيل حضور",
+  "check_out": "تسجيل انصراف",
+  "no_tasks": "لا توجد مهام مفتوحة",
+  "unscheduled": "الموعد غير محدد",
+  "task_gone": "لم تعد هذه المهمة مسندة إليك",
+  "accepted": "تم قبول المهمة",
+  "started": "تم بدء العمل",
+  "accept": "قبول المهمة",
+  "decline": "اعتذار",
+  "start": "بدء العمل",
+  "complete": "إنهاء المهمة",
+  "completed": "تم إنهاء المهمة",
+  "save_progress": "حفظ الإنجاز",
+  "navigate": "الاتجاهات"
+ },
+ "assets": {
+  "all_types": "كل الأنواع",
+  "new": "أصل جديد",
+  "details": "تفاصيل الأصل",
+  "summary": "ملخص الصيانة",
+  "total_cost": "إجمالي تكلفة الصيانة",
+  "history_work_orders": "سجل أوامر العمل",
+  "history_requests": "سجل الطلبات",
+  "source": "المصدر"
+ },
+ "source": {
+  "local": "هذه الوحدة",
+  "master": "البيانات الرئيسية المشتركة"
+ },
+ "proc": {
+  "quotations": "عروض الأسعار",
+  "suppliers": "الموردون",
+  "material_orders": "طلبات المواد",
+  "new_supplier": "مورد جديد",
+  "new_order": "طلب مواد جديد",
+  "new_quotation": "تسجيل عرض سعر",
+  "select": "اختيار",
+  "selected_toast": "تم اختيار العرض وإضافته لتكاليف أمر العمل",
+  "vat_hint": "15 رقماً تبدأ وتنتهي بالرقم 3",
+  "lines": "البنود",
+  "add_line": "إضافة بند"
+ },
+ "admin": {
+  "settings": "قواعد العمل",
+  "roles": "الأدوار والصلاحيات",
+  "users": "المستخدمون",
+  "sites": "المواقع ونوافذ الدخول",
+  "roles_hint": "لكل صلاحية اختر مدى تطبيقها: الكل، أو نطاق الدور المسند للمستخدم (شركة / فرع / فريق)، أو سجلاته فقط، أو المهام المسندة إليه فقط. يطبقها الخادم على كل طلب.",
+  "role": "الدور",
+  "new_user": "مستخدم جديد",
+  "password_keep": "اتركه فارغاً للإبقاء على كلمة المرور الحالية",
+  "active": "نشط",
+  "teams": "الفرق",
+  "skills": "المهارات (المستوى 1–5)",
+  "add_role": "منح دور",
+  "scope_type": "نوع النطاق",
+  "scope": "النطاق",
+  "sites_hint": "ساعات العمل تحدد أوقات تشغيل الموقع. نوافذ الدخول – إن وجدت – هي الأوقات الوحيدة المسموح فيها بجدولة الصيانة (مثل المولات بعد الإغلاق).",
+  "hours": "ساعات العمل",
+  "access_windows": "نوافذ دخول الصيانة",
+  "always_open": "يعمل على مدار الساعة",
+  "hours_hint": "وقت انتهاء أقدم من وقت البداية يعني أن الفترة تمتد بعد منتصف الليل.",
+  "access_hint": "اتركها فارغة إذا كانت الصيانة مسموحة أثناء ساعات العمل.",
+  "add_window": "إضافة فترة"
+ },
+ "settings_group": {
+  "approval": "الاعتمادات",
+  "sla": "مستويات الخدمة (ساعات الإنجاز)",
+  "finance": "التكاليف",
+  "field": "العمل الميداني",
+  "scheduler": "المجدول",
+  "notifications": "الإشعارات والبيانات"
+ },
+ "settings": {
+  "approval": {
+   "finance_threshold": "اعتماد المالية فوق (ريال) – الحد أ",
+   "pm_threshold": "اعتماد مدير المشاريع فوق (ريال) – الحد ب",
+   "overrun_tolerance_pct": "نسبة التجاوز المسموحة (%)"
+  },
+  "sla": {
+   "hours": "ساعات الإنجاز حسب الأولوية"
+  },
+  "finance": {
+   "vat_pct": "ضريبة القيمة المضافة (%)"
+  },
+  "labor": {
+   "default_hourly_rate": "أجر الساعة الافتراضي (ريال)"
+  },
+  "completion": {
+   "require_photo": "صورة إلزامية لإنهاء المهمة"
+  },
+  "attendance": {
+   "geofence_m": "نطاق تسجيل الحضور (متر)",
+   "grace_minutes": "يعتبر غائباً بعد (دقائق من بدء الوردية)",
+   "max_backdate_hours": "قبول الإجراءات دون اتصال حتى (ساعات)"
+  },
+  "scheduler": {
+   "weights": "أوزان التقييم",
+   "allow_cross_team": "السماح بفنيين من فرق أخرى",
+   "critical_ignores_access_windows": "الأعمال الحرجة تتجاوز نوافذ الدخول",
+   "default_travel_minutes": "زمن التنقل الافتراضي (دقيقة)",
+   "avg_speed_kmh": "متوسط السرعة داخل المدينة (كم/س)",
+   "buffer_minutes": "فاصل بين الأعمال (دقيقة)"
+  },
+  "notifications": {
+   "email_enabled": "إرسال إشعارات البريد",
+   "whatsapp_enabled": "إرسال إشعارات واتساب"
+  },
+  "masterdata": {
+   "allow_local_edit": "السماح بتعديل البيانات الرئيسية المشتركة محلياً"
+  }
+ },
+ "settings_hint": {
+  "approval": {
+   "finance_threshold": "التكلفة التقديرية الأعلى من هذا الحد تحتاج اعتماد المالية.",
+   "pm_threshold": "يجب أن يكون ≥ الحد أ.",
+   "overrun_tolerance_pct": "0 = أي تجاوز يحتاج اعتماد مدير المشاريع."
+  },
+  "labor": {
+   "default_hourly_rate": "يستخدم عند عدم تحديد أجر للفني."
+  },
+  "scheduler": {
+   "weights": "الدرجة الأقل تفوز. موعد الخدمة لكل دقيقة تأخير، والتنقل لكل دقيقة، والبدء/العبء لكل ساعة.",
+   "default_travel_minutes": "يستخدم عند عدم توفر زمن تنقل أو إحداثيات."
+  }
+ },
+ "settings_sub": {
+  "critical": "حرجة",
+  "high": "عالية",
+  "medium": "متوسطة",
+  "low": "منخفضة",
+  "sla": "تأخر موعد الخدمة",
+  "travel": "التنقل",
+  "start_hour": "بدء متأخر",
+  "load_hour": "عبء العمل",
+  "skill": "مكافأة مستوى المهارة",
+  "cross_team": "جزاء فريق آخر"
+ },
+ "perm_module": {
+  "requests": "الطلبات",
+  "work_orders": "أوامر العمل والجدولة",
+  "field": "العمل الميداني",
+  "assets": "الأصول",
+  "procurement": "المشتريات",
+  "reporting": "التقارير",
+  "admin": "الإدارة"
+ },
+ "perm": {
+  "request": {
+   "create": "إنشاء الطلبات",
+   "view": "عرض الطلبات",
+   "cancel": "إلغاء الطلبات",
+   "approve_team": "الاعتماد كقائد فريق",
+   "approve_finance": "الاعتماد كمالية",
+   "approve_pm": "الاعتماد كمدير مشاريع"
+  },
+  "wo": {
+   "view": "عرض أوامر العمل",
+   "assign": "إسناد / إعادة إسناد الفنيين",
+   "add_material": "إضافة المواد",
+   "manage_costs": "إدارة التكاليف والعمالة",
+   "approve_completion": "اعتماد الإنجاز",
+   "approve_overrun": "اعتماد تجاوزات التكلفة",
+   "confirm": "التأكيد والتقييم",
+   "cancel": "إلغاء أوامر العمل"
+  },
+  "schedule": {
+   "run": "تشغيل المجدول"
+  },
+  "task": {
+   "update": "العمل على المهام"
+  },
+  "attendance": {
+   "record": "تسجيل الحضور",
+   "view": "عرض الحضور"
+  },
+  "asset": {
+   "view": "عرض الأصول وسجلها",
+   "manage": "إدارة الأصول"
+  },
+  "supplier": {
+   "view": "عرض الموردين",
+   "manage": "إدارة الموردين"
+  },
+  "quotation": {
+   "view": "عرض عروض الأسعار",
+   "manage": "إدارة عروض الأسعار"
+  },
+  "material_order": {
+   "manage": "إدارة طلبات المواد"
+  },
+  "dashboard": {
+   "view": "عرض لوحات المؤشرات"
+  },
+  "settings": {
+   "manage": "إدارة قواعد العمل"
+  },
+  "roles": {
+   "manage": "إدارة الأدوار والصلاحيات"
+  },
+  "users": {
+   "manage": "إدارة المستخدمين"
+  },
+  "masterdata": {
+   "manage": "إدارة المواقع والقوائم"
+  },
+  "audit": {
+   "view": "عرض سجل التدقيق"
+  },
+  "integration": {
+   "view": "قراءة أحداث التكامل"
+  }
+ },
+ "scope_mode": {
+  "all": "الكل",
+  "scope": "ضمن نطاق الدور",
+  "own": "سجلاته فقط",
+  "assigned": "المسند إليه فقط",
+  "none": "— غير مسموح —"
+ },
+ "scope_type": {
+  "all": "الكل",
+  "company": "شركة",
+  "branch": "فرع",
+  "team": "فريق"
+ },
+ "role": {
+  "requester": "مقدم طلب",
+  "team_leader": "قائد فريق",
+  "planner": "مخطط / موزع",
+  "technician": "فني",
+  "procurement": "مشتريات",
+  "finance": "مالية",
+  "projects_manager": "مدير المشاريع",
+  "executive": "تنفيذي",
+  "admin": "مسؤول النظام"
+ },
+ "weekday": {
+  "0": "الأحد",
+  "1": "الاثنين",
+  "2": "الثلاثاء",
+  "3": "الأربعاء",
+  "4": "الخميس",
+  "5": "الجمعة",
+  "6": "السبت"
+ },
+ "weekday_short": {
+  "0": "أحد",
+  "1": "اثنين",
+  "2": "ثلاثاء",
+  "3": "أربعاء",
+  "4": "خميس",
+  "5": "جمعة",
+  "6": "سبت"
+ },
+ "branch_type": {
+  "shop": "محل",
+  "mall": "معرض في مول",
+  "factory": "مصنع",
+  "office": "مكتب",
+  "warehouse": "مستودع",
+  "showroom": "صالة عرض"
+ },
+ "notif": {
+  "mark_all_read": "تحديد الكل كمقروء",
+  "empty": "لا توجد إشعارات"
+ },
+ "profile": {
+  "account": "الحساب",
+  "notifications": "قنوات الإشعارات",
+  "notify_email": "البريد الإلكتروني",
+  "notify_whatsapp": "واتساب",
+  "offline": "قائمة العمل دون اتصال",
+  "logout_all": "تسجيل الخروج من كل الأجهزة",
+  "logout": "تسجيل الخروج"
+ },
+ "notify": {
+  "request_submitted": {
+   "title": "طلب صيانة جديد {number}",
+   "body": "{branch}: {title}. يرجى المراجعة والاعتماد أو الرفض."
+  },
+  "request_pending_finance": {
+   "title": "مطلوب اعتماد المالية – {number}",
+   "body": "التكلفة التقديرية {amount} ريال تتجاوز حد المالية."
+  },
+  "request_pending_pm": {
+   "title": "مطلوب اعتماد مدير المشاريع – {number}",
+   "body": "التكلفة التقديرية {amount} ريال تتجاوز حد مدير المشاريع."
+  },
+  "request_approved": {
+   "title": "تم اعتماد الطلب {number}",
+   "body": "تم إنشاء أمر عمل وستتم جدولته."
+  },
+  "request_rejected": {
+   "title": "تم رفض الطلب {number}",
+   "body": "السبب: {reason}"
+  },
+  "work_order_created": {
+   "title": "أمر عمل {number} بحاجة للجدولة",
+   "body": "عمل معتمد جديد في {branch}."
+  },
+  "task_assigned": {
+   "title": "مهمة جديدة {number}",
+   "body": "{branch} · الموعد {start}. افتح التطبيق للقبول."
+  },
+  "task_unassigned": {
+   "title": "أعيد إسناد المهمة {number}",
+   "body": "لم يعد أمر العمل هذا مسنداً إليك."
+  },
+  "task_declined": {
+   "title": "اعتذار عن مهمة – {number}",
+   "body": "{technician}: {reason}. يرجى إعادة الإسناد."
+  },
+  "task_completed": {
+   "title": "تم إنجاز العمل – {number}",
+   "body": "أنجز {technician} العمل. يرجى المراجعة واعتماد الإنجاز."
+  },
+  "completion_approved": {
+   "title": "يرجى التأكيد – {number}",
+   "body": "تم إنجاز العمل. أكّد وقيّم الخدمة."
+  },
+  "completion_rejected": {
+   "title": "أعيد العمل – {number}",
+   "body": "قائد الفريق: {reason}"
+  },
+  "work_order_closed": {
+   "title": "أغلق – {number}",
+   "body": "تقييم مقدم الطلب: {score}/5"
+  },
+  "work_order_reopened": {
+   "title": "أعيد فتحه – {number}",
+   "body": "السبب: {reason}"
+  },
+  "overrun_pending": {
+   "title": "تجاوز تكلفة – {number}",
+   "body": "الفعلية {amount} ريال مقابل المعتمد {budget} ريال. مطلوب اعتمادك."
+  },
+  "overrun_decided": {
+   "title": "قرار التجاوز – {number}",
+   "body": "قرار مدير المشاريع: {decision}"
+  }
+ },
+ "errors": {
+  "bad_request": "طلب غير صالح",
+  "unauthorized": "يرجى تسجيل الدخول مرة أخرى",
+  "forbidden": "لا تملك صلاحية لهذا الإجراء",
+  "not_found": "غير موجود",
+  "conflict": "تعارض مع البيانات الحالية",
+  "required": "حقل مطلوب: {field}",
+  "invalid_number": "رقم غير صالح: {field}",
+  "invalid_value": "قيمة غير صالحة: {field}",
+  "too_long": "نص طويل: {field} (الحد {max})",
+  "invalid_date": "تاريخ غير صالح: {field}",
+  "invalid_time": "وقت غير صالح (HH:MM)",
+  "payload_too_large": "الملف كبير جداً",
+  "method_not_allowed": "غير مسموح",
+  "invalid_json": "بيانات غير صالحة",
+  "internal": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+  "network": "لا يوجد اتصال بالخادم",
+  "timeout": "تأخر رد الخادم",
+  "invalid_credentials": "اسم المستخدم أو كلمة المرور غير صحيحة",
+  "too_many_attempts": "محاولات كثيرة. حاول بعد دقائق.",
+  "unknown_setting": "إعداد غير معروف",
+  "pm_threshold_below_finance": "يجب ألا يقل حد مدير المشاريع عن حد المالية",
+  "asset_not_in_branch": "الأصل لا يتبع هذا الفرع",
+  "location_not_in_branch": "الموقع لا يتبع هذا الفرع",
+  "asset_or_location_required": "اختر أصلاً أو موقعاً",
+  "unknown_project": "مرجع مشروع غير معروف",
+  "invalid_state": "لا يمكن تنفيذ هذا الإجراء في الحالة الحالية",
+  "self_approval": "لا يمكنك اعتماد أو رفض طلبك",
+  "not_a_technician": "المستخدم المختار ليس فنياً نشطاً",
+  "end_before_start": "يجب أن تكون النهاية بعد البداية",
+  "task_not_active": "لم تعد المهمة متاحة لهذا الإجراء",
+  "timestamp_out_of_range": "وقت الجهاز قديم جداً أو في المستقبل",
+  "photo_required": "أضف صورة واحدة على الأقل قبل الإنهاء",
+  "overrun_unresolved": "يجب اعتماد تجاوز التكلفة من مدير المشاريع أولاً",
+  "unsupported_file_type": "يقبل فقط صور JPEG و PNG و WebP وملفات PDF",
+  "empty_file": "الملف فارغ",
+  "unknown_operation": "عملية غير معروفة",
+  "forbidden_work_order": "لا يمكنك جدولة أحد أوامر العمل هذه",
+  "master_data_readonly": "هذا السجل من البيانات الرئيسية المشتركة وللاطلاع فقط هنا",
+  "duplicate_code": "هذا الرمز مستخدم مسبقاً",
+  "duplicate": "موجود مسبقاً",
+  "invalid_vat_number": "الرقم الضريبي 15 رقماً يبدأ وينتهي بـ 3",
+  "cannot_remove_admin_roles": "يجب أن يحتفظ دور المسؤول بإدارة الأدوار",
+  "cannot_remove_own_admin": "لا يمكنك إزالة دور المسؤول الخاص بك",
+  "invalid_phone": "استخدم الصيغة الدولية مثل +9665XXXXXXXX",
+  "weak_password": "يجب ألا تقل كلمة المرور عن 8 أحرف",
+  "invalid_event": "حدث تكامل غير صالح",
+  "unknown_event_type": "نوع حدث غير معروف",
+  "unknown_reference": "مرجع غير معروف: {field}",
+  "bad_signature": "توقيع غير صالح"
+ }
+}
