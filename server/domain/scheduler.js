@@ -45,8 +45,14 @@ export function computeSchedule(input) {
     available: subtractIntervals(t.shifts, t.unavailable || []),
   }]));
 
+  // Optional AI guidance: an order of work (most urgent first) and a preferred technician per work order.
+  // It only changes the order and adds a bonus; every hard rule (skills, shifts, site windows) still applies.
+  const aiRank = new Map((input.aiOrder || []).map((id, i) => [id, i]));
+  const preferred = input.preferred || {};
+  const rankOf = (wo) => (aiRank.has(wo.id) ? aiRank.get(wo.id) : Infinity);
   const ordered = [...workOrders].sort((a, b) =>
-    (PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority])
+    (aiRank.size ? rankOf(a) - rankOf(b) : 0)
+    || (PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority])
     || ((a.sla_due ?? Infinity) - (b.sla_due ?? Infinity))
     || (a.created - b.created));
 
@@ -87,6 +93,7 @@ export function computeSchedule(input) {
         load: w.load_hour * (st.loadMin / 60),
         skill: -w.skill * (level - 1),
         cross_team: inTeam ? 0 : w.cross_team,
+        ai: preferred[wo.id] === t.id ? -(w.ai_preference ?? 0) : 0,
       };
       const score = Object.values(parts).reduce((a, b) => a + b, 0);
       options.push({ t, slot, score, parts, lateMin, level, inTeam });
@@ -113,6 +120,7 @@ export function computeSchedule(input) {
     reasonsOut.push({ key: best.slot.travel ? 'sched.reason_travel' : 'sched.reason_no_travel', params: { minutes: best.slot.travel, from: best.slot.from_branch_id } });
     if (site.uses === 'access' && !ignoreWindows) reasonsOut.push({ key: 'sched.reason_access_window' });
     if (!best.inTeam) reasonsOut.push({ key: 'sched.reason_cross_team' });
+    if (preferred[wo.id] !== undefined) reasonsOut.push({ key: preferred[wo.id] === best.t.id ? 'sched.reason_ai_pick' : 'sched.reason_ai_overruled' });
     if (slaRisk === 'breach') reasonsOut.push({ key: 'sched.reason_sla_breach', params: { minutes: Math.round(best.lateMin) } });
     else if (slaRisk !== 'none') reasonsOut.push({ key: 'sched.reason_sla_ok' });
     if (options.length > 1) reasonsOut.push({ key: 'sched.reason_best_of', params: { count: options.length } });
@@ -223,7 +231,7 @@ export function loadScheduleInput(ctx, { date, days = 1, teamId = null, workOrde
     else sites[b.id] = { uses: 'any', windows: [] };
   }
 
-  const techRows = db.all(`SELECT DISTINCT u.id, u.full_name, u.home_branch_id FROM users u
+  const techRows = db.all(`SELECT DISTINCT u.id, u.full_name, u.home_branch_id, u.availability, u.availability_until FROM users u
       JOIN user_roles ur ON ur.user_id = u.id AND ur.role_code = 'technician' WHERE u.active = 1`);
   const grace = getSetting(db, 'attendance.grace_minutes') * MIN;
   const today = localDate(now);
@@ -239,6 +247,10 @@ export function loadScheduleInput(ctx, { date, days = 1, teamId = null, workOrde
     const unavailable = db.all('SELECT from_at, to_at FROM technician_leave WHERE user_id = ? AND to_at > ? AND from_at < ?',
       u.id, new Date(horizonStart).toISOString(), new Date(horizonEnd).toISOString())
       .map((l) => [Date.parse(l.from_at), Date.parse(l.to_at)]);
+    // Marked unavailable by the maintenance manager (until a time, or until cleared).
+    if (u.availability === 'unavailable' && (!u.availability_until || Date.parse(u.availability_until) > now)) {
+      unavailable.push([Math.min(now, horizonStart), u.availability_until ? Date.parse(u.availability_until) : horizonEnd]);
+    }
 
     // Attendance today: checked in ⇒ start from that branch; shift started > grace ago without check-in ⇒ absent today.
     let startBranch = u.home_branch_id;
@@ -283,7 +295,7 @@ export function loadScheduleInput(ctx, { date, days = 1, teamId = null, workOrde
   };
 }
 
-export function proposeSchedule(ctx, body = {}) {
+export function proposeSchedule(ctx, body = {}, guidance = null) {
   const { db, user } = ctx;
   authorize(user, 'schedule.run');
   const date = body.date || localDate(Date.now());
@@ -295,6 +307,7 @@ export function proposeSchedule(ctx, body = {}) {
     workOrderIds: Array.isArray(body.work_order_ids) ? body.work_order_ids.map(Number) : null,
     includeScheduled: !!body.include_scheduled,
   });
+  if (guidance) Object.assign(input, guidance);
   const result = computeSchedule(input);
 
   // Enrich for display.

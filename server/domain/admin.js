@@ -24,6 +24,10 @@ export function publicSettings(ctx) {
     'sla.hours': s['sla.hours'],
     'finance.vat_pct': s['finance.vat_pct'],
     'completion.require_photo': s['completion.require_photo'],
+    'field.require_diagnosis': s['field.require_diagnosis'],
+    'field.require_before_photo': s['field.require_before_photo'],
+    'attendance.require_selfie': s['attendance.require_selfie'],
+    'ai.enabled': s['ai.enabled'],
   };
 }
 export function updateSettings(ctx, body) {

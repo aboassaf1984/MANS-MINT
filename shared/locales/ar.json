@@ -16,7 +16,8 @@
   "procurement": "المشتريات",
   "admin": "الإدارة",
   "audit": "سجل التدقيق",
-  "notifications": "الإشعارات"
+  "notifications": "الإشعارات",
+  "team_board": "لوحة الفريق"
  },
  "common": {
   "close": "إغلاق",
@@ -43,7 +44,10 @@
   "back": "رجوع",
   "minutes": "{n} دقيقة",
   "language": "اللغة",
-  "calendar": "التقويم"
+  "calendar": "التقويم",
+  "refresh": "تحديث",
+  "next": "التالي",
+  "optional": "(اختياري)"
  },
  "calendar": {
   "both": "ميلادي + هجري",
@@ -165,7 +169,12 @@
   "ref": "المرجع",
   "approval": {
    "pm_threshold": "حد مدير المشاريع"
-  }
+  },
+  "diagnosis": "توثيق المشكلة",
+  "helper_ids": "المساعدون",
+  "until": "حتى",
+  "availability": "التوفر",
+  "note": "ملاحظة"
  },
  "req": {
   "new": "طلب جديد",
@@ -278,7 +287,8 @@
   "photo": "صورة",
   "before": "قبل",
   "after": "بعد",
-  "document": "مستند"
+  "document": "مستند",
+  "selfie": "صورة الحضور"
  },
  "cost_type": {
   "material": "مواد",
@@ -311,7 +321,8 @@
    "create": "إنشاء طلب",
    "approve": "اعتماد طلب",
    "reject": "رفض طلب",
-   "cancel": "إلغاء طلب"
+   "cancel": "إلغاء طلب",
+   "ai_triage": "تحليل ذكي للطلب"
   },
   "work_order": {
    "create": "إنشاء أمر عمل",
@@ -334,7 +345,9 @@
    "decline": "الاعتذار عن المهمة",
    "start": "بدء العمل",
    "progress": "تحديث الإنجاز",
-   "complete": "إكمال المهمة"
+   "complete": "إكمال المهمة",
+   "depart": "الفني في الطريق",
+   "arrive": "وصل الموقع"
   },
   "attendance": {
    "check_in": "تسجيل حضور",
@@ -384,10 +397,12 @@
    "update": "تحديث مستخدم",
    "role_add": "منح دور",
    "role_remove": "سحب دور",
-   "profile_update": "تحديث الملف الشخصي"
+   "profile_update": "تحديث الملف الشخصي",
+   "availability": "تغيير توفر الفني"
   },
   "schedule": {
-   "apply": "تطبيق الجدولة"
+   "apply": "تطبيق الجدولة",
+   "ai_dispatch": "جدولة ذكية"
   },
   "integration": {
    "masterdata": {
@@ -500,7 +515,11 @@
   "confirm_hint": "أكّد إنجاز العمل وقيّم الخدمة.",
   "rating_value": "{score} من 5",
   "rating_required": "يرجى اختيار التقييم",
-  "thanks_rating": "شكراً لك – تم إغلاق أمر العمل"
+  "thanks_rating": "شكراً لك – تم إغلاق أمر العمل",
+  "timeline": "مسار التنفيذ",
+  "travel_took": "الوصول خلال {n} دقيقة",
+  "distance_from_site": "{n} م من الموقع",
+  "work_took": "مدة العمل {n} دقيقة"
  },
  "sched": {
   "date": "التخطيط من",
@@ -540,7 +559,9 @@
   "reason_cross_team": "من فريق آخر (مسموح بين الفرق)",
   "reason_sla_breach": "ينتهي بعد موعد الخدمة بـ {minutes} دقيقة",
   "reason_sla_ok": "ينتهي قبل موعد الخدمة",
-  "reason_best_of": "الأفضل من بين {count} مرشحين"
+  "reason_best_of": "الأفضل من بين {count} مرشحين",
+  "reason_ai_pick": "اختيار الذكاء الاصطناعي",
+  "reason_ai_overruled": "لم يُعتمد اختيار الذكاء الاصطناعي بسبب قواعد الجدولة (مهارة/مناوبة/موعد)"
  },
  "attendance": {
   "present": "حاضر",
@@ -566,7 +587,18 @@
   "complete": "إنهاء المهمة",
   "completed": "تم إنهاء المهمة",
   "save_progress": "حفظ الإنجاز",
-  "navigate": "الاتجاهات"
+  "navigate": "الاتجاهات",
+  "selfie_needed": "التقط صورة لنفسك في الموقع لتسجيل الحضور",
+  "on_my_way": "أنا في الطريق",
+  "departed": "تم إبلاغ صاحب الطلب أنك في الطريق",
+  "arrived_btn": "وصلت الموقع",
+  "arrived": "تم تسجيل الوصول",
+  "crew": "الفريق",
+  "before_photo": "صورة قبل العمل",
+  "after_photo": "صورة بعد الإنجاز",
+  "start_hint": "وثّق المشكلة قبل البدء: ماذا وجدت، مع صورة قبل العمل.",
+  "start_hint_helper": "أنت مساعد في هذه المهمة؛ التوثيق مسؤولية الفني المسؤول.",
+  "diagnosis_placeholder": "مثال: تسرب من وصلة أسفل المغسلة، تم إغلاق المحبس"
  },
  "assets": {
   "all_types": "كل الأنواع",
@@ -624,7 +656,8 @@
   "finance": "التكاليف",
   "field": "العمل الميداني",
   "scheduler": "المجدول",
-  "notifications": "الإشعارات والبيانات"
+  "notifications": "الإشعارات والبيانات",
+  "ai": "الذكاء الاصطناعي"
  },
  "settings": {
   "approval": {
@@ -647,7 +680,8 @@
   "attendance": {
    "geofence_m": "نطاق تسجيل الحضور (متر)",
    "grace_minutes": "يعتبر غائباً بعد (دقائق من بدء الوردية)",
-   "max_backdate_hours": "قبول الإجراءات دون اتصال حتى (ساعات)"
+   "max_backdate_hours": "قبول الإجراءات دون اتصال حتى (ساعات)",
+   "require_selfie": "صورة شخصية عند تسجيل الحضور"
   },
   "scheduler": {
    "weights": "أوزان التقييم",
@@ -663,6 +697,14 @@
   },
   "masterdata": {
    "allow_local_edit": "السماح بتعديل البيانات الرئيسية المشتركة محلياً"
+  },
+  "field": {
+   "require_diagnosis": "توثيق المشكلة إلزامي قبل بدء العمل",
+   "require_before_photo": "صورة «قبل» إلزامية قبل بدء العمل"
+  },
+  "ai": {
+   "enabled": "تفعيل اقتراحات الذكاء الاصطناعي",
+   "auto_triage": "تحليل الطلبات الجديدة تلقائياً"
   }
  },
  "settings_hint": {
@@ -677,6 +719,12 @@
   "scheduler": {
    "weights": "الدرجة الأقل تفوز. موعد الخدمة لكل دقيقة تأخير، والتنقل لكل دقيقة، والبدء/العبء لكل ساعة.",
    "default_travel_minutes": "يستخدم عند عدم توفر زمن تنقل أو إحداثيات."
+  },
+  "ai": {
+   "enabled": "يتطلب مفتاح Anthropic API على الخادم. الاقتراحات لا تُطبّق إلا بموافقة شخص."
+  },
+  "attendance": {
+   "require_selfie": "تظهر الصورة للمدير في لوحة الفريق."
   }
  },
  "settings_sub": {
@@ -689,7 +737,8 @@
   "start_hour": "بدء متأخر",
   "load_hour": "عبء العمل",
   "skill": "مكافأة مستوى المهارة",
-  "cross_team": "جزاء فريق آخر"
+  "cross_team": "جزاء فريق آخر",
+  "ai_preference": "وزن اختيار الذكاء الاصطناعي"
  },
  "perm_module": {
   "requests": "الطلبات",
@@ -818,7 +867,8 @@
  },
  "notif": {
   "mark_all_read": "تحديد الكل كمقروء",
-  "empty": "لا توجد إشعارات"
+  "empty": "لا توجد إشعارات",
+  "new_count": "{n} إشعار جديد"
  },
  "profile": {
   "account": "الحساب",
@@ -893,6 +943,10 @@
   "overrun_decided": {
    "title": "قرار التجاوز – {number}",
    "body": "قرار مدير المشاريع: {decision}"
+  },
+  "tech_on_the_way": {
+   "title": "الفني في الطريق – {number}",
+   "body": "{technician} في طريقه إلى موقعكم للطلب {number}."
   }
  },
  "errors": {
@@ -944,6 +998,89 @@
   "invalid_event": "حدث تكامل غير صالح",
   "unknown_event_type": "نوع حدث غير معروف",
   "unknown_reference": "مرجع غير معروف: {field}",
-  "bad_signature": "توقيع غير صالح"
+  "bad_signature": "توقيع غير صالح",
+  "diagnosis_required": "اكتب وصفاً للمشكلة قبل بدء العمل",
+  "before_photo_required": "التقط صورة «قبل العمل» أولاً",
+  "ai_disabled": "الذكاء الاصطناعي متوقف من الإعدادات",
+  "ai_not_configured": "الذكاء الاصطناعي غير مفعّل على الخادم (لا يوجد مفتاح API)",
+  "ai_sdk_missing": "مكتبة الذكاء الاصطناعي غير مثبتة على الخادم (npm install)",
+  "ai_auth_failed": "مفتاح الذكاء الاصطناعي غير صالح",
+  "ai_rate_limited": "خدمة الذكاء الاصطناعي مشغولة، حاول بعد قليل",
+  "ai_unavailable": "تعذر الوصول لخدمة الذكاء الاصطناعي",
+  "ai_refused": "رفض الذكاء الاصطناعي هذا الطلب",
+  "ai_incomplete": "رد الذكاء الاصطناعي غير مكتمل، حاول مجدداً",
+  "ai_bad_output": "رد غير مفهوم من الذكاء الاصطناعي، حاول مجدداً"
+ },
+ "team": {
+  "title": "لوحة الفريق المباشرة",
+  "updated": "آخر تحديث {when} · يتحدث تلقائياً كل 30 ثانية",
+  "all_teams": "كل الفرق",
+  "no_technicians": "لا يوجد فنيون بهذه الحالة",
+  "queue": "طلبات بانتظار فني",
+  "queue_empty": "لا توجد أوامر عمل بانتظار الإسناد",
+  "helper": "مساعد",
+  "lead": "الفني المسؤول",
+  "helpers": "أعضاء مساعدون في الفريق",
+  "until": "حتى {time}",
+  "until_label": "حتى الساعة",
+  "until_hint": "اتركه فارغاً حتى تعيده يدوياً إلى «متاح»",
+  "checked_in_at": "حضر {time}",
+  "outside_site": "خارج نطاق الموقع",
+  "selfie": "صورة الحضور",
+  "done_today": "{n} منجزة اليوم",
+  "waiting_jobs": "{n} مهمة تالية",
+  "give_job": "إسناد مهمة",
+  "give_job_to": "إسناد مهمة إلى {name}",
+  "make_unavailable": "غير متاح",
+  "make_available": "إعادة إلى متاح",
+  "skill_level": "مستوى المهارة {n}",
+  "no_skill": "لا يملك المهارة",
+  "ai_crew": "اقتراح الذكاء الاصطناعي: فريق من {n} فنيين"
+ },
+ "team_status": {
+  "available": "متاح",
+  "on_the_way": "في الطريق",
+  "on_site": "وصل الموقع",
+  "working": "يعمل الآن",
+  "late": "متأخر / لم يحضر",
+  "not_checked_in": "لم يسجل حضوره بعد",
+  "unavailable": "غير متاح",
+  "on_leave": "في إجازة",
+  "checked_out": "انصرف",
+  "off_shift": "خارج المناوبة"
+ },
+ "field_stage": {
+  "assigned": "بانتظار التحرك",
+  "accepted": "مقبولة",
+  "on_the_way": "في الطريق",
+  "on_site": "وصل الموقع",
+  "working": "جاري العمل",
+  "done": "تم"
+ },
+ "ai": {
+  "run": "تحليل بالذكاء الاصطناعي",
+  "rerun": "إعادة التحليل",
+  "thinking": "جارٍ التحليل…",
+  "triage_title": "تحليل ذكي للطلب",
+  "confidence_low": "ثقة منخفضة",
+  "confidence_medium": "ثقة متوسطة",
+  "confidence_high": "ثقة عالية",
+  "crew_size": "عدد الفنيين المقترح",
+  "likely_causes": "الأسباب المحتملة",
+  "safety": "تنبيهات السلامة",
+  "materials": "مواد قد تلزم",
+  "questions": "أسئلة لصاحب الطلب",
+  "disclaimer": "اقتراح آلي للمساعدة فقط؛ القرار لقائد الفريق.",
+  "none_yet": "لم يُحلَّل هذا الطلب بعد.",
+  "use_in_approval": "اعتماد باستخدام الاقتراح",
+  "prefilled": "تمت تعبئة النموذج من اقتراح الذكاء الاصطناعي؛ راجعه وعدّل ما يلزم.",
+  "smart_schedule": "جدولة ذكية",
+  "dispatch_title": "رأي الذكاء الاصطناعي في توزيع العمل",
+  "dispatch_note": "رتّب الذكاء الاصطناعي الأولويات واقترح الفني لكل مهمة، ثم بنى المجدول الجدول مع احترام المهارات والمناوبات ونوافذ دخول المواقع. راجع ثم اعتمد.",
+  "recommendation": "توصية الذكاء الاصطناعي",
+  "urgency_now": "فوراً",
+  "urgency_today": "اليوم",
+  "urgency_this_week": "هذا الأسبوع",
+  "urgency_can_wait": "يمكن تأجيله"
  }
 }

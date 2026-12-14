@@ -23,8 +23,11 @@ test('full field cycle through the offline queue, with overrun and rating', asyn
   const task = app.db.get('SELECT * FROM tasks WHERE work_order_id = ?', wo.id);
 
   const twoHoursAgo = new Date(Date.now() - 2 * 3600000).toISOString();
+  // Problem documentation: a "before" photo is queued ahead of the start op.
+  const before = await app.call('tech.imran', 'POST', `/api/attachments?entity_type=task&entity_id=${task.id}&kind=before&filename=b.jpg`, TINY_JPEG, { 'content-type': 'image/jpeg', 'x-op-id': 'before-op-1' });
+  assert.equal(before.status, 201);
   const accept = op('task.accept', { task_id: task.id }, { client_ts: twoHoursAgo });
-  const start = op('task.start', { task_id: task.id }, { client_ts: twoHoursAgo });
+  const start = op('task.start', { task_id: task.id, diagnosis: 'Low refrigerant, filters clogged' }, { client_ts: twoHoursAgo });
   const material = op('material.add', { work_order_id: wo.id, material_id: app.db.get(`SELECT id FROM materials WHERE code = 'GAS-410'`).id, qty: 3, task_id: task.id });
   const completeNoPhoto = op('task.complete', { task_id: task.id, notes: 'Recharged gas' });
   let r = await sync('tech.imran', [accept, start, material, completeNoPhoto]);
@@ -108,4 +111,72 @@ test('a device clock earlier than the assignment cannot backdate an action', asy
   assert.equal(r.body.results[0].status, 'applied');
   const accepted = app.db.get('SELECT accepted_at FROM tasks WHERE id = ?', task.id).accepted_at;
   assert.ok(accepted >= task.created_at, 'clamped to the assignment time');
+});
+
+test('on the way → arrived → start needs diagnosis and a before photo; the crew follows the lead', async () => {
+  const wo = await approvedWo(400);
+  const a = await app.call('tl.hvac', 'POST', `/api/work-orders/${wo.id}/assign`, { technician_id: app.ids.u['tech.imran'], helper_ids: [app.ids.u['tech.bilal']] });
+  assert.equal(a.status, 200, JSON.stringify(a.body));
+  const lead = app.db.get(`SELECT * FROM tasks WHERE work_order_id = ? AND role = 'lead'`, wo.id);
+  const helper = app.db.get(`SELECT * FROM tasks WHERE work_order_id = ? AND role = 'helper'`, wo.id);
+  assert.equal(helper.assignee_id, app.ids.u['tech.bilal']);
+  assert.ok(app.db.get(`SELECT 1 FROM notifications WHERE user_id = ? AND template = 'task_assigned'`, app.ids.u['tech.bilal']), 'helper is notified');
+
+  const branch = app.db.get('SELECT lat, lng FROM branches WHERE id = ?', wo.branch_id);
+  let r = await sync('tech.imran', [op('task.depart', { task_id: lead.id }), op('task.arrive', { task_id: lead.id, lat: branch.lat + 0.0005, lng: branch.lng })]);
+  assert.deepEqual(r.body.results.map((x) => x.status), ['applied', 'applied']);
+  let t = app.db.get('SELECT * FROM tasks WHERE id = ?', lead.id);
+  assert.equal(t.status, 'accepted'); assert.ok(t.departed_at && t.arrived_at);
+  assert.ok(t.arrival_distance_m > 30 && t.arrival_distance_m < 80, `distance ${t.arrival_distance_m}`);
+  assert.ok(app.db.get(`SELECT 1 FROM notifications WHERE user_id = ? AND template = 'tech_on_the_way'`, app.ids.u['req.redsea']), 'requester told the technician is on the way');
+
+  r = await sync('tech.imran', [op('task.start', { task_id: lead.id })]);
+  assert.equal(r.body.results[0].error, 'errors.diagnosis_required');
+  r = await sync('tech.imran', [op('task.start', { task_id: lead.id, diagnosis: 'Fan motor bearing worn' })]);
+  assert.equal(r.body.results[0].error, 'errors.before_photo_required');
+  await app.call('tech.imran', 'POST', `/api/attachments?entity_type=task&entity_id=${lead.id}&kind=before`, TINY_JPEG, { 'content-type': 'image/jpeg' });
+  r = await sync('tech.imran', [op('task.start', { task_id: lead.id, diagnosis: 'Fan motor bearing worn' })]);
+  assert.equal(r.body.results[0].status, 'applied');
+  assert.equal(app.db.get('SELECT diagnosis FROM tasks WHERE id = ?', lead.id).diagnosis, 'Fan motor bearing worn');
+
+  // Helper starts without the lead's documentation duties.
+  r = await sync('tech.bilal', [op('task.start', { task_id: helper.id })]);
+  assert.equal(r.body.results[0].status, 'applied');
+
+  // Board shows both in the field.
+  const board = await app.call('tl.hvac', 'GET', '/api/team-board');
+  const imran = board.body.technicians.find((x) => x.id === app.ids.u['tech.imran']);
+  assert.equal(imran.status, 'working');
+  assert.equal(imran.current.work_order_id, wo.id);
+
+  await app.call('tech.imran', 'POST', `/api/attachments?entity_type=task&entity_id=${lead.id}&kind=after`, TINY_JPEG, { 'content-type': 'image/jpeg' });
+  r = await sync('tech.imran', [op('task.complete', { task_id: lead.id, notes: 'Replaced bearing' })]);
+  assert.equal(r.body.results[0].status, 'applied');
+  assert.equal(app.db.get('SELECT status FROM tasks WHERE id = ?', helper.id).status, 'completed', 'lead closes the crew');
+  assert.equal(app.db.get('SELECT status FROM work_orders WHERE id = ?', wo.id).status, 'completed');
+});
+
+test('manager marks a technician unavailable: board and scheduler respect it', async () => {
+  const id = app.ids.u['tech.bilal'];
+  assert.equal((await app.call('tech.imran', 'POST', `/api/technicians/${id}/availability`, { availability: 'unavailable' })).status, 403);
+  const until = new Date(Date.now() + 4 * 3600000).toISOString();
+  const r = await app.call('tl.hvac', 'POST', `/api/technicians/${id}/availability`, { availability: 'unavailable', note: 'Sent to supplier', until });
+  assert.equal(r.status, 200);
+  const board = await app.call('tl.hvac', 'GET', '/api/team-board');
+  const bilal = board.body.technicians.find((x) => x.id === id);
+  assert.equal(bilal.status, 'unavailable'); assert.equal(bilal.availability_note, 'Sent to supplier');
+  await app.call('tl.hvac', 'POST', `/api/technicians/${id}/availability`, { availability: 'auto' });
+  assert.notEqual((await app.call('tl.hvac', 'GET', '/api/team-board')).body.technicians.find((x) => x.id === id).status, 'unavailable');
+});
+
+test('attendance selfie is linked to the check-in by its op id', async () => {
+  const opId = `att-${Date.now()}`;
+  const r = await sync('tech.imran', [{ op_id: opId, kind: 'attendance.check_in', payload: { lat: 21.5, lng: 39.2 } }]);
+  assert.equal(r.body.results[0].status, 'applied');
+  const up = await app.call('tech.imran', 'POST', `/api/attachments?entity_type=attendance&entity_id=${opId}&kind=selfie`, TINY_JPEG, { 'content-type': 'image/jpeg' });
+  assert.equal(up.status, 201, JSON.stringify(up.body));
+  assert.equal(app.db.get('SELECT photo_id FROM attendance WHERE op_id = ?', opId).photo_id, up.body.id);
+  assert.equal((await app.call('tech.bilal', 'POST', `/api/attachments?entity_type=attendance&entity_id=${opId}&kind=selfie`, TINY_JPEG, { 'content-type': 'image/jpeg' })).status, 400, 'not someone else\'s check-in');
+  assert.equal((await app.call('tl.hvac', 'GET', `/api/attachments/${up.body.id}`)).status, 200, 'manager can view');
+  assert.equal((await app.call('req.redsea', 'GET', `/api/attachments/${up.body.id}`)).status, 403);
 });

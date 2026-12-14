@@ -10,6 +10,10 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+if not exist "node_modules\@anthropic-ai\sdk" (
+  echo Installing libraries...
+  call npm install
+)
 if not exist "data\maintenance.db" (
   echo Creating demo data...
   call npm run seed

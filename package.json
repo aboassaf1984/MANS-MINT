@@ -4,11 +4,16 @@
   "description": "Maintenance Management module – Mansour Holding Group platform",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
     "seed": "node --disable-warning=ExperimentalWarning server/db/seed.js",
     "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
     "check:i18n": "node scripts/check-i18n.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
   }
 }

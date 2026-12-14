@@ -7,7 +7,8 @@ const SETTINGS_GROUPS = [
   ['approval', ['approval.finance_threshold', 'approval.pm_threshold', 'approval.overrun_tolerance_pct']],
   ['sla', ['sla.hours']],
   ['finance', ['finance.vat_pct', 'labor.default_hourly_rate']],
-  ['field', ['completion.require_photo', 'attendance.geofence_m', 'attendance.grace_minutes', 'attendance.max_backdate_hours']],
+  ['field', ['field.require_diagnosis', 'field.require_before_photo', 'completion.require_photo', 'attendance.require_selfie', 'attendance.geofence_m', 'attendance.grace_minutes', 'attendance.max_backdate_hours']],
+  ['ai', ['ai.enabled', 'ai.auto_triage']],
   ['scheduler', ['scheduler.weights', 'scheduler.allow_cross_team', 'scheduler.critical_ignores_access_windows', 'scheduler.default_travel_minutes', 'scheduler.avg_speed_kmh', 'scheduler.buffer_minutes']],
   ['notifications', ['notifications.email_enabled', 'notifications.whatsapp_enabled', 'masterdata.allow_local_edit']],
 ];

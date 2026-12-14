@@ -16,7 +16,8 @@
   "procurement": "خریداری",
   "admin": "انتظامیہ",
   "audit": "آڈٹ لاگ",
-  "notifications": "اطلاعات"
+  "notifications": "اطلاعات",
+  "team_board": "ٹیم بورڈ"
  },
  "common": {
   "close": "بند کریں",
@@ -43,7 +44,10 @@
   "back": "واپس",
   "minutes": "{n} منٹ",
   "language": "زبان",
-  "calendar": "کیلنڈر"
+  "calendar": "کیلنڈر",
+  "refresh": "تازہ کریں",
+  "next": "اگلا",
+  "optional": "(اختیاری)"
  },
  "calendar": {
   "both": "عیسوی + ہجری",
@@ -165,7 +169,12 @@
   "ref": "حوالہ",
   "approval": {
    "pm_threshold": "پروجیکٹس مینیجر حد"
-  }
+  },
+  "diagnosis": "مسئلے کی تفصیل",
+  "helper_ids": "معاونین",
+  "until": "تک",
+  "availability": "دستیابی",
+  "note": "نوٹ"
  },
  "req": {
   "new": "نئی درخواست",
@@ -278,7 +287,8 @@
   "photo": "تصویر",
   "before": "پہلے",
   "after": "بعد میں",
-  "document": "دستاویز"
+  "document": "دستاویز",
+  "selfie": "حاضری سیلفی"
  },
  "cost_type": {
   "material": "مواد",
@@ -311,7 +321,8 @@
    "create": "درخواست بنائی گئی",
    "approve": "درخواست منظور",
    "reject": "درخواست مسترد",
-   "cancel": "درخواست منسوخ"
+   "cancel": "درخواست منسوخ",
+   "ai_triage": "AI جائزہ"
   },
   "work_order": {
    "create": "ورک آرڈر بنایا گیا",
@@ -334,7 +345,9 @@
    "decline": "کام سے انکار",
    "start": "کام شروع",
    "progress": "پیش رفت اپ ڈیٹ",
-   "complete": "کام مکمل"
+   "complete": "کام مکمل",
+   "depart": "راستے میں",
+   "arrive": "سائٹ پر پہنچا"
   },
   "attendance": {
    "check_in": "حاضری درج",
@@ -384,10 +397,12 @@
    "update": "صارف اپ ڈیٹ",
    "role_add": "کردار دیا گیا",
    "role_remove": "کردار ہٹایا گیا",
-   "profile_update": "پروفائل اپ ڈیٹ"
+   "profile_update": "پروفائل اپ ڈیٹ",
+   "availability": "دستیابی تبدیل"
   },
   "schedule": {
-   "apply": "شیڈول نافذ"
+   "apply": "شیڈول نافذ",
+   "ai_dispatch": "AI تقسیم"
   },
   "integration": {
    "masterdata": {
@@ -500,7 +515,11 @@
   "confirm_hint": "تصدیق کریں کہ کام مکمل ہوا اور سروس کی درجہ بندی کریں۔",
   "rating_value": "5 میں سے {score}",
   "rating_required": "براہ کرم درجہ بندی منتخب کریں",
-  "thanks_rating": "شکریہ – ورک آرڈر بند ہو گیا"
+  "thanks_rating": "شکریہ – ورک آرڈر بند ہو گیا",
+  "timeline": "کام کی ترتیب",
+  "travel_took": "سفر {n} منٹ",
+  "distance_from_site": "سائٹ سے {n} میٹر",
+  "work_took": "کام {n} منٹ"
  },
  "sched": {
   "date": "منصوبہ از",
@@ -540,7 +559,9 @@
   "reason_cross_team": "دوسری ٹیم سے (اجازت ہے)",
   "reason_sla_breach": "SLA کے {minutes} منٹ بعد ختم",
   "reason_sla_ok": "SLA سے پہلے ختم",
-  "reason_best_of": "{count} امیدواروں میں بہترین"
+  "reason_best_of": "{count} امیدواروں میں بہترین",
+  "reason_ai_pick": "AI کا انتخاب",
+  "reason_ai_overruled": "قواعد کی وجہ سے AI کا انتخاب ممکن نہیں (مہارت، شفٹ یا وقت)"
  },
  "attendance": {
   "present": "حاضر",
@@ -566,7 +587,18 @@
   "complete": "مکمل نشان زد کریں",
   "completed": "کام مکمل ہو گیا",
   "save_progress": "پیش رفت محفوظ کریں",
-  "navigate": "راستہ"
+  "navigate": "راستہ",
+  "selfie_needed": "حاضری کے لیے سائٹ پر سیلفی لیں",
+  "on_my_way": "میں راستے میں ہوں",
+  "departed": "درخواست گزار کو بتا دیا گیا کہ آپ راستے میں ہیں",
+  "arrived_btn": "میں پہنچ گیا",
+  "arrived": "آمد درج ہو گئی",
+  "crew": "عملہ",
+  "before_photo": "کام سے پہلے کی تصویر",
+  "after_photo": "کام کے بعد کی تصویر",
+  "start_hint": "شروع کرنے سے پہلے مسئلہ درج کریں: کیا پایا، اور ایک تصویر۔",
+  "start_hint_helper": "آپ اس کام میں معاون ہیں؛ دستاویز لیڈ کرے گا۔",
+  "diagnosis_placeholder": "مثال: سنک کے نیچے جوڑ سے رساؤ، والو بند کیا"
  },
  "assets": {
   "all_types": "تمام اقسام",
@@ -624,7 +656,8 @@
   "finance": "لاگت",
   "field": "فیلڈ ورک",
   "scheduler": "شیڈولر",
-  "notifications": "اطلاعات اور ڈیٹا"
+  "notifications": "اطلاعات اور ڈیٹا",
+  "ai": "مصنوعی ذہانت"
  },
  "settings": {
   "approval": {
@@ -647,7 +680,8 @@
   "attendance": {
    "geofence_m": "حاضری کا جغرافیائی دائرہ (میٹر)",
    "grace_minutes": "غیر حاضر شمار (شفٹ شروع ہونے کے بعد منٹ)",
-   "max_backdate_hours": "آف لائن کارروائیاں قبول (گھنٹے پرانی تک)"
+   "max_backdate_hours": "آف لائن کارروائیاں قبول (گھنٹے پرانی تک)",
+   "require_selfie": "حاضری پر سیلفی لازمی"
   },
   "scheduler": {
    "weights": "اسکورنگ وزن",
@@ -663,6 +697,14 @@
   },
   "masterdata": {
    "allow_local_edit": "مشترکہ ماسٹر ڈیٹا میں مقامی ترمیم کی اجازت"
+  },
+  "field": {
+   "require_diagnosis": "کام شروع کرنے سے پہلے مسئلہ لکھنا لازمی",
+   "require_before_photo": "شروع سے پہلے \"پہلے\" کی تصویر لازمی"
+  },
+  "ai": {
+   "enabled": "AI تجاویز فعال کریں",
+   "auto_triage": "نئی درخواستوں کا خودکار تجزیہ"
   }
  },
  "settings_hint": {
@@ -677,6 +719,12 @@
   "scheduler": {
    "weights": "کم اسکور جیتتا ہے۔ SLA فی تاخیر منٹ، سفر فی منٹ، آغاز/بوجھ فی گھنٹہ۔",
    "default_travel_minutes": "جب سفر کا وقت یا مقام معلوم نہ ہو۔"
+  },
+  "ai": {
+   "enabled": "سرور پر Anthropic API کلید درکار۔ کوئی چیز انسان کی منظوری کے بغیر لاگو نہیں ہوتی۔"
+  },
+  "attendance": {
+   "require_selfie": "مینیجر کو ٹیم بورڈ پر نظر آتی ہے۔"
   }
  },
  "settings_sub": {
@@ -689,7 +737,8 @@
   "start_hour": "دیر سے آغاز",
   "load_hour": "کام کا بوجھ",
   "skill": "مہارت کا بونس",
-  "cross_team": "دوسری ٹیم کا جرمانہ"
+  "cross_team": "دوسری ٹیم کا جرمانہ",
+  "ai_preference": "AI انتخاب کا وزن"
  },
  "perm_module": {
   "requests": "درخواستیں",
@@ -818,7 +867,8 @@
  },
  "notif": {
   "mark_all_read": "سب کو پڑھا ہوا نشان زد کریں",
-  "empty": "کوئی اطلاع نہیں"
+  "empty": "کوئی اطلاع نہیں",
+  "new_count": "{n} نئی اطلاع"
  },
  "profile": {
   "account": "اکاؤنٹ",
@@ -893,6 +943,10 @@
   "overrun_decided": {
    "title": "تجاوز کا فیصلہ – {number}",
    "body": "پروجیکٹس مینیجر کا فیصلہ: {decision}"
+  },
+  "tech_on_the_way": {
+   "title": "ٹیکنیشن راستے میں – {number}",
+   "body": "{technician} آپ کی سائٹ کی طرف {number} کے لیے روانہ ہے۔"
   }
  },
  "errors": {
@@ -944,6 +998,89 @@
   "invalid_event": "غلط انضمامی واقعہ",
   "unknown_event_type": "نامعلوم واقعے کی قسم",
   "unknown_reference": "نامعلوم حوالہ: {field}",
-  "bad_signature": "غلط دستخط"
+  "bad_signature": "غلط دستخط",
+  "diagnosis_required": "شروع کرنے سے پہلے مسئلہ لکھیں",
+  "before_photo_required": "پہلے \"کام سے پہلے\" کی تصویر لیں",
+  "ai_disabled": "AI ترتیبات میں بند ہے",
+  "ai_not_configured": "سرور پر AI ترتیب نہیں (API کلید نہیں)",
+  "ai_sdk_missing": "سرور پر AI لائبریری انسٹال نہیں (npm install)",
+  "ai_auth_failed": "AI کلید مسترد",
+  "ai_rate_limited": "AI مصروف ہے، کچھ دیر بعد کوشش کریں",
+  "ai_unavailable": "AI سروس تک رسائی نہ ہو سکی",
+  "ai_refused": "AI نے یہ درخواست رد کر دی",
+  "ai_incomplete": "AI جواب نامکمل، دوبارہ کوشش کریں",
+  "ai_bad_output": "AI کا غیر متوقع جواب، دوبارہ کوشش کریں"
+ },
+ "team": {
+  "title": "براہِ راست ٹیم بورڈ",
+  "updated": "آخری تازہ کاری {when} · ہر 30 سیکنڈ میں خودکار",
+  "all_teams": "تمام ٹیمیں",
+  "no_technicians": "اس حالت میں کوئی ٹیکنیشن نہیں",
+  "queue": "ٹیکنیشن کے منتظر کام",
+  "queue_empty": "تفویض کے لیے کوئی کام باقی نہیں",
+  "helper": "معاون",
+  "lead": "لیڈ ٹیکنیشن",
+  "helpers": "معاون عملہ",
+  "until": "{time} تک",
+  "until_label": "کب تک",
+  "until_hint": "خالی چھوڑیں تو آپ کے واپس بدلنے تک رہے گا",
+  "checked_in_at": "حاضری {time}",
+  "outside_site": "سائٹ کی حد سے باہر",
+  "selfie": "سیلفی",
+  "done_today": "آج {n} مکمل",
+  "waiting_jobs": "{n} قطار میں",
+  "give_job": "کام دیں",
+  "give_job_to": "{name} کو کام دیں",
+  "make_unavailable": "غیر دستیاب کریں",
+  "make_available": "دستیاب کریں",
+  "skill_level": "مہارت سطح {n}",
+  "no_skill": "مہارت نہیں",
+  "ai_crew": "AI تجویز: {n} افراد کا عملہ"
+ },
+ "team_status": {
+  "available": "دستیاب",
+  "on_the_way": "راستے میں",
+  "on_site": "سائٹ پر",
+  "working": "کام جاری",
+  "late": "تاخیر / غیر حاضر",
+  "not_checked_in": "ابھی حاضری نہیں",
+  "unavailable": "غیر دستیاب",
+  "on_leave": "چھٹی پر",
+  "checked_out": "چھٹی کر لی",
+  "off_shift": "شفٹ سے باہر"
+ },
+ "field_stage": {
+  "assigned": "تفویض شدہ",
+  "accepted": "قبول شدہ",
+  "on_the_way": "راستے میں",
+  "on_site": "پہنچ گیا",
+  "working": "کام جاری",
+  "done": "مکمل"
+ },
+ "ai": {
+  "run": "AI سے تجزیہ",
+  "rerun": "دوبارہ تجزیہ",
+  "thinking": "تجزیہ ہو رہا ہے…",
+  "triage_title": "AI جائزہ",
+  "confidence_low": "کم اعتماد",
+  "confidence_medium": "درمیانہ اعتماد",
+  "confidence_high": "زیادہ اعتماد",
+  "crew_size": "تجویز کردہ عملہ",
+  "likely_causes": "ممکنہ وجوہات",
+  "safety": "حفاظت",
+  "materials": "ممکنہ سامان",
+  "questions": "درخواست گزار سے سوالات",
+  "disclaimer": "صرف خودکار تجویز؛ فیصلہ ٹیم لیڈر کا ہے۔",
+  "none_yet": "ابھی تجزیہ نہیں ہوا۔",
+  "use_in_approval": "تجویز کے ساتھ منظوری",
+  "prefilled": "AI تجویز سے بھرا گیا؛ جانچ کر ضرورت ہو تو بدلیں۔",
+  "smart_schedule": "سمارٹ شیڈول (AI)",
+  "dispatch_title": "AI کی تقسیمِ کار رائے",
+  "dispatch_note": "AI نے ترتیب اور ہر کام کے لیے ٹیکنیشن تجویز کیا؛ پھر شیڈولر نے مہارت، شفٹ اور سائٹ اوقات کے مطابق منصوبہ بنایا۔ جائزہ لے کر لاگو کریں۔",
+  "recommendation": "AI سفارش",
+  "urgency_now": "فوراً",
+  "urgency_today": "آج",
+  "urgency_this_week": "اس ہفتے",
+  "urgency_can_wait": "انتظار ممکن"
  }
 }

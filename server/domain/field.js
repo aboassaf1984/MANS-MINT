@@ -94,6 +94,11 @@ function attachmentResource(ctx, entityType, entityId, forWrite) {
     } else if (!can(user, 'wo.add_material', res) && !can(user, 'wo.manage_costs', res)) throw forbidden();
     return;
   }
+  if (entityType === 'attendance') {
+    const a = mustGet(db, 'SELECT * FROM attendance WHERE id = ?', entityId);
+    if (forWrite ? a.user_id !== user.id : a.user_id !== user.id && !has(user, 'attendance.view')) throw forbidden();
+    return;
+  }
   if (entityType === 'quotation') {
     mustGet(db, 'SELECT id FROM quotations WHERE id = ?', entityId);
     if (!has(user, forWrite ? 'quotation.manage' : 'quotation.view')) throw forbidden();
@@ -112,10 +117,15 @@ export function uploadAttachment(ctx, { entityType, entityId, kind, filename, mi
   if (!data?.length) throw badRequest('errors.empty_file');
   if (data.length > config.maxUploadBytes) throw new HttpError(413, 'errors.payload_too_large');
   if (!sniff(data, mime)) throw new HttpError(415, 'errors.unsupported_file_type');
-  const id = Number(entityId);
+  let id = Number(entityId);
+  // An offline selfie refers to its check-in by the check-in's op id (the record id is not known on the device).
+  if (entityType === 'attendance' && !/^\d+$/.test(String(entityId))) {
+    id = db.get('SELECT id FROM attendance WHERE op_id = ? AND user_id = ?', String(entityId), user.id)?.id;
+    if (!id) throw badRequest('errors.invalid_value', { field: 'entity_id' });
+  }
   if (!Number.isInteger(id)) throw badRequest('errors.invalid_value', { field: 'entity_id' });
   attachmentResource(ctx, entityType, id, true);
-  const k = oneOf(kind || 'photo', 'kind', ['photo', 'before', 'after', 'document']);
+  const k = oneOf(kind || 'photo', 'kind', ['photo', 'before', 'after', 'document', 'selfie']);
   const now = new Date();
   const rel = join(String(now.getUTCFullYear()), String(now.getUTCMonth() + 1).padStart(2, '0'), uuid() + MIME_EXT[mime]);
   const abs = join(config.uploadDir, rel);
@@ -127,6 +137,7 @@ export function uploadAttachment(ctx, { entityType, entityId, kind, filename, mi
       entity_type: entityType, entity_id: id, kind: k, filename: safeName || 'file' + extname(rel), mime, size: data.length,
       storage_path: rel, uploaded_by: user.id, op_id: opId, created_at: now.toISOString(),
     });
+    if (entityType === 'attendance') db.run('UPDATE attendance SET photo_id = ? WHERE id = ?', aid, id);
     audit(db, ctx, 'attachment.upload', entityType, id, null, { attachment_id: aid, filename: safeName, size: data.length, kind: k });
     return { id: aid };
   });
@@ -160,7 +171,9 @@ const OPS = {
   'attendance.check_out': (ctx, p, op) => recordAttendance(ctx, { ...p, kind: 'check_out', client_ts: op.client_ts }, op.op_id),
   'task.accept': (ctx, p, op) => wo.acceptTask(ctx, p.task_id, { client_ts: op.client_ts }),
   'task.decline': (ctx, p, op) => wo.declineTask(ctx, p.task_id, { ...p, client_ts: op.client_ts }),
-  'task.start': (ctx, p, op) => wo.startTask(ctx, p.task_id, { client_ts: op.client_ts }),
+  'task.depart': (ctx, p, op) => wo.departTask(ctx, p.task_id, { client_ts: op.client_ts }),
+  'task.arrive': (ctx, p, op) => wo.arriveTask(ctx, p.task_id, { ...p, client_ts: op.client_ts }),
+  'task.start': (ctx, p, op) => wo.startTask(ctx, p.task_id, { ...p, client_ts: op.client_ts }),
   'task.progress': (ctx, p) => wo.updateProgress(ctx, p.task_id, p),
   'task.complete': (ctx, p, op) => wo.completeTask(ctx, p.task_id, { ...p, client_ts: op.client_ts }),
   'material.add': (ctx, p) => wo.addMaterial(ctx, p.work_order_id, p),

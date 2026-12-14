@@ -30,6 +30,11 @@ export const config = {
     apiBase: env.WHATSAPP_API_BASE || 'https://graph.facebook.com/v20.0',
     templatePrefix: env.WHATSAPP_TEMPLATE_PREFIX || 'mm_',
   },
+  ai: {
+    // Claude via the Anthropic API. Leave ANTHROPIC_API_KEY empty to run without AI suggestions.
+    apiKey: env.ANTHROPIC_API_KEY,
+    model: env.AI_MODEL || 'claude-opus-5-5',
+  },
   integration: {
     // Shared secret used to sign outbound events and verify inbound ones
     // (Project Management module, master data service, procurement).

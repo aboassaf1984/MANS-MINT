@@ -22,12 +22,21 @@ export const SETTINGS_SCHEMA = {
   'finance.vat_pct': { def: 15, valid: isNum(0, 100) },
   'labor.default_hourly_rate': { def: 60, valid: isNum(0) },
   'completion.require_photo': { def: true, valid: isBool },
+  // Problem documentation when the lead technician starts work on site.
+  'field.require_diagnosis': { def: true, valid: isBool },
+  'field.require_before_photo': { def: true, valid: isBool },
+  // AI assistance (needs ANTHROPIC_API_KEY on the server). Suggestions only: a person always decides.
+  'ai.enabled': { def: true, valid: isBool },
+  'ai.auto_triage': { def: true, valid: isBool },
   'attendance.geofence_m': { def: 300, valid: isNum(10, 50000) },
   'attendance.grace_minutes': { def: 30, valid: isNum(0, 600) },
   'attendance.max_backdate_hours': { def: 72, valid: isNum(1, 720) },
+  // Technicians take a selfie on site when they check in (shown to the manager on the team board).
+  'attendance.require_selfie': { def: true, valid: isBool },
   'scheduler.weights': {
-    def: { sla: 10, travel: 1, start_hour: 2, load_hour: 3, skill: 5, cross_team: 30 },
-    valid: (v) => v && ['sla', 'travel', 'start_hour', 'load_hour', 'skill', 'cross_team'].every((k) => isNum(0, 1000)(v[k])),
+    def: { sla: 10, travel: 1, start_hour: 2, load_hour: 3, skill: 5, cross_team: 30, ai_preference: 40 },
+    valid: (v) => v && ['sla', 'travel', 'start_hour', 'load_hour', 'skill', 'cross_team'].every((k) => isNum(0, 1000)(v[k]))
+      && (v.ai_preference === undefined || isNum(0, 1000)(v.ai_preference)),
   },
   'scheduler.allow_cross_team': { def: false, valid: isBool },
   'scheduler.critical_ignores_access_windows': { def: false, valid: isBool },

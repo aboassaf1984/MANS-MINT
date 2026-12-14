@@ -86,6 +86,19 @@ Authentication:
 - The device timestamp is kept as the action time. It is bounded so it can't be in the future, can't be older than `attendance.max_backdate_hours`, and can't be earlier than the record it acts on, such as the task's assignment.
 - Attendance check-in/out records GPS position and accuracy and matches the nearest site within `attendance.geofence_m`. A check-in outside the geofence is recorded and flagged, not refused.
 
+## Field work, crews and the team board
+
+- **Timeline per task:** `departed_at` ("on my way", the requester is notified) → `arrived_at` (GPS; distance to the site is stored) → `started_at` (the lead must write a diagnosis and upload a "before" photo, both switchable in settings) → `completed_at` (an "after" photo is required).
+- **Crews:** a work order has one `lead` task and optional `helper` tasks (`helper_ids` on assign). When the lead completes, active helper tasks are completed too. If the lead declines, the helpers are cancelled and the work order goes back to open.
+- **Attendance selfie:** check-in can require a front-camera photo (`attendance.require_selfie`). It is queued offline and linked to the check-in by its op id.
+- **Team board** (`GET /api/team-board`, `server/domain/team.js`): the live status of each technician (available, on the way, on site, working, late, on leave, unavailable, off shift), their current job and stage, their queue, and the unassigned work orders. A manager can mark a technician unavailable (`POST /api/technicians/:id/availability`); the scheduler respects it.
+
+## AI assistance (optional)
+
+`server/lib/ai.js` wraps the official Anthropic SDK and uses structured JSON output with server-side model fallback. AI output is always a suggestion, and only people with approve or assign rights see it.
+- **Triage** (`POST /api/requests/:id/ai-triage`, or automatic on new requests when `ai.auto_triage` is on): summary, category, priority, skill, duration, cost range, crew size, likely causes, safety notes, materials and questions. It is used to pre-fill the approval form.
+- **Smart schedule** (`POST /api/schedule/ai`): the model orders the open work orders by urgency and picks a preferred technician for each, with a reason. `computeSchedule` then applies these as a soft preference (`scheduler.weights.ai_preference`). Every hard rule (skill, shift, site window, availability) still applies, and a pick that breaks one is overruled and labelled as such.
+
 ## Scheduler
 
 `server/domain/scheduler.js`. `computeSchedule()` is a pure function, and `loadScheduleInput()` builds its input from the database.

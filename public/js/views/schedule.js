@@ -16,16 +16,17 @@ export async function scheduleView(el) {
     field(t('sched.days'), select('days', [1, 2, 3, 7].map((d) => ({ value: d, label: t('sched.n_days', { n: d }) })), { value: 1 })),
     field(t('fields.team_id'), select('team_id', state.lookups.teams.map((x) => ({ value: x.id, label: nm(x.name) })), { placeholder: t('common.all_teams') })),
     h('label.check', h('input', { type: 'checkbox', name: 'include_scheduled', value: '1' }), t('sched.include_scheduled')),
-    h('button.btn.btn-primary', { type: 'submit' }, t('sched.run')));
+    h('button.btn.btn-primary', { type: 'submit' }, t('sched.run')),
+    state.settings['ai.enabled'] ? h('button.btn.ai-btn', { type: 'button', onclick: () => run(true) }, '✨ ', t('ai.smart_schedule')) : null);
   const out = h('div');
   add(el, h('div.page-head', h('h1', t('nav.schedule'))), h('p.muted', t('sched.intro')), card(null, form), out);
 
   let last = null;
-  async function run() {
+  async function run(useAi = false) {
     const o = formObject(form);
-    fill(out, h('div.loading', t('common.loading')));
+    fill(out, h('div.loading', t(useAi ? 'ai.thinking' : 'common.loading')));
     try {
-      last = await post('/api/schedule/propose', { date: o.date, days: Number(o.days), team_id: o.team_id || null, include_scheduled: !!o.include_scheduled });
+      last = await post(useAi ? '/api/schedule/ai' : '/api/schedule/propose', { date: o.date, days: Number(o.days), team_id: o.team_id || null, include_scheduled: !!o.include_scheduled });
       renderResult(last);
     } catch (e) { fill(out, ); toastError(e); }
   }
@@ -47,7 +48,9 @@ export async function scheduleView(el) {
         run();
       } catch (e) { toastError(e); }
     };
+    const ai = res.ai;
     fill(out, 
+      ai ? h('section.card.ai-card', h('h3.card-title', '✨ ', t('ai.dispatch_title')), h('p', nm(ai.overview)), h('p.muted.small', t('ai.dispatch_note'))) : null,
       h('div.stats',
         h('div.stat', h('div.stat-label', t('sched.work_orders')), h('div.stat-value', fmtNum(s.work_orders))),
         h('div.stat', h('div.stat-label', t('sched.scheduled')), h('div.stat-value', fmtNum(s.scheduled))),
@@ -66,10 +69,14 @@ export async function scheduleView(el) {
           { label: t('sched.slot'), render: (p) => h('span', { dir: 'ltr' }, `${fmtDay(p.planned_start)} ${fmtTime(p.planned_start)}–${fmtTime(p.planned_end)}`) },
           { label: t('sched.travel'), render: (p) => t('common.minutes', { n: p.travel_minutes }) },
           { label: t('sched.sla'), render: (p) => badge('sla', p.sla_risk) },
+          ai ? { label: t('ai.recommendation'), render: (p) => {
+            const x = ai.reasons[p.work_order_id];
+            return x ? h('div.small', h(`span.badge.urgency-${x.urgency}`, t(`ai.urgency_${x.urgency}`)), ' ', nm(x.reason)) : '—';
+          } } : null,
           { label: t('sched.why'), render: (p) => h('details', h('summary', `${t('sched.score')} ${fmtNum(p.score, 1)}`),
             h('ul.small', p.reasons.map((r) => h('li', reason(r, p)))),
             p.alternatives.length ? h('p.small.muted', t('sched.alternatives'), ': ', fmtList(p.alternatives.map((a) => `${a.technician_name} (${fmtNum(a.score, 1)})`))) : null) },
-        ], rows, { emptyText: t('sched.nothing') })),
+        ].filter(Boolean), rows, { emptyText: t('sched.nothing') })),
       res.unassigned.length ? card(t('sched.unassigned'), table([
         { label: t('fields.number'), render: (u) => h('a', { href: `#/work-orders/${u.work_order_id}`, dir: 'ltr' }, u.number) },
         { label: t('fields.priority'), render: (u) => badge('priority', u.priority) },

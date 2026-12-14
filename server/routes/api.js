@@ -14,6 +14,8 @@ import * as proc from '../domain/procurement.js';
 import * as admin from '../domain/admin.js';
 import { dashboard } from '../domain/dashboard.js';
 import * as integration from '../domain/integration.js';
+import * as team from '../domain/team.js';
+import * as ai from '../domain/ai.js';
 import { mustGet } from '../domain/common.js';
 
 /** Routes that do not require a signed-in user. */
@@ -55,7 +57,12 @@ export function buildRouter() {
 
   // ── Requests ──
   r.get('/api/requests', (ctx) => requests.listRequests(ctx, ctx.query));
-  r.post('/api/requests', (ctx) => { ctx.status = 201; return requests.createRequest(ctx, ctx.body); });
+  r.post('/api/requests', (ctx) => {
+    ctx.status = 201;
+    const out = requests.createRequest(ctx, ctx.body);
+    ai.scheduleAutoTriage(ctx.db, out.id);
+    return out;
+  });
   r.get('/api/requests/:id', (ctx) => requests.getRequestView(ctx, id(ctx)));
   r.post('/api/requests/:id/approve', (ctx) => requests.approveRequest(ctx, id(ctx), ctx.body));
   r.post('/api/requests/:id/reject', (ctx) => requests.rejectRequest(ctx, id(ctx), ctx.body));
@@ -100,6 +107,15 @@ export function buildRouter() {
     });
   });
   r.get('/api/attachments/:id', (ctx) => { ctx.file = field.getAttachment(ctx, id(ctx)); });
+
+  // ── Team board (live availability) ──
+  r.get('/api/team-board', (ctx) => team.teamBoard(ctx));
+  r.post('/api/technicians/:id/availability', (ctx) => team.setAvailability(ctx, id(ctx), ctx.body));
+
+  // ── AI assistance (suggestions only) ──
+  r.get('/api/ai/status', (ctx) => ai.getAiStatus(ctx));
+  r.post('/api/requests/:id/ai-triage', (ctx) => ai.triageRequestFor(ctx, id(ctx)));
+  r.post('/api/schedule/ai', (ctx) => ai.aiDispatch(ctx, ctx.body));
 
   // ── Scheduling ──
   r.post('/api/schedule/propose', (ctx) => scheduler.proposeSchedule(ctx, ctx.body));

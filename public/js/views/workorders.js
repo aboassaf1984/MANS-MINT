@@ -1,6 +1,7 @@
 import { t, nm, fmtDate, fmtMoney, fmtNum, todayRiyadh } from '../i18n.js';
 import { get, post } from '../api.js';
 import { h, card, table, badge, date, money, kv, field, select, modal, toast, gallery, stars, formObject, add, fill } from '../dom.js';
+import { crewAssignDialog } from './team.js';
 import { state, can, lookup } from '../state.js';
 import { uploadButton, auditCard, reasonDialog } from './requests.js';
 
@@ -57,7 +58,7 @@ export async function workOrderDetailView(el, { params: [id], rerender }) {
   const w = await get(`/api/work-orders/${id}`);
   const A = w.allowed;
   const actions = h('div.actions',
-    A.assign ? h('button.btn.btn-primary', { onclick: () => assignDialog(w).then((ok) => ok && rerender()) }, t(w.tasks.some((x) => ['assigned', 'accepted', 'in_progress'].includes(x.status)) ? 'wo.reassign' : 'wo.assign')) : null,
+    A.assign ? h('button.btn.btn-primary', { onclick: () => crewAssignDialog(w).then((ok) => ok && rerender()) }, t(w.tasks.some((x) => ['assigned', 'accepted', 'in_progress'].includes(x.status)) ? 'wo.reassign' : 'wo.assign')) : null,
     A.approve_completion ? h('button.btn.btn-primary', { onclick: () => post(`/api/work-orders/${id}/approve-completion`).then(() => { toast(t('common.saved'), 'success'); rerender(); }).catch((e) => toast(t(e.code), 'error')) }, t('wo.approve_completion')) : null,
     A.approve_completion ? h('button.btn.btn-danger', { onclick: () => reasonDialog(t('wo.reject_completion'), `/api/work-orders/${id}/reject-completion`, true).then((ok) => ok && rerender()) }, t('wo.reject_completion')) : null,
     A.decide_overrun ? h('button.btn.btn-primary', { onclick: () => overrunDialog(w).then((ok) => ok && rerender()) }, t('wo.decide_overrun')) : null,
@@ -108,13 +109,11 @@ export async function workOrderDetailView(el, { params: [id], rerender }) {
         A.manage_costs ? h('button.btn', { onclick: () => laborDialog(w).then((ok) => ok && rerender()) }, '+ ', t('wo.add_labor')) : null,
         A.manage_costs ? h('button.btn', { onclick: () => costDialog(w.id).then((ok) => ok && rerender()) }, '+ ', t('wo.add_cost')) : null))),
     card(t('wo.tasks'), table([
-      { label: t('fields.technician_id'), key: 'assignee_name' },
+      { label: t('fields.technician_id'), render: (x) => h('span', x.assignee_name, x.role === 'helper' ? h('span.muted.small', ` (${t('team.helper')})`) : null) },
       { label: t('fields.status'), render: (x) => badge('task_status', x.status) },
       { label: t('fields.planned_start'), render: (x) => date(x.planned_start) },
-      { label: t('fields.accepted_at'), render: (x) => date(x.accepted_at) },
-      { label: t('fields.started_at'), render: (x) => date(x.started_at) },
-      { label: t('fields.completed_at'), render: (x) => date(x.completed_at) },
-      { label: t('fields.progress_pct'), render: (x) => `${x.progress_pct}%` },
+      { label: t('wo.timeline'), render: (x) => fieldTimeline(x) },
+      { label: t('fields.diagnosis'), render: (x) => x.diagnosis || '—' },
       { label: t('fields.notes'), render: (x) => x.decline_reason || x.notes || '—' },
     ], w.tasks)),
     h('div.grid-2',
@@ -139,23 +138,6 @@ export async function workOrderDetailView(el, { params: [id], rerender }) {
     ], w.quotations)) : null,
     card(t('common.attachments'), gallery(w.attachments), A.upload ? uploadButton('work_order', w.id, rerender) : null),
     auditCard(`/api/work-orders/${id}/audit`));
-}
-
-function assignDialog(w) {
-  const techs = state.lookups.technicians;
-  const start = h('input', { type: 'datetime-local', name: 'planned_start', required: true, dir: 'ltr', value: `${todayRiyadh(1)}T08:00` });
-  return modal({
-    title: t('wo.assign'),
-    body: h('div.form-grid',
-      field(t('fields.technician_id'), select('technician_id', techs.map((x) => ({ value: x.id, label: x.full_name })), { required: true, placeholder: t('common.choose') })),
-      field(t('fields.planned_start'), start, t('wo.riyadh_time')),
-      h('p.muted.small.span-2', t('wo.assign_hint'))),
-    actions: [{ label: t('wo.assign'), primary: true, onClick: async (form) => {
-      const o = formObject(form);
-      await post(`/api/work-orders/${w.id}/assign`, { technician_id: o.technician_id, planned_start: `${o.planned_start}:00+03:00` });
-      toast(t('common.saved'), 'success');
-    } }],
-  });
 }
 
 export function materialDialog(woId, { taskId, onSubmit } = {}) {
@@ -231,4 +213,20 @@ function confirmDialog(w) {
       toast(t('wo.thanks_rating'), 'success');
     } }],
   });
+}
+
+/** On-site timeline of a task: on the way → arrived (distance from site) → started → completed, with durations. */
+function fieldTimeline(x) {
+  const mins = (a, b) => (a && b ? Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 60000)) : null);
+  const step = (label, at, extra) => (at ? h('li', h('span.muted', label), ' ', date(at), extra ? h('span.muted.small', ` · ${extra}`) : null) : null);
+  const travel = mins(x.departed_at, x.arrived_at);
+  const work = mins(x.started_at, x.completed_at);
+  return h('ul.timeline-mini',
+    step(t('field_stage.on_the_way'), x.departed_at),
+    step(t('field_stage.on_site'), x.arrived_at, [
+      travel !== null ? t('wo.travel_took', { n: travel }) : null,
+      x.arrival_distance_m !== null && x.arrival_distance_m !== undefined ? t('wo.distance_from_site', { n: x.arrival_distance_m }) : null,
+    ].filter(Boolean).join(' · ')),
+    step(t('field_stage.working'), x.started_at),
+    step(t('task_status.completed'), x.completed_at, work !== null ? t('wo.work_took', { n: work }) : null));
 }

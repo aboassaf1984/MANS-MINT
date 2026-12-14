@@ -60,7 +60,7 @@ Amounts are SAR before VAT.
 | `maintenance.request.rejected` | `id, number, step, reason` |
 | `maintenance.request.cancelled` | `id, number` |
 | `maintenance.work_order.created` | `id, number, request_id, branch_id, asset_id, priority, approved_budget, sla_due_at, project_ref` |
-| `maintenance.work_order.scheduled` | `id, number, technician_id, planned_start, planned_end` |
+| `maintenance.work_order.scheduled` | `id, number, technician_id, helper_ids, planned_start, planned_end` |
 | `maintenance.work_order.started` | `id, number, started_at` |
 | `maintenance.work_order.completed` | `id, number, completed_at` |
 | `maintenance.work_order.reopened` | `id, number, reason` (completion rejected or disputed by the requester) |
@@ -93,6 +93,7 @@ Messages go through the WhatsApp Business Cloud API as **template** messages, wh
 | `request_rejected` | number, reason |
 | `work_order_created` | number, branch |
 | `task_assigned` | number, branch, start (Riyadh time) |
+| `tech_on_the_way` | number, technician |
 | `task_declined` | number, technician, reason |
 | `task_completed` | number, technician |
 | `completion_approved` | number |

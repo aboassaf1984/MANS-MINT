@@ -1,12 +1,12 @@
 // Service worker: app shell available offline; API calls always go to the network
 // (the app keeps its own cache and offline queue for field work).
-const VERSION = 'mm-v2';
+const VERSION = 'mm-v3';
 const SHELL = [
-  '/', '/index.html', '/styles.css', '/manifest.webmanifest', '/icons/icon.svg',
+  '/', '/index.html', '/styles.css', '/manifest.webmanifest', '/brand/logo.jpg', '/brand/mark.png', '/brand/icon-192.png',
   '/js/app.js', '/js/i18n.js', '/js/api.js', '/js/dom.js', '/js/state.js', '/js/offline.js',
   '/js/views/login.js', '/js/views/dashboard.js', '/js/views/requests.js', '/js/views/workorders.js', '/js/views/schedule.js',
   '/js/views/tech.js', '/js/views/assets.js', '/js/views/procurement.js', '/js/views/admin.js', '/js/views/audit.js',
-  '/js/views/notifications.js', '/js/views/profile.js',
+  '/js/views/notifications.js', '/js/views/profile.js', '/js/views/team.js',
   '/locales/ar.json', '/locales/en.json', '/locales/ur.json',
 ];
 

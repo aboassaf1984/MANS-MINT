@@ -16,6 +16,7 @@ import { adminView } from './views/admin.js';
 import { auditView } from './views/audit.js';
 import { notificationsView } from './views/notifications.js';
 import { profileView } from './views/profile.js';
+import { teamView } from './views/team.js';
 
 const ROUTES = [
   [/^\/login$/, loginView, { public: true }],
@@ -27,6 +28,7 @@ const ROUTES = [
   [/^\/work-orders$/, workOrdersView, { perm: 'wo.view' }],
   [/^\/work-orders\/(\d+)$/, workOrderDetailView],
   [/^\/schedule$/, scheduleView, { perm: 'schedule.run' }],
+  [/^\/team$/, teamView],
   [/^\/tech$/, techView, { perm: 'task.update' }],
   [/^\/tech\/(\d+)$/, techTaskView, { perm: 'task.update' }],
   [/^\/assets$/, assetsView, { perm: 'asset.view' }],
@@ -43,6 +45,7 @@ function navItems() {
   return [
     state.me.is_technician && can('task.update') && ['#/tech', 'nav.my_tasks', '🧰'],
     can('dashboard.view') && ['#/dashboard', 'nav.dashboard', '📊'],
+    (can('wo.assign') || can('attendance.view')) && !state.me.is_technician && ['#/team', 'nav.team_board', '👥'],
     can('request.view') && ['#/requests', 'nav.requests', '📝'],
     approvals && ['#/approvals', 'nav.approvals', '✅'],
     can('wo.view') && !state.me.is_technician && ['#/work-orders', 'nav.work_orders', '🛠️'],
@@ -61,12 +64,27 @@ function homeRoute() {
   return '#/notifications';
 }
 
-let unread = 0;
+let unread; // undefined until the first fetch, so existing notifications do not alert
 async function refreshNotifications() {
   if (!state.me) return;
+  const before = unread;
   try { unread = (await get('/api/notifications')).unread; } catch { return; }
+  if (before !== undefined && unread > before) alertNew(unread - before);
   const b = $('#bell-count');
   if (b) { b.textContent = unread ? String(unread) : ''; b.hidden = !unread; }
+}
+
+/** New notifications arrived (e.g. a job assigned to a technician): vibrate, system notification, refresh the task list. */
+function alertNew(n) {
+  try { navigator.vibrate?.([200, 100, 200]); } catch { /* not supported */ }
+  if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') {
+    try { new Notification(t('app.title'), { body: t('notif.new_count', { n }), icon: '/brand/icon-192.png', tag: 'mm-new' }); } catch { /* ignore */ }
+  }
+  toast(t('notif.new_count', { n }), 'info');
+  if (location.hash.startsWith('#/tech')) render();
+}
+export function askNotificationPermission() {
+  if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
 }
 
 function shell() {
@@ -85,7 +103,7 @@ function shell() {
   } }, ['both', 'gregory', 'islamic-umalqura'].map((v) => h('option', { value: v, selected: v === getCalendar() }, t(`calendar.${v}`))));
   const header = h('header.topbar',
     h('button.icon-btn.menu-btn', { 'aria-label': t('nav.menu'), onclick: () => document.body.classList.toggle('nav-open') }, '☰'),
-    h('a.brand', { href: homeRoute() }, h('span.brand-mark', 'M'), h('span.brand-text', t('app.title'))),
+    h('a.brand', { href: homeRoute() }, h('img.brand-logo', { src: '/brand/mark.png', alt: t('app.company') }), h('span.brand-text', t('app.title'))),
     h('div.topbar-actions',
       h('span.net-status', { id: 'net' }),
       langSel, calSel,
@@ -180,7 +198,7 @@ onQueueChange(({ pending: n, rejected }) => {
   pending = n; updateNet();
   for (const r of rejected || []) toast(`${t('offline.rejected')}: ${t(r.error || 'errors.internal')}`, 'error');
 });
-setInterval(refreshNotifications, 60000);
+setInterval(refreshNotifications, 30000);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 

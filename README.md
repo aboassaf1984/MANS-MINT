@@ -10,7 +10,7 @@ Maintenance Management module for Mansour Holding Group (Jeddah). It covers main
 
 Easiest: install Node.js from nodejs.org, then double-click `start-windows.bat` (Windows) or `start-mac.command` (Mac). It creates the demo data on first run and opens the browser.
 
-Requires **Node.js 22.5 or later**. There are no npm dependencies: it uses `node:sqlite`, `node:http` and `node:test`.
+Requires **Node.js 22.5 or later**. Run `npm install` once (the start scripts do it for you). The only dependency is the official Anthropic SDK, used for the optional AI features. Storage, HTTP and tests use `node:sqlite`, `node:http` and `node:test`.
 
 ```bash
 npm run seed
@@ -60,6 +60,8 @@ Infrastructure is configured with environment variables:
 | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | – | WhatsApp Business Cloud API. Without them, messages are logged (dry run) |
 | `WHATSAPP_API_BASE`, `WHATSAPP_TEMPLATE_PREFIX` | Graph v20.0, `mm_` | |
 | `PUBLIC_BASE_URL` | http://localhost:3000 | Links in emails |
+| `ANTHROPIC_API_KEY` | – | Enables AI triage and smart scheduling. Without it the AI buttons show a "not set up" message and everything else works. On your own machine you can sign in with `ant auth login` instead of using a key; otherwise create a key in the Claude Console. AI usage is billed by Anthropic. |
+| `AI_MODEL` | `claude-opus-5-5` | Claude model used for AI features |
 | `DISABLE_WORKERS` | – | `1` turns off the notification and event workers |
 
 WhatsApp only allows template messages for business-initiated chats. The templates must be approved in Arabic, English and Urdu under the names `mm_<template>`, with the body variables listed in [docs/INTEGRATION.md](docs/INTEGRATION.md#whatsapp-templates).

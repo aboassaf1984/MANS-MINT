@@ -143,9 +143,40 @@ export async function requestDetailView(el, { params: [id], rerender }) {
           h('strong', t(`step.${a.step}`), ' — ', t(`step_state.${a.decision}`)),
           h('div.muted.small', `${a.actor_name} · ${fmtDate(a.at)}${a.amount !== null ? ` · ${fmtMoney(a.amount)}` : ''}`),
           a.reason ? h('div', a.reason) : null))) : null)),
+    r.allowed.ai_triage ? aiTriageCard(r, rerender) : null,
     card(t('common.attachments'), gallery(r.attachments),
       r.allowed.upload ? uploadButton('request', r.id, rerender) : null),
     auditCard(`/api/requests/${id}/audit`));
+}
+
+/** AI triage suggestion (approvers/dispatchers only). The team leader decides; "use" only pre-fills the approval form. */
+function aiTriageCard(r, rerender) {
+  const a = r.ai_triage;
+  const run = h('button.btn', { onclick: async () => {
+    run.disabled = true; run.textContent = t('ai.thinking');
+    try { await post(`/api/requests/${r.id}/ai-triage`); rerender(); } catch (e) { toastError(e); run.disabled = false; run.textContent = t(a ? 'ai.rerun' : 'ai.run'); }
+  } }, '✨ ', t(a ? 'ai.rerun' : 'ai.run'));
+  const list = (items) => (items?.length ? h('ul', items.map((x) => h('li', nm(x)))) : null);
+  return h('section.card.ai-card',
+    h('h3.card-title', '✨ ', t('ai.triage_title'), a ? h('span.badge', ` ${t(`ai.confidence_${a.confidence}`)}`) : null),
+    a ? h('div',
+      h('p', h('strong', nm(a.summary))),
+      kv([
+        [t('fields.priority'), h('span', badge('priority', a.priority), ' ', h('span.muted.small', nm(a.priority_reason)))],
+        [t('fields.category_code'), nm(lookup('categories', a.category_code, 'code')?.name) || a.category_code],
+        [t('fields.required_skill'), nm(lookup('skills', a.required_skill, 'code')?.name) || a.required_skill],
+        [t('fields.estimated_minutes'), t('common.minutes', { n: a.estimated_minutes })],
+        [t('fields.estimated_cost'), `${fmtMoney(a.estimated_cost_min_sar)} – ${fmtMoney(a.estimated_cost_max_sar)}`],
+        [t('ai.crew_size'), String(a.crew_size)],
+      ]),
+      a.likely_causes?.length ? [h('h4', t('ai.likely_causes')), list(a.likely_causes)] : null,
+      a.safety_notes?.length ? [h('h4', '⚠️ ', t('ai.safety')), list(a.safety_notes)] : null,
+      a.suggested_materials?.length ? [h('h4', t('ai.materials')), h('p.small', a.suggested_materials.join(' · '))] : null,
+      a.questions_for_requester?.length ? [h('h4', t('ai.questions')), list(a.questions_for_requester)] : null,
+      h('p.muted.small', t('ai.disclaimer'), a.at ? ` · ${fmtDate(a.at)}` : '')) : h('p.muted', t('ai.none_yet')),
+    h('div.actions', run,
+      a && r.allowed.decide && r.current_step === 'team_leader'
+        ? h('button.btn.btn-primary', { onclick: () => approveDialog(r, a).then((ok) => ok && rerender()) }, t('ai.use_in_approval')) : null));
 }
 
 export function uploadButton(entityType, entityId, after, kind = 'photo') {
@@ -170,15 +201,17 @@ export function auditCard(path) {
   return card(t('audit.title'), body);
 }
 
-async function approveDialog(r) {
+async function approveDialog(r, ai = null) {
   const isTL = r.current_step === 'team_leader';
   const teams = state.lookups.teams;
+  // With an AI suggestion the form is pre-filled (upper end of the cost range); the team leader can change anything.
   const body = h('div.form-grid',
-    isTL ? field(t('fields.estimated_cost'), h('input', { name: 'estimated_cost', type: 'number', min: 0, step: '0.01', required: true, dir: 'ltr' }), t('req.cost_hint')) : null,
-    isTL ? field(t('fields.estimated_minutes'), h('input', { name: 'estimated_minutes', type: 'number', min: 15, step: 15, value: r.estimated_minutes || 120, dir: 'ltr' })) : null,
+    ai ? h('p.small.ai-note.span-2', '✨ ', t('ai.prefilled')) : null,
+    isTL ? field(t('fields.estimated_cost'), h('input', { name: 'estimated_cost', type: 'number', min: 0, step: '0.01', required: true, dir: 'ltr', value: ai ? ai.estimated_cost_max_sar : '' }), t('req.cost_hint')) : null,
+    isTL ? field(t('fields.estimated_minutes'), h('input', { name: 'estimated_minutes', type: 'number', min: 15, step: 15, value: ai?.estimated_minutes || r.estimated_minutes || 120, dir: 'ltr' })) : null,
     isTL ? field(t('fields.team_id'), select('team_id', teams.map((x) => ({ value: x.id, label: nm(x.name) })), { value: r.team_id, required: true })) : null,
-    isTL ? field(t('fields.required_skill'), select('required_skill', state.lookups.skills.map((s) => ({ value: s.code, label: nm(s.name) })), { value: r.required_skill, placeholder: t('common.none') })) : null,
-    isTL ? field(t('fields.priority'), select('priority', state.lookups.priorities.map((p) => ({ value: p, label: t(`priority.${p}`) })), { value: r.priority })) : null,
+    isTL ? field(t('fields.required_skill'), select('required_skill', state.lookups.skills.map((s) => ({ value: s.code, label: nm(s.name) })), { value: ai?.required_skill || r.required_skill, placeholder: t('common.none') })) : null,
+    isTL ? field(t('fields.priority'), select('priority', state.lookups.priorities.map((p) => ({ value: p, label: t(`priority.${p}`) })), { value: ai?.priority || r.priority })) : null,
     !isTL ? kv([[t('fields.estimated_cost'), money(r.estimated_cost)]]) : null,
     h('div.span-2', field(t('fields.comment'), h('textarea', { name: 'comment', rows: 2 }))));
   return modal({

@@ -228,13 +228,28 @@ export async function seedDemo(db, { password = 'Passw0rd!', withActivity = true
 /** A few requests in different states, created through the domain layer (audit + events included). */
 async function seedActivity(db, ids) {
   const { createRequest, approveRequest, rejectRequest } = await import('../domain/requests.js');
-  const { assignWorkOrder, startTask, completeTask, approveCompletion, confirmWorkOrder, addMaterial } = await import('../domain/workorders.js');
-  const { uploadAttachment } = await import('../domain/field.js');
+  const { assignWorkOrder, departTask, arriveTask, startTask, completeTask, approveCompletion, confirmWorkOrder, addMaterial } = await import('../domain/workorders.js');
+  const { uploadAttachment, recordAttendance } = await import('../domain/field.js');
   const ctx = (k) => ({ db, user: loadPrincipal(db, ids.u[k]), ip: 'seed' });
   const plus = (h) => new Date(Date.now() + h * 3600000).toISOString();
 
   const r1 = createRequest(ctx('req.redsea'), { branch_id: ids.b.redsea, asset_id: ids.a['redsea.ac1'], category_code: 'hvac', priority: 'high', title: 'المكيف لا يبرد في صالة البيع', description: 'درجة الحرارة في صالة البيع 29 درجة رغم تشغيل المكيف على أقصى تبريد.' });
   approveRequest(ctx('tl.hvac'), r1.id, { estimated_cost: 1800, estimated_minutes: 120 });
+
+  // A crew job in the field right now (lead + helper), so the team board has live activity.
+  const r7 = createRequest(ctx('req.hq'), { branch_id: ids.b.hq, location_id: ids.loc['hq.F1'], category_code: 'plumbing', priority: 'high', title: 'تسرب مياه في دورة مياه الطابق الثاني', description: 'تسرب من خط التغذية أسفل المغاسل، والمياه تصل إلى الممر.' });
+  approveRequest(ctx('tl.general'), r7.id, { estimated_cost: 450, estimated_minutes: 60 });
+  const wo7 = db.get('SELECT id FROM work_orders WHERE request_id = ?', r7.id).id;
+  const hq = db.get('SELECT lat, lng FROM branches WHERE id = ?', ids.b.hq);
+  const crew = assignWorkOrder(ctx('tl.general'), wo7, { technician_id: ids.u['tech.joseph'], helper_ids: [ids.u['tech.rizwan']], planned_start: plus(-0.5) });
+  db.run('UPDATE tasks SET created_at = ? WHERE work_order_id = ?', plus(-1), wo7);
+  for (const k of ['tech.joseph', 'tech.rizwan']) {
+    try { recordAttendance(ctx(k), { kind: 'check_in', lat: hq.lat, lng: hq.lng, client_ts: plus(-0.9) }); } catch { /* outside backdate window */ }
+  }
+  departTask(ctx('tech.joseph'), crew.task_id, { client_ts: plus(-0.6) });
+  arriveTask(ctx('tech.joseph'), crew.task_id, { lat: hq.lat + 0.0003, lng: hq.lng, client_ts: plus(-0.35) });
+  uploadAttachment(ctx('tech.joseph'), { entityType: 'task', entityId: crew.task_id, kind: 'before', filename: 'leak-before.jpg', mime: 'image/jpeg', data: TINY_JPEG });
+  startTask(ctx('tech.joseph'), crew.task_id, { diagnosis: 'وصلة مرنة متآكلة أسفل المغسلة الثالثة؛ تم إغلاق المحبس الفرعي.', client_ts: plus(-0.3) });
 
   const r2 = createRequest(ctx('req.factory'), { branch_id: ids.b.factory, asset_id: ids.a['factory.gen'], category_code: 'generator', priority: 'medium', title: 'Generator overhaul – 6000 h service', description: 'Generator reached 6000 running hours; full service and injector replacement needed.', project_ref: 'PRJ-2026-021' });
   approveRequest(ctx('tl.elec'), r2.id, { estimated_cost: 32000, estimated_minutes: 480 });
@@ -261,7 +276,11 @@ async function seedActivity(db, ids) {
   const { task_id } = assignWorkOrder(ctx('planner'), wo6, { technician_id: ids.u['tech.yousef'], planned_start: plus(-6), planned_end: plus(-4.5) });
   db.run('UPDATE tasks SET created_at = ? WHERE id = ?', plus(-8), task_id);
   const yousef = ctx('tech.yousef');
-  startTask(yousef, task_id, { client_ts: plus(-5.5) });
+  const factory = db.get('SELECT lat, lng FROM branches WHERE id = ?', ids.b.factory);
+  departTask(yousef, task_id, { client_ts: plus(-6.2) });
+  arriveTask(yousef, task_id, { lat: factory.lat, lng: factory.lng + 0.0004, client_ts: plus(-5.7) });
+  uploadAttachment(yousef, { entityType: 'task', entityId: task_id, kind: 'before', filename: 'mdb-before.jpg', mime: 'image/jpeg', data: TINY_JPEG });
+  startTask(yousef, task_id, { diagnosis: 'Line 2 breaker overheating, loose terminal on phase B; insulation test OK.', client_ts: plus(-5.5) });
   addMaterial(yousef, wo6, { material_id: db.get(`SELECT id FROM materials WHERE code = 'BRK-32'`).id, qty: 1, task_id });
   uploadAttachment(yousef, { entityType: 'task', entityId: task_id, kind: 'after', filename: 'mdb-after.jpg', mime: 'image/jpeg', data: TINY_JPEG });
   completeTask(yousef, task_id, { notes: 'Replaced faulty 32A breaker, re-torqued terminals, load test OK.', client_ts: plus(-4.2) });

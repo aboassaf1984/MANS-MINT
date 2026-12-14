@@ -14,6 +14,7 @@ export const PARAM_ORDER = {
   task_assigned: ['number', 'branch', 'start'],
   task_declined: ['number', 'technician', 'reason'],
   task_completed: ['number', 'technician'],
+  tech_on_the_way: ['number', 'technician'],
   completion_approved: ['number'],
   completion_rejected: ['number', 'reason'],
   work_order_closed: ['number', 'score'],

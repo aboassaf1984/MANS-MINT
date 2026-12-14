@@ -1,4 +1,4 @@
-import { authorize, can, scopeFilter, usersWithPermission } from '../lib/rbac.js';
+import { authorize, can, has, scopeFilter, usersWithPermission } from '../lib/rbac.js';
 import { badRequest, conflict, forbidden, str, int, num, oneOf } from '../lib/http.js';
 import { audit } from '../lib/audit.js';
 import { emit } from '../lib/events.js';
@@ -142,6 +142,7 @@ export function mapRequest(r) {
     branch_name: names(r, 'branch_name'),
     estimated_cost: toSar(r.estimated_cost),
     branch_name_ar: undefined, branch_name_en: undefined, branch_name_ur: undefined,
+    ai_triage: undefined, ai_triage_at: undefined,
   };
 }
 
@@ -165,6 +166,9 @@ export function getRequestView(ctx, id) {
     cancel: r.status === 'submitted' && can(user, 'request.cancel', requestRes(r)),
     upload: ['submitted', 'pending_finance', 'pending_pm'].includes(r.status) && can(user, 'request.create', requestRes(r)),
   };
+  // AI triage is a suggestion for approvers and dispatchers, not shown to the requester.
+  const seesAi = ['request.approve_team', 'request.approve_finance', 'request.approve_pm', 'wo.assign', 'schedule.run'].some((p) => has(user, p));
+  allowed.ai_triage = seesAi && !['closed', 'cancelled', 'rejected'].includes(r.status);
   return {
     ...mapRequest(r),
     location_name: names(r, 'location_name'),
@@ -172,6 +176,7 @@ export function getRequestView(ctx, id) {
     location_name_ar: undefined, location_name_en: undefined, location_name_ur: undefined,
     team_name_ar: undefined, team_name_en: undefined, team_name_ur: undefined,
     approvals, attachments, work_order: wo ?? null,
+    ai_triage: seesAi && r.ai_triage ? { ...JSON.parse(r.ai_triage), at: r.ai_triage_at } : null, ai_triage_at: undefined,
     current_step: step?.step ?? null,
     pending_steps: r.estimated_cost !== null ? requiredSteps(db, r.estimated_cost) : [],
     allowed,

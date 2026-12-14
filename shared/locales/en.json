@@ -16,7 +16,8 @@
   "procurement": "Procurement",
   "admin": "Administration",
   "audit": "Audit log",
-  "notifications": "Notifications"
+  "notifications": "Notifications",
+  "team_board": "Team board"
  },
  "common": {
   "close": "Close",
@@ -43,7 +44,10 @@
   "back": "Back",
   "minutes": "{n} min",
   "language": "Language",
-  "calendar": "Calendar"
+  "calendar": "Calendar",
+  "refresh": "Refresh",
+  "next": "Next",
+  "optional": "(optional)"
  },
  "calendar": {
   "both": "Gregorian + Hijri",
@@ -165,7 +169,12 @@
   "ref": "Reference",
   "approval": {
    "pm_threshold": "Projects Manager threshold"
-  }
+  },
+  "diagnosis": "Problem found",
+  "helper_ids": "Helpers",
+  "until": "Until",
+  "availability": "Availability",
+  "note": "Note"
  },
  "req": {
   "new": "New request",
@@ -278,7 +287,8 @@
   "photo": "Photo",
   "before": "Before",
   "after": "After",
-  "document": "Document"
+  "document": "Document",
+  "selfie": "Check-in selfie"
  },
  "cost_type": {
   "material": "Material",
@@ -311,7 +321,8 @@
    "create": "Request created",
    "approve": "Request approved",
    "reject": "Request rejected",
-   "cancel": "Request cancelled"
+   "cancel": "Request cancelled",
+   "ai_triage": "AI triage"
   },
   "work_order": {
    "create": "Work order created",
@@ -334,7 +345,9 @@
    "decline": "Task declined",
    "start": "Work started",
    "progress": "Progress updated",
-   "complete": "Task completed"
+   "complete": "Task completed",
+   "depart": "On the way",
+   "arrive": "Arrived on site"
   },
   "attendance": {
    "check_in": "Check-in",
@@ -384,10 +397,12 @@
    "update": "User updated",
    "role_add": "Role granted",
    "role_remove": "Role removed",
-   "profile_update": "Profile updated"
+   "profile_update": "Profile updated",
+   "availability": "Availability changed"
   },
   "schedule": {
-   "apply": "Schedule applied"
+   "apply": "Schedule applied",
+   "ai_dispatch": "AI dispatch"
   },
   "integration": {
    "masterdata": {
@@ -500,7 +515,11 @@
   "confirm_hint": "Confirm the work is done and rate the service.",
   "rating_value": "{score} of 5",
   "rating_required": "Please choose a rating",
-  "thanks_rating": "Thank you – work order closed"
+  "thanks_rating": "Thank you – work order closed",
+  "timeline": "Field timeline",
+  "travel_took": "travel {n} min",
+  "distance_from_site": "{n} m from site",
+  "work_took": "work {n} min"
  },
  "sched": {
   "date": "Plan from",
@@ -540,7 +559,9 @@
   "reason_cross_team": "From another team (cross-team allowed)",
   "reason_sla_breach": "Finishes {minutes} min after the SLA",
   "reason_sla_ok": "Finishes before the SLA",
-  "reason_best_of": "Best of {count} candidates"
+  "reason_best_of": "Best of {count} candidates",
+  "reason_ai_pick": "AI pick",
+  "reason_ai_overruled": "AI pick not possible under the rules (skill, shift or time window)"
  },
  "attendance": {
   "present": "present",
@@ -566,7 +587,18 @@
   "complete": "Mark complete",
   "completed": "Task completed",
   "save_progress": "Save progress",
-  "navigate": "Directions"
+  "navigate": "Directions",
+  "selfie_needed": "Take a selfie on site to check in",
+  "on_my_way": "I'm on my way",
+  "departed": "Requester told you are on the way",
+  "arrived_btn": "I have arrived",
+  "arrived": "Arrival recorded",
+  "crew": "Crew",
+  "before_photo": "Photo before work",
+  "after_photo": "Photo after work",
+  "start_hint": "Document the problem before you start: what you found, plus a photo.",
+  "start_hint_helper": "You are a helper on this job; the lead documents it.",
+  "diagnosis_placeholder": "e.g. leaking joint under the sink, valve closed"
  },
  "assets": {
   "all_types": "All types",
@@ -624,7 +656,8 @@
   "finance": "Costs",
   "field": "Field work",
   "scheduler": "Scheduler",
-  "notifications": "Notifications & data"
+  "notifications": "Notifications & data",
+  "ai": "Artificial intelligence"
  },
  "settings": {
   "approval": {
@@ -647,7 +680,8 @@
   "attendance": {
    "geofence_m": "Check-in geofence (metres)",
    "grace_minutes": "Absent after (minutes past shift start)",
-   "max_backdate_hours": "Accept offline actions up to (hours old)"
+   "max_backdate_hours": "Accept offline actions up to (hours old)",
+   "require_selfie": "Selfie required at check-in"
   },
   "scheduler": {
    "weights": "Scoring weights",
@@ -663,6 +697,14 @@
   },
   "masterdata": {
    "allow_local_edit": "Allow local edits of shared master data"
+  },
+  "field": {
+   "require_diagnosis": "Problem description required before starting",
+   "require_before_photo": "\"Before\" photo required before starting"
+  },
+  "ai": {
+   "enabled": "Enable AI suggestions",
+   "auto_triage": "Analyse new requests automatically"
   }
  },
  "settings_hint": {
@@ -677,6 +719,12 @@
   "scheduler": {
    "weights": "Lower total score wins. SLA is per late minute, travel per minute, start/load per hour.",
    "default_travel_minutes": "Used when no travel time or coordinates are known."
+  },
+  "ai": {
+   "enabled": "Needs an Anthropic API key on the server. Nothing is applied without a person."
+  },
+  "attendance": {
+   "require_selfie": "Shown to the manager on the team board."
   }
  },
  "settings_sub": {
@@ -689,7 +737,8 @@
   "start_hour": "Later start",
   "load_hour": "Workload",
   "skill": "Skill level bonus",
-  "cross_team": "Other team penalty"
+  "cross_team": "Other team penalty",
+  "ai_preference": "AI pick bonus"
  },
  "perm_module": {
   "requests": "Requests",
@@ -818,7 +867,8 @@
  },
  "notif": {
   "mark_all_read": "Mark all as read",
-  "empty": "No notifications"
+  "empty": "No notifications",
+  "new_count": "{n} new notification(s)"
  },
  "profile": {
   "account": "Account",
@@ -893,6 +943,10 @@
   "overrun_decided": {
    "title": "Overrun decision – {number}",
    "body": "Projects Manager decision: {decision}"
+  },
+  "tech_on_the_way": {
+   "title": "Technician on the way – {number}",
+   "body": "{technician} is on the way to your site for {number}."
   }
  },
  "errors": {
@@ -944,6 +998,89 @@
   "invalid_event": "Invalid integration event",
   "unknown_event_type": "Unknown event type",
   "unknown_reference": "Unknown reference: {field}",
-  "bad_signature": "Invalid signature"
+  "bad_signature": "Invalid signature",
+  "diagnosis_required": "Describe the problem before starting",
+  "before_photo_required": "Take a \"before\" photo first",
+  "ai_disabled": "AI is turned off in settings",
+  "ai_not_configured": "AI is not set up on the server (no API key)",
+  "ai_sdk_missing": "AI library not installed on the server (npm install)",
+  "ai_auth_failed": "The AI key was rejected",
+  "ai_rate_limited": "AI service busy, try again shortly",
+  "ai_unavailable": "Could not reach the AI service",
+  "ai_refused": "The AI declined this request",
+  "ai_incomplete": "AI answer was incomplete, try again",
+  "ai_bad_output": "Unexpected AI answer, try again"
+ },
+ "team": {
+  "title": "Live team board",
+  "updated": "Updated {when} · refreshes every 30 s",
+  "all_teams": "All teams",
+  "no_technicians": "No technicians in this status",
+  "queue": "Jobs waiting for a technician",
+  "queue_empty": "Nothing waiting to be assigned",
+  "helper": "helper",
+  "lead": "Lead technician",
+  "helpers": "Crew helpers",
+  "until": "until {time}",
+  "until_label": "Until",
+  "until_hint": "Leave empty to keep it until you switch it back",
+  "checked_in_at": "In at {time}",
+  "outside_site": "outside the site area",
+  "selfie": "Selfie",
+  "done_today": "{n} done today",
+  "waiting_jobs": "{n} queued",
+  "give_job": "Give a job",
+  "give_job_to": "Give a job to {name}",
+  "make_unavailable": "Mark unavailable",
+  "make_available": "Make available",
+  "skill_level": "skill level {n}",
+  "no_skill": "missing the skill",
+  "ai_crew": "AI suggests a crew of {n}"
+ },
+ "team_status": {
+  "available": "Available",
+  "on_the_way": "On the way",
+  "on_site": "On site",
+  "working": "Working",
+  "late": "Late / absent",
+  "not_checked_in": "Not checked in yet",
+  "unavailable": "Unavailable",
+  "on_leave": "On leave",
+  "checked_out": "Checked out",
+  "off_shift": "Off shift"
+ },
+ "field_stage": {
+  "assigned": "Assigned",
+  "accepted": "Accepted",
+  "on_the_way": "On the way",
+  "on_site": "Arrived",
+  "working": "Working",
+  "done": "Done"
+ },
+ "ai": {
+  "run": "Analyse with AI",
+  "rerun": "Analyse again",
+  "thinking": "Analysing…",
+  "triage_title": "AI triage",
+  "confidence_low": "low confidence",
+  "confidence_medium": "medium confidence",
+  "confidence_high": "high confidence",
+  "crew_size": "Suggested crew size",
+  "likely_causes": "Likely causes",
+  "safety": "Safety",
+  "materials": "Materials that may be needed",
+  "questions": "Questions for the requester",
+  "disclaimer": "Automatic suggestion only; the team leader decides.",
+  "none_yet": "Not analysed yet.",
+  "use_in_approval": "Approve using the suggestion",
+  "prefilled": "Filled in from the AI suggestion; check and change as needed.",
+  "smart_schedule": "Smart schedule (AI)",
+  "dispatch_title": "AI dispatch view",
+  "dispatch_note": "AI set the order and suggested a technician per job; the scheduler then built the plan keeping skills, shifts and site windows. Review, then apply.",
+  "recommendation": "AI recommendation",
+  "urgency_now": "Now",
+  "urgency_today": "Today",
+  "urgency_this_week": "This week",
+  "urgency_can_wait": "Can wait"
  }
 }

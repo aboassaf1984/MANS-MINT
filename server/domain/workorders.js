@@ -4,7 +4,7 @@ import { audit } from '../lib/audit.js';
 import { emit } from '../lib/events.js';
 import { notify } from '../lib/notify/index.js';
 import { getSetting } from '../lib/settings.js';
-import { nowIso, localDate } from '../lib/time.js';
+import { nowIso, localDate, haversineM } from '../lib/time.js';
 import { t, LOCALES } from '../lib/i18n.js';
 import { toHalalas, toSar } from '../lib/money.js';
 import { mustGet, names, branchNames } from './common.js';
@@ -20,6 +20,9 @@ import { mustGet, names, branchNames } from './common.js';
  * Task lifecycle (one active task per work order at a time):
  *   assigned ─accept─► accepted ─start─► in_progress ─complete─► completed
  *   assigned/accepted ─decline─► declined (work order back to open) ; any active ─reassign─► reassigned
+ * Field timeline recorded on the task: departed_at (on the way) → arrived_at (GPS vs site) → started_at
+ * (diagnosis + "before" photo) → completed_at ("after" photo). A crew = one lead task + helper tasks;
+ * the lead's completion completes the work order and the helpers' tasks.
  */
 
 const ACTIVE_TASK = ['assigned', 'accepted', 'in_progress'];
@@ -131,33 +134,44 @@ export function assignWorkOrder(ctx, id, body) {
     if (!['open', 'scheduled', 'in_progress'].includes(wo.status)) throw conflict('errors.invalid_state');
     const techId = int(body.technician_id, 'technician_id');
     if (!isTechnician(db, techId)) throw badRequest('errors.not_a_technician', { field: 'technician_id' });
+    // Optional crew: helpers work under the lead technician; only the lead closes the work order.
+    if (body.helper_ids !== undefined && body.helper_ids !== null && !Array.isArray(body.helper_ids)) throw badRequest('errors.invalid_value', { field: 'helper_ids' });
+    const helperIds = [...new Set((body.helper_ids || []).map((x) => int(x, 'helper_ids')))].filter((x) => x !== techId);
+    if (helperIds.length > 10) throw badRequest('errors.invalid_value', { field: 'helper_ids' });
+    for (const hId of helperIds) if (!isTechnician(db, hId)) throw badRequest('errors.not_a_technician', { field: 'helper_ids' });
     const start = isoDate(body.planned_start, 'planned_start', { optional: true });
     let end = isoDate(body.planned_end, 'planned_end', { optional: true });
     if (start && !end) end = new Date(Date.parse(start) + wo.estimated_minutes * 60000).toISOString();
     if (start && end && end <= start) throw badRequest('errors.end_before_start', { field: 'planned_end' });
     const now = nowIso();
     const active = db.all(`SELECT * FROM tasks WHERE work_order_id = ? AND status IN ('assigned','accepted','in_progress')`, id);
+    const crew = [techId, ...helperIds];
     for (const t of active) {
       db.update('tasks', t.id, { status: 'reassigned', updated_at: now });
       closeOpenLabor(ctx, t, wo, now);
-      if (t.assignee_id !== techId) notify(db, [t.assignee_id], 'task_unassigned', { number: wo.number }, { type: 'task', id: t.id });
+      if (!crew.includes(t.assignee_id)) notify(db, [t.assignee_id], 'task_unassigned', { number: wo.number }, { type: 'task', id: t.id });
     }
-    const memberTeam = db.get('SELECT team_id FROM team_members WHERE user_id = ? ORDER BY team_id = ? DESC LIMIT 1', techId, wo.team_id);
-    const taskId = db.insert('tasks', {
-      work_order_id: id, assignee_id: techId, team_id: memberTeam?.team_id ?? wo.team_id, status: 'assigned',
-      planned_start: start, planned_end: end, travel_minutes: int(body.travel_minutes, 'travel_minutes', { min: 0, optional: true }),
-      assigned_by: user.id, created_at: now, updated_at: now,
-    });
+    const travel = int(body.travel_minutes, 'travel_minutes', { min: 0, optional: true });
+    const newTask = (uid, role) => {
+      const memberTeam = db.get('SELECT team_id FROM team_members WHERE user_id = ? ORDER BY team_id = ? DESC LIMIT 1', uid, wo.team_id);
+      return db.insert('tasks', {
+        work_order_id: id, assignee_id: uid, team_id: memberTeam?.team_id ?? wo.team_id, status: 'assigned', role,
+        planned_start: start, planned_end: end, travel_minutes: travel, assigned_by: user.id, created_at: now, updated_at: now,
+      });
+    };
+    const taskId = newTask(techId, 'lead');
+    const helperTasks = helperIds.map((uid) => ({ uid, id: newTask(uid, 'helper') }));
     const patch = { planned_start: start, planned_end: end };
     if (wo.status === 'open') patch.status = 'scheduled';
     touchWo(db, id, patch);
     audit(db, ctx, active.length ? 'work_order.reassign' : 'work_order.assign', 'work_order', id,
       { status: wo.status, tasks: active.map((t) => ({ id: t.id, assignee_id: t.assignee_id })) },
-      { ...patch, task_id: taskId, technician_id: techId });
-    emit(db, 'maintenance.work_order.scheduled', 'work_order', id, { id, number: wo.number, technician_id: techId, planned_start: start, planned_end: end });
+      { ...patch, task_id: taskId, technician_id: techId, helper_ids: helperIds });
+    emit(db, 'maintenance.work_order.scheduled', 'work_order', id, { id, number: wo.number, technician_id: techId, helper_ids: helperIds, planned_start: start, planned_end: end });
     const startLocal = start ? `${localDate(Date.parse(start))} ${new Date(Date.parse(start) + 3 * 3600000).toISOString().slice(11, 16)}` : '-';
     notify(db, [techId], 'task_assigned', { number: wo.number, branch: branchNames(db, wo.branch_id), start: startLocal }, { type: 'task', id: taskId });
-    return { task_id: taskId };
+    for (const ht of helperTasks) notify(db, [ht.uid], 'task_assigned', { number: wo.number, branch: branchNames(db, wo.branch_id), start: startLocal }, { type: 'task', id: ht.id });
+    return { task_id: taskId, helper_task_ids: helperTasks.map((x) => x.id) };
   });
 }
 
@@ -193,6 +207,55 @@ export function acceptTask(ctx, taskId, body = {}) {
   });
 }
 
+function optCoord(body) {
+  const lat = num(body.lat, 'lat', { min: -90, max: 90, optional: true });
+  const lng = num(body.lng, 'lng', { min: -180, max: 180, optional: true });
+  return lat !== null && lng !== null ? { lat, lng } : null;
+}
+
+/** Technician leaves for the site. Accepts the task if it was not accepted yet; tells the requester. */
+export function departTask(ctx, taskId, body = {}) {
+  const { db } = ctx;
+  return db.tx(() => {
+    const { t, wo } = loadTask(db, taskId);
+    assertTaskActor(ctx, t, wo);
+    if (t.departed_at && ['accepted', 'in_progress'].includes(t.status)) return { task_id: t.id, status: t.status, departed_at: t.departed_at };
+    if (!['assigned', 'accepted'].includes(t.status)) throw conflict('errors.task_not_active', { status: t.status });
+    const at = effectiveTime(db, body.client_ts, t.accepted_at ?? t.created_at);
+    db.update('tasks', t.id, { status: 'accepted', accepted_at: t.accepted_at ?? at, departed_at: at, updated_at: nowIso() });
+    audit(db, ctx, 'task.depart', 'task', t.id, { status: t.status }, { status: 'accepted', departed_at: at });
+    if (t.role === 'lead') {
+      notify(db, [wo.requester_id], 'tech_on_the_way', { number: wo.number, technician: ctx.user.full_name }, { type: 'work_order', id: wo.id });
+    }
+    return { task_id: t.id, status: 'accepted', departed_at: at };
+  });
+}
+
+/** Technician reached the site: GPS is checked against the branch location. */
+export function arriveTask(ctx, taskId, body = {}) {
+  const { db } = ctx;
+  return db.tx(() => {
+    const { t, wo } = loadTask(db, taskId);
+    assertTaskActor(ctx, t, wo);
+    if (t.arrived_at) return { task_id: t.id, status: t.status, arrived_at: t.arrived_at };
+    if (!['assigned', 'accepted', 'in_progress'].includes(t.status)) throw conflict('errors.task_not_active', { status: t.status });
+    const at = effectiveTime(db, body.client_ts, t.departed_at ?? t.accepted_at ?? t.created_at);
+    const pos = optCoord(body);
+    let distance = null;
+    if (pos) {
+      const b = db.get('SELECT lat, lng FROM branches WHERE id = ?', wo.branch_id);
+      if (b?.lat != null) distance = Math.round(haversineM(pos.lat, pos.lng, b.lat, b.lng));
+    }
+    const patch = {
+      status: t.status === 'assigned' ? 'accepted' : t.status, accepted_at: t.accepted_at ?? at, departed_at: t.departed_at,
+      arrived_at: at, arrival_lat: pos?.lat ?? null, arrival_lng: pos?.lng ?? null, arrival_distance_m: distance, updated_at: nowIso(),
+    };
+    db.update('tasks', t.id, patch);
+    audit(db, ctx, 'task.arrive', 'task', t.id, { status: t.status }, { arrived_at: at, distance_m: distance });
+    return { task_id: t.id, status: patch.status, arrived_at: at, distance_m: distance };
+  });
+}
+
 export function declineTask(ctx, taskId, body = {}) {
   const { db } = ctx;
   const reason = str(body.reason, 'reason', { max: 500 });
@@ -201,7 +264,14 @@ export function declineTask(ctx, taskId, body = {}) {
     assertTaskActor(ctx, t, wo);
     if (!['assigned', 'accepted'].includes(t.status)) throw conflict('errors.task_not_active', { status: t.status });
     db.update('tasks', t.id, { status: 'declined', decline_reason: reason, updated_at: nowIso() });
-    if (wo.status === 'scheduled') touchWo(db, wo.id, { status: 'open', planned_start: null, planned_end: null });
+    if (t.role === 'lead') {
+      // Without a lead the crew cannot work: helpers are released and the job goes back to dispatch.
+      for (const ht of db.all(`SELECT * FROM tasks WHERE work_order_id = ? AND role = 'helper' AND status IN ('assigned','accepted')`, wo.id)) {
+        db.update('tasks', ht.id, { status: 'cancelled', updated_at: nowIso() });
+        notify(db, [ht.assignee_id], 'task_unassigned', { number: wo.number }, { type: 'task', id: ht.id });
+      }
+      if (wo.status === 'scheduled') touchWo(db, wo.id, { status: 'open', planned_start: null, planned_end: null });
+    }
     audit(db, ctx, 'task.decline', 'task', t.id, { status: t.status }, { status: 'declined', reason });
     notify(db, usersWithPermission(db, 'wo.assign', woRes(db, wo)), 'task_declined',
       { number: wo.number, technician: ctx.user.full_name, reason }, { type: 'work_order', id: wo.id });
@@ -216,12 +286,24 @@ export function startTask(ctx, taskId, body = {}) {
     assertTaskActor(ctx, t, wo);
     if (t.status === 'in_progress') return { task_id: t.id, status: t.status };
     if (!['assigned', 'accepted'].includes(t.status)) throw conflict('errors.task_not_active', { status: t.status });
-    const at = effectiveTime(db, body.client_ts, t.accepted_at ?? t.created_at);
-    db.update('tasks', t.id, { status: 'in_progress', accepted_at: t.accepted_at ?? at, started_at: at, updated_at: nowIso() });
+    // Problem documentation before work begins (lead technician): what was found + a "before" photo.
+    const diagnosis = str(body.diagnosis, 'diagnosis', { optional: true, max: 2000 });
+    if (t.role === 'lead') {
+      if (getSetting(db, 'field.require_diagnosis') && !diagnosis) throw badRequest('errors.diagnosis_required', { field: 'diagnosis' });
+      if (getSetting(db, 'field.require_before_photo')) {
+        const n = db.get(`SELECT COUNT(*) AS n FROM attachments WHERE entity_type = 'task' AND entity_id = ? AND kind = 'before'`, t.id).n;
+        if (!n) throw badRequest('errors.before_photo_required', { field: 'photos' });
+      }
+    }
+    const at = effectiveTime(db, body.client_ts, t.arrived_at ?? t.accepted_at ?? t.created_at);
+    db.update('tasks', t.id, {
+      status: 'in_progress', accepted_at: t.accepted_at ?? at, arrived_at: t.arrived_at ?? at, started_at: at,
+      diagnosis: diagnosis ?? t.diagnosis, updated_at: nowIso(),
+    });
     const patch = { status: 'in_progress' };
     if (!wo.started_at) patch.started_at = at;
     touchWo(db, wo.id, patch);
-    audit(db, ctx, 'task.start', 'task', t.id, { status: t.status }, { status: 'in_progress', at });
+    audit(db, ctx, 'task.start', 'task', t.id, { status: t.status }, { status: 'in_progress', at, diagnosis });
     emit(db, 'maintenance.work_order.started', 'work_order', wo.id, { id: wo.id, number: wo.number, started_at: at });
     return { task_id: t.id, status: 'in_progress' };
   });
@@ -277,8 +359,8 @@ export function completeTask(ctx, taskId, body = {}) {
     if (t.status === 'completed') return { task_id: t.id, status: 'completed' };
     if (!['accepted', 'in_progress'].includes(t.status)) throw conflict('errors.task_not_active', { status: t.status });
     const notes = str(body.notes, 'notes', { max: 2000 });
-    if (getSetting(db, 'completion.require_photo')) {
-      const photos = db.get(`SELECT COUNT(*) AS n FROM attachments WHERE (entity_type = 'task' AND entity_id = ?)
+    if (t.role === 'lead' && getSetting(db, 'completion.require_photo')) {
+      const photos = db.get(`SELECT COUNT(*) AS n FROM attachments WHERE (entity_type = 'task' AND entity_id = ? AND kind IN ('after','photo'))
           OR (entity_type = 'work_order' AND entity_id = ? AND uploaded_by = ?)`, t.id, wo.id, t.assignee_id).n;
       if (!photos) throw badRequest('errors.photo_required', { field: 'photos' });
     }
@@ -286,8 +368,17 @@ export function completeTask(ctx, taskId, body = {}) {
     const startedAt = t.started_at ?? t.accepted_at ?? at;
     db.update('tasks', t.id, { status: 'completed', started_at: startedAt, completed_at: at, progress_pct: 100, notes, updated_at: nowIso() });
     if (Date.parse(at) > Date.parse(startedAt)) addLaborInternal(ctx, wo, { task_id: t.id, user_id: t.assignee_id, started_at: startedAt, ended_at: at });
-    const stillActive = db.get(`SELECT COUNT(*) AS n FROM tasks WHERE work_order_id = ? AND status IN ('assigned','accepted','in_progress')`, wo.id).n;
-    if (!stillActive) {
+    if (t.role === 'lead') {
+      // The lead closes the job for the whole crew: helpers still working are completed with the lead's time.
+      for (const ht of db.all(`SELECT * FROM tasks WHERE work_order_id = ? AND role = 'helper' AND status IN ('assigned','accepted','in_progress')`, wo.id)) {
+        const hs = ht.started_at ?? ht.arrived_at;
+        db.update('tasks', ht.id, { status: 'completed', started_at: hs, completed_at: at, progress_pct: 100, updated_at: nowIso() });
+        if (hs && Date.parse(at) > Date.parse(hs)) addLaborInternal(ctx, wo, { task_id: ht.id, user_id: ht.assignee_id, started_at: hs, ended_at: at });
+        audit(db, ctx, 'task.complete', 'task', ht.id, { status: ht.status }, { status: 'completed', at, by_lead: true });
+      }
+    }
+    const stillActive = db.get(`SELECT COUNT(*) AS n FROM tasks WHERE work_order_id = ? AND role = 'lead' AND status IN ('assigned','accepted','in_progress')`, wo.id).n;
+    if (!stillActive && t.role === 'lead') {
       touchWo(db, wo.id, { status: 'completed', completed_at: at, completion_notes: notes, started_at: wo.started_at ?? startedAt });
       emit(db, 'maintenance.work_order.completed', 'work_order', wo.id, { id: wo.id, number: wo.number, completed_at: at });
       notify(db, usersWithPermission(db, 'wo.approve_completion', woRes(db, wo)), 'task_completed',
@@ -524,6 +615,10 @@ export function myTasks(ctx, q = {}) {
     const o = { ...r, branch_name: names(r, 'branch_name'), location_name: names(r, 'location_name') };
     for (const k of ['branch_name_ar', 'branch_name_en', 'branch_name_ur', 'location_name_ar', 'location_name_en', 'location_name_ur']) delete o[k];
     o.photo_count = db.get(`SELECT COUNT(*) AS n FROM attachments WHERE entity_type = 'task' AND entity_id = ?`, r.id).n;
+    o.before_count = db.get(`SELECT COUNT(*) AS n FROM attachments WHERE entity_type = 'task' AND entity_id = ? AND kind = 'before'`, r.id).n;
+    o.after_count = db.get(`SELECT COUNT(*) AS n FROM attachments WHERE entity_type = 'task' AND entity_id = ? AND kind IN ('after','photo')`, r.id).n;
+    o.crew = db.all(`SELECT t2.role, u.full_name, u.whatsapp FROM tasks t2 JOIN users u ON u.id = t2.assignee_id
+        WHERE t2.work_order_id = ? AND t2.id <> ? AND t2.status IN ('assigned','accepted','in_progress','completed') ORDER BY t2.role = 'helper', u.full_name`, r.work_order_id, r.id);
     return o;
   });
 }
