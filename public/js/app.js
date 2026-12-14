@@ -76,12 +76,12 @@ function shell() {
     navItems().map(([href, key, icon]) => h('a.nav-link', { href, dataset: { route: href } }, h('span.nav-icon', { 'aria-hidden': 'true' }, icon), h('span', t(key)))));
   const langSel = h('select.lang', { 'aria-label': t('common.language'), onchange: async (e) => {
     try { await patch('/api/me', { locale: e.target.value }); } catch { /* offline: still switch locally */ }
-    await initI18n(e.target.value, getCalendar()); state.me.locale = e.target.value; render();
+    await initI18n(e.target.value, getCalendar()); state.me.locale = e.target.value; shell(); render();
   } }, [['ar', 'العربية'], ['en', 'English'], ['ur', 'اردو']].map(([v, l]) => h('option', { value: v, selected: v === getLocale() }, l)));
   const calSel = h('select.lang', { 'aria-label': t('common.calendar'), onchange: async (e) => {
     setCalendar(e.target.value);
     try { await patch('/api/me', { calendar: e.target.value }); } catch { /* ignore */ }
-    render();
+    shell(); render();
   } }, ['both', 'gregory', 'islamic-umalqura'].map((v) => h('option', { value: v, selected: v === getCalendar() }, t(`calendar.${v}`))));
   const header = h('header.topbar',
     h('button.icon-btn.menu-btn', { 'aria-label': t('nav.menu'), onclick: () => document.body.classList.toggle('nav-open') }, '☰'),
