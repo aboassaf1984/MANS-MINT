@@ -51,6 +51,14 @@ When you are ready to stop using the demo data, double-click `clean-start-window
 
 Then, under **Administration**: add the sites (each gets a "General area"; add more areas such as floors), the maintenance teams (which sites and which kinds of work each covers), and the users. When you add a user you pick their role; a requester is linked to a site and a team leader to a team. For technicians, tick their team, set their skills and use the day or night shift button for their working hours.
 
+## Put it on the internet (Render)
+
+`render.yaml` describes the whole deployment. On [Render](https://render.com): **New → Blueprint**, connect GitHub and choose this repository. Render asks for:
+- `ADMIN_PASSWORD`: password of the first `admin` account (8+ characters). On the first start the server creates an empty system with the company and this account.
+- `ANTHROPIC_API_KEY` (optional): turns on the AI features.
+
+It runs in Frankfurt on the Starter plan with a 5 GB disk for the database and photos (about 8 USD a month in total). Every push to `main` redeploys automatically, and the data stays on the disk. The site gets an https address such as `https://mansour-maintenance.onrender.com`, which phones need for the camera and GPS. A custom domain can be added in Render's settings.
+
 ## Configuration
 
 Business rules are stored in the database and edited by an administrator under **Settings**, not in env vars. These include the approval thresholds (Finance > 5,000 SAR, Projects Manager > 25,000 SAR), overrun tolerance, SLA hours per priority, VAT, labour rate, the photo-on-completion rule, attendance geofence and grace period, and scheduler weights. Every change is audited.

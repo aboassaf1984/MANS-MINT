@@ -13,7 +13,7 @@ export const config = {
   // Saudi Arabia has no DST: Asia/Riyadh is a fixed UTC+3.
   timeZone: 'Asia/Riyadh',
   tzOffsetMinutes: 180,
-  publicBaseUrl: env.PUBLIC_BASE_URL || 'http://localhost:3000',
+  publicBaseUrl: env.PUBLIC_BASE_URL || env.RENDER_EXTERNAL_URL || 'http://localhost:3000',
   workers: env.DISABLE_WORKERS !== '1',
   email: {
     transport: env.EMAIL_TRANSPORT || 'log', // log | smtp

@@ -41,19 +41,26 @@ export function freshStart({ dbFile = config.dbFile, uploadDir = config.uploadDi
   // 3. Empty system: reference data, the company and one administrator.
   const db = openDb(dbPath);
   try {
-    seedReference(db);
-    db.tx(() => {
-      const companyId = db.insert('companies', { code: 'MHG', name_ar: 'مجموعة منصور القابضة', name_en: 'Mansour Holding Group', name_ur: 'منصور ہولڈنگ گروپ', source: 'local' });
-      const uid = db.insert('users', {
-        username, full_name: fullName, locale: 'ar', calendar: 'both', company_id: companyId,
-        password_hash: hashPassword(password), created_at: nowIso(),
-      });
-      db.insert('user_roles', { user_id: uid, role_code: 'admin', scope_type: 'all', scope_id: null });
-    });
+    initEmptySystem(db, { username, password, fullName });
   } finally {
     db.close();
   }
   return { backupDir, dbFile: dbPath };
+}
+
+/** Fill an empty database with the reference data, the company and one administrator. */
+export function initEmptySystem(db, { username = 'admin', password, fullName = 'مدير النظام' } = {}) {
+  if (typeof password !== 'string' || password.length < 8) throw new Error('weak_password');
+  if (!/^[A-Za-z0-9._-]{2,60}$/.test(username)) throw new Error('bad_username');
+  seedReference(db);
+  db.tx(() => {
+    const companyId = db.insert('companies', { code: 'MHG', name_ar: 'مجموعة منصور القابضة', name_en: 'Mansour Holding Group', name_ur: 'منصور ہولڈنگ گروپ', source: 'local' });
+    const uid = db.insert('users', {
+      username, full_name: fullName, locale: 'ar', calendar: 'both', company_id: companyId,
+      password_hash: hashPassword(password), created_at: nowIso(),
+    });
+    db.insert('user_roles', { user_id: uid, role_code: 'admin', scope_type: 'all', scope_id: null });
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
