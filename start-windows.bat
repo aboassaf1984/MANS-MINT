@@ -10,6 +10,14 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+rem Stop an older copy of this system that is still running on port 3000 (only Node.js processes).
+for /f "tokens=5" %%p in ('netstat -ano ^| findstr /c:":3000 "') do (
+  tasklist /fi "PID eq %%p" /nh 2>nul | findstr /i "node.exe" >nul && (
+    echo Stopping the old copy of the system...
+    taskkill /f /pid %%p >nul 2>nul
+  )
+)
+timeout /t 1 /nobreak >nul
 if not exist "node_modules\@anthropic-ai\sdk" (
   echo Installing libraries...
   call npm install
