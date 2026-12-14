@@ -178,7 +178,9 @@
   "city": "شہر",
   "branch_ids": "سائٹس",
   "base_branch_id": "ٹیم کا مرکز",
-  "shifts": "اوقاتِ کار"
+  "shifts": "اوقاتِ کار",
+  "current_password": "موجودہ پاس ورڈ",
+  "new_password": "نیا پاس ورڈ"
  },
  "req": {
   "new": "نئی درخواست",
@@ -319,7 +321,8 @@
  "audit_action": {
   "auth": {
    "login": "سائن ان",
-   "logout_all": "ہر جگہ سے سائن آؤٹ"
+   "logout_all": "ہر جگہ سے سائن آؤٹ",
+   "password_change": "پاس ورڈ تبدیل"
   },
   "request": {
    "create": "درخواست بنائی گئی",
@@ -922,7 +925,11 @@
   "notify_whatsapp": "واٹس ایپ",
   "offline": "آف لائن قطار",
   "logout_all": "تمام آلات سے سائن آؤٹ",
-  "logout": "سائن آؤٹ"
+  "logout": "سائن آؤٹ",
+  "change_password": "پاس ورڈ تبدیل کریں",
+  "confirm_password": "نیا پاس ورڈ دوبارہ",
+  "password_hint": "کم از کم 8 حروف",
+  "password_changed": "پاس ورڈ تبدیل ہو گیا۔ آپ کے دوسرے آلات سے لاگ آؤٹ کر دیا گیا۔"
  },
  "notify": {
   "request_submitted": {
@@ -1054,7 +1061,10 @@
   "ai_unavailable": "AI سروس تک رسائی نہ ہو سکی",
   "ai_refused": "AI نے یہ درخواست رد کر دی",
   "ai_incomplete": "AI جواب نامکمل، دوبارہ کوشش کریں",
-  "ai_bad_output": "AI کا غیر متوقع جواب، دوبارہ کوشش کریں"
+  "ai_bad_output": "AI کا غیر متوقع جواب، دوبارہ کوشش کریں",
+  "wrong_current_password": "موجودہ پاس ورڈ غلط ہے",
+  "same_password": "نیا پاس ورڈ موجودہ جیسا ہے",
+  "passwords_differ": "نئے پاس ورڈ آپس میں نہیں ملتے"
  },
  "team": {
   "title": "براہِ راست ٹیم بورڈ",

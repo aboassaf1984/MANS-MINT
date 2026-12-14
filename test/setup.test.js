@@ -77,3 +77,20 @@ test('clean start backs up the old data and leaves only the company and one admi
   assert.equal(db.get(`SELECT role_code FROM user_roles`).role_code, 'admin');
   db.close();
 });
+
+test('any user can change their own password; other devices are signed out', async () => {
+  const login = (pw) => fetch(`${app.base}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: 'tech.saeed', password: pw }) }).then(async (r) => ({ status: r.status, body: await r.json() }));
+  const other = (await login('Passw0rd!')).body.token; // e.g. a phone
+  const me = (await login('Passw0rd!')).body.token;
+  const change = (tok, body) => fetch(`${app.base}/api/auth/change-password`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${tok}` }, body: JSON.stringify(body) }).then(async (r) => ({ status: r.status, body: await r.json() }));
+
+  assert.equal((await change(me, { current_password: 'wrong', new_password: 'NewSecret1' })).body.error, 'errors.wrong_current_password');
+  assert.equal((await change(me, { current_password: 'Passw0rd!', new_password: 'short' })).body.error, 'errors.weak_password');
+  const ok = await change(me, { current_password: 'Passw0rd!', new_password: 'NewSecret1' });
+  assert.equal(ok.status, 200);
+  const meStatus = (tok) => fetch(`${app.base}/api/me`, { headers: { authorization: `Bearer ${tok}` } }).then((r) => r.status);
+  assert.equal(await meStatus(ok.body.token), 200, 'this device keeps working with the new token');
+  assert.equal(await meStatus(other), 401, 'other devices are signed out');
+  assert.equal((await login('Passw0rd!')).status, 401);
+  assert.equal((await login('NewSecret1')).status, 200);
+});

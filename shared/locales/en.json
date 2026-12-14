@@ -178,7 +178,9 @@
   "city": "City",
   "branch_ids": "Sites",
   "base_branch_id": "Team base",
-  "shifts": "Working hours"
+  "shifts": "Working hours",
+  "current_password": "Current password",
+  "new_password": "New password"
  },
  "req": {
   "new": "New request",
@@ -319,7 +321,8 @@
  "audit_action": {
   "auth": {
    "login": "Signed in",
-   "logout_all": "Signed out everywhere"
+   "logout_all": "Signed out everywhere",
+   "password_change": "Password changed"
   },
   "request": {
    "create": "Request created",
@@ -922,7 +925,11 @@
   "notify_whatsapp": "WhatsApp",
   "offline": "Offline queue",
   "logout_all": "Sign out on all devices",
-  "logout": "Sign out"
+  "logout": "Sign out",
+  "change_password": "Change password",
+  "confirm_password": "Confirm new password",
+  "password_hint": "At least 8 characters",
+  "password_changed": "Password changed. Your other devices were signed out."
  },
  "notify": {
   "request_submitted": {
@@ -1054,7 +1061,10 @@
   "ai_unavailable": "Could not reach the AI service",
   "ai_refused": "The AI declined this request",
   "ai_incomplete": "AI answer was incomplete, try again",
-  "ai_bad_output": "Unexpected AI answer, try again"
+  "ai_bad_output": "Unexpected AI answer, try again",
+  "wrong_current_password": "The current password is wrong",
+  "same_password": "The new password is the same as the current one",
+  "passwords_differ": "The new passwords do not match"
  },
  "team": {
   "title": "Live team board",

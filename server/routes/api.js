@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { Router, badRequest, unauthorized, forbidden, str, int } from '../lib/http.js';
-import { verifyPassword, issueToken, checkLoginRate, recordLoginFailure, clearLoginFailures } from '../lib/auth.js';
+import { hashPassword, verifyPassword, issueToken, checkLoginRate, recordLoginFailure, clearLoginFailures } from '../lib/auth.js';
 import { audit } from '../lib/audit.js';
 import { has, can } from '../lib/rbac.js';
 import { verifySignature } from '../lib/events.js';
@@ -49,6 +49,27 @@ export function buildRouter() {
       audit(ctx.db, ctx, 'auth.logout_all', 'user', ctx.user.id);
     });
     return { ok: true };
+  });
+  r.post('/api/auth/change-password', (ctx) => {
+    const { db, user, body, ip } = ctx;
+    const current = str(body.current_password, 'current_password', { max: 200 });
+    const next = str(body.new_password, 'new_password', { max: 200 });
+    const key = `pw|${user.id}|${ip}`;
+    if (!checkLoginRate(key)) throw unauthorized('errors.too_many_attempts');
+    const u = db.get('SELECT * FROM users WHERE id = ?', user.id);
+    if (!verifyPassword(current, u.password_hash)) {
+      recordLoginFailure(key);
+      throw badRequest('errors.wrong_current_password', { field: 'current_password' });
+    }
+    clearLoginFailures(key);
+    if (next.length < 8) throw badRequest('errors.weak_password', { field: 'new_password' });
+    if (next === current) throw badRequest('errors.same_password', { field: 'new_password' });
+    // Signs out every other device; this device gets a fresh token.
+    return db.tx(() => {
+      db.run('UPDATE users SET password_hash = ?, token_version = token_version + 1 WHERE id = ?', hashPassword(next), u.id);
+      audit(db, ctx, 'auth.password_change', 'user', u.id);
+      return { token: issueToken(db.get('SELECT * FROM users WHERE id = ?', u.id)) };
+    });
   });
   r.get('/api/me', (ctx) => ({ ...admin.me(ctx), attendance: field.attendanceStatus(ctx.db, ctx.user.id) }));
   r.patch('/api/me', (ctx) => admin.updateProfile(ctx, ctx.body));
