@@ -17,7 +17,7 @@ export function loginView(el, { onLogin }) {
       } catch (ex) { err.textContent = errorMessage(ex); } finally { btn.disabled = false; }
     },
   },
-  h('div.login-brand', h('img.login-logo', { src: '/brand/logo.jpg', alt: t('app.company') }), h('h1', t('app.title')), h('p.muted', t('app.company'))),
+  h('div.login-brand', h('div.login-hero', h('img.login-logo', { src: '/brand/logo-white.svg', alt: t('app.company') })), h('h1', t('app.title')), h('p.muted', t('app.company'))),
   h('label', { for: 'u' }, t('login.username')), h('input', { id: 'u', name: 'username', autocomplete: 'username', required: true, dir: 'ltr' }),
   h('label', { for: 'p' }, t('login.password')), h('input', { id: 'p', name: 'password', type: 'password', autocomplete: 'current-password', required: true, dir: 'ltr' }),
   err,

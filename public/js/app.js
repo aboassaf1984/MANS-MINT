@@ -103,7 +103,7 @@ function shell() {
   } }, ['both', 'gregory', 'islamic-umalqura'].map((v) => h('option', { value: v, selected: v === getCalendar() }, t(`calendar.${v}`))));
   const header = h('header.topbar',
     h('button.icon-btn.menu-btn', { 'aria-label': t('nav.menu'), onclick: () => document.body.classList.toggle('nav-open') }, '☰'),
-    h('a.brand', { href: homeRoute() }, h('img.brand-logo', { src: '/brand/mark.png', alt: t('app.company') }), h('span.brand-text', t('app.title'))),
+    h('a.brand', { href: homeRoute() }, h('img.brand-logo', { src: '/brand/mark.svg', alt: t('app.company') }), h('span.brand-text', t('app.title'))),
     h('div.topbar-actions',
       h('span.net-status', { id: 'net' }),
       langSel, calSel,

@@ -1,7 +1,7 @@
 /* Mobile-first, RTL-aware (logical properties only: inline-start/end instead of left/right). */
 :root {
   /* Mansour Holding identity: charcoal and gold. */
-  --brand: #1e1e1e; --brand-2: #85683c; --brand-weak: #f3ede2; --gold: #b8995f; --gold-light: #d9c39a;
+  --brand: #1e1e1e; --brand-2: #85683c; --brand-weak: #f3ede2; --gold: #aa8959; --gold-light: #d9c39a;
   --ink: #1f1d1a; --muted: #625d55; --line: #e3ddd2; --bg: #f7f5f1; --card: #fff;
   --ok: #1f7a4d; --ok-bg: #e3f4ea; --warn: #9a5b00; --warn-bg: #fff3dc; --bad: #b42318; --bad-bg: #fde8e6; --info: #1d5fa8; --info-bg: #e5eefb;
   --radius: 10px; --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 2px 8px rgb(0 0 0 / .04);
@@ -24,9 +24,10 @@ h4 { font-size: .95rem; color: var(--muted); }
 /* Shell */
 .topbar { position: sticky; inset-block-start: 0; z-index: 20; display: flex; align-items: center; gap: .5rem; padding: .5rem .75rem; background: var(--brand); color: #fff; border-block-end: 2px solid var(--gold); }
 .brand { display: flex; align-items: center; gap: .5rem; color: var(--gold-light); text-decoration: none; font-weight: 700; }
-.brand-logo { block-size: 32px; inline-size: auto; display: block; }
-.login-logo { inline-size: 150px; block-size: 150px; border-radius: 18px; display: block; margin-inline: auto; box-shadow: var(--shadow); }
-.boot-splash img { inline-size: 120px; border-radius: 16px; }
+.brand-logo { block-size: 30px; inline-size: auto; display: block; }
+.login-hero { background: var(--brand); border-radius: 14px; padding: 1.4rem 1.6rem; border-block-end: 3px solid var(--gold); }
+.login-logo { inline-size: 100%; max-inline-size: 300px; block-size: auto; display: block; margin-inline: auto; }
+.boot-splash img { inline-size: 110px; opacity: .9; }
 .brand-mark { display: inline-grid; place-items: center; inline-size: 30px; block-size: 30px; border-radius: 8px; background: #fff; color: var(--brand); font-weight: 800; }
 .brand-mark.big { inline-size: 56px; block-size: 56px; font-size: 1.6rem; border-radius: 14px; background: var(--brand); color: #fff; }
 .topbar-actions { margin-inline-start: auto; display: flex; align-items: center; gap: .4rem; }
