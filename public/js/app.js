@@ -54,6 +54,7 @@ function navItems() {
     can('supplier.view') && ['#/procurement', 'nav.procurement', '📦'],
     ['settings.manage', 'roles.manage', 'users.manage', 'masterdata.manage'].some(can) && ['#/admin', 'nav.admin', '⚙️'],
     can('audit.view') && ['#/audit', 'nav.audit', '🧾'],
+    ['#/profile', 'nav.profile', '👤'],
   ].filter(Boolean);
 }
 

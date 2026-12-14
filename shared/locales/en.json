@@ -17,7 +17,8 @@
   "admin": "Administration",
   "audit": "Audit log",
   "notifications": "Notifications",
-  "team_board": "Team board"
+  "team_board": "Team board",
+  "profile": "My profile & password"
  },
  "common": {
   "close": "Close",

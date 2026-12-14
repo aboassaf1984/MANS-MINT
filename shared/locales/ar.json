@@ -17,7 +17,8 @@
   "admin": "الإدارة",
   "audit": "سجل التدقيق",
   "notifications": "الإشعارات",
-  "team_board": "لوحة الفريق"
+  "team_board": "لوحة الفريق",
+  "profile": "ملفي وكلمة المرور"
  },
  "common": {
   "close": "إغلاق",
