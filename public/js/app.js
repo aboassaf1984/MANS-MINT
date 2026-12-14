@@ -200,7 +200,15 @@ onQueueChange(({ pending: n, rejected }) => {
 });
 setInterval(refreshNotifications, 30000);
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  // When a new version of the app is installed, reload once so the user sees it straight away.
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+  });
+  navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
+}
 
 (async () => {
   await initI18n(localStorage.getItem('mm.locale') || 'ar', localStorage.getItem('mm.calendar') || 'both');

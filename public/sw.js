@@ -1,6 +1,6 @@
 // Service worker: app shell available offline; API calls always go to the network
 // (the app keeps its own cache and offline queue for field work).
-const VERSION = 'mm-v4';
+const VERSION = 'mm-v5';
 const SHELL = [
   '/', '/index.html', '/styles.css', '/manifest.webmanifest', '/brand/logo-white.svg', '/brand/mark.svg', '/brand/favicon.svg', '/brand/icon-192.png',
   '/js/app.js', '/js/i18n.js', '/js/api.js', '/js/dom.js', '/js/state.js', '/js/offline.js',
@@ -11,7 +11,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -23,6 +23,10 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.open(VERSION).then(async (cache) => {
     const key = e.request.mode === 'navigate' ? '/index.html' : e.request;
     const cached = await cache.match(key);
+    // Pages: network first when online, so a new version shows at once; cache only when offline.
+    if (e.request.mode === 'navigate') {
+      return fetch(e.request).then((res) => { if (res.ok) cache.put(key, res.clone()); return res; }).catch(() => cached);
+    }
     const network = fetch(e.request).then((res) => {
       if (res.ok) cache.put(key, res.clone());
       return res;
