@@ -59,6 +59,10 @@ Then, under **Administration**: add the sites (each gets a "General area"; add m
 
 It runs in Frankfurt on the Starter plan with a 5 GB disk for the database and photos (about 8 USD a month in total). Every push to `main` redeploys automatically, and the data stays on the disk. The site gets an https address such as `https://mansour-maintenance.onrender.com`, which phones need for the camera and GPS. A custom domain can be added in Render's settings.
 
+## Forgotten password
+
+On the computer that runs the system, double-click `reset-password-windows.bat` (or `reset-password-mac.command`), or run `NEW_PASSWORD=... node server/db/reset-password.js [username]`. It sets a new password (for `admin` by default), re-activates the account and clears login lockouts. On Render, add the environment variable `RESET_ADMIN_PASSWORD` with the new password, wait for the restart, sign in, then delete the variable.
+
 ## Configuration
 
 Business rules are stored in the database and edited by an administrator under **Settings**, not in env vars. These include the approval thresholds (Finance > 5,000 SAR, Projects Manager > 25,000 SAR), overrun tolerance, SLA hours per priority, VAT, labour rate, the photo-on-completion rule, attendance geofence and grace period, and scheduler weights. Every change is audited.

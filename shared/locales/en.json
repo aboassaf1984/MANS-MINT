@@ -406,7 +406,8 @@
    "role_add": "Role granted",
    "role_remove": "Role removed",
    "profile_update": "Profile updated",
-   "availability": "Availability changed"
+   "availability": "Availability changed",
+   "password_reset": "Password reset on the server"
   },
   "schedule": {
    "apply": "Schedule applied",

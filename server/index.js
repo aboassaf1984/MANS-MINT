@@ -15,6 +15,12 @@ if (!db.get('SELECT 1 FROM roles LIMIT 1')) {
     console.warn('Database is empty. Run `npm run seed` for demo data, or set ADMIN_PASSWORD to start an empty system.');
   }
 }
+if (process.env.RESET_ADMIN_PASSWORD) {
+  // Recovery on a server without a shell: set RESET_ADMIN_PASSWORD, restart, sign in, then remove the variable.
+  const { resetPassword } = await import('./db/reset-password.js');
+  const name = process.env.ADMIN_USERNAME || 'admin';
+  try { resetPassword(db, name, process.env.RESET_ADMIN_PASSWORD); console.warn(`Password of "${name}" was reset from RESET_ADMIN_PASSWORD. Remove that variable now.`); } catch (e) { console.error('RESET_ADMIN_PASSWORD failed:', e.message); }
+}
 const server = http.createServer(createApp(db));
 if (config.workers) startWorkers(db);
 server.listen(config.port, () => console.log(`Maintenance module listening on http://localhost:${config.port}`));

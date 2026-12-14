@@ -406,7 +406,8 @@
    "role_add": "کردار دیا گیا",
    "role_remove": "کردار ہٹایا گیا",
    "profile_update": "پروفائل اپ ڈیٹ",
-   "availability": "دستیابی تبدیل"
+   "availability": "دستیابی تبدیل",
+   "password_reset": "سرور سے پاس ورڈ ری سیٹ"
   },
   "schedule": {
    "apply": "شیڈول نافذ",
