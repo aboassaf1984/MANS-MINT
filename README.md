@@ -8,6 +8,8 @@ Maintenance Management module for Mansour Holding Group (Jeddah). It covers main
 
 ## Run it
 
+Easiest: install Node.js from nodejs.org, then double-click `start-windows.bat` (Windows) or `start-mac.command` (Mac). It creates the demo data on first run and opens the browser.
+
 Requires **Node.js 22.5 or later**. There are no npm dependencies: it uses `node:sqlite`, `node:http` and `node:test`.
 
 ```bash
