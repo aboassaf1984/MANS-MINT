@@ -1,6 +1,6 @@
 import { t, nm, fmtList, has } from '../i18n.js';
 import { get, put, post, del } from '../api.js';
-import { h, card, table, field, select, modal, toast, toastError, formObject, badge, add, fill } from '../dom.js';
+import { h, card, table, field, select, modal, confirmDialog, toast, toastError, formObject, badge, add, fill } from '../dom.js';
 import { state, can } from '../state.js';
 
 const SETTINGS_GROUPS = [
@@ -29,7 +29,7 @@ export async function adminView(el, { rerender }) {
     h('div.tabs', { role: 'tablist' }, tabs.map(([k, label]) => h('button.tab', { role: 'tab', 'aria-selected': String(k === current), onclick: () => { sessionStorage.setItem('mm.admin.tab', k); rerender(); } }, t(label)))),
     body);
   if (current === 'settings') await settingsTab(body);
-  if (current === 'roles') await rolesTab(body);
+  if (current === 'roles') await rolesTab(body, rerender);
   if (current === 'users') await usersTab(body, rerender);
   if (current === 'sites') await sitesTab(body, rerender);
   if (current === 'teams') await teamsTab(body, rerender);
@@ -60,29 +60,75 @@ async function settingsTab(body) {
   add(body, form);
 }
 
-async function rolesTab(body) {
+async function rolesTab(body, rerender) {
   const data = await get('/api/admin/roles');
-  let roleCode = data.roles[0].code;
+  let roleCode = sessionStorage.getItem('mm.admin.role');
+  if (!data.roles.some((r) => r.code === roleCode)) roleCode = data.roles[0].code;
   const holder = h('div');
-  const roleSel = select('role', data.roles.map((r) => ({ value: r.code, label: nm(r.name) })), { value: roleCode, onchange: (e) => { roleCode = e.target.value; draw(); } });
-  add(body, h('p.muted', t('admin.roles_hint')), field(t('admin.role'), roleSel), holder);
+  const roleSel = select('role', data.roles.map((r) => ({ value: r.code, label: nm(r.name) + (r.system ? '' : ` (${t('admin.custom_role')})`) })), { value: roleCode, onchange: (e) => { roleCode = e.target.value; sessionStorage.setItem('mm.admin.role', roleCode); draw(); } });
+  const reopen = (code) => { if (code) sessionStorage.setItem('mm.admin.role', code); rerender(); };
+  add(body,
+    h('div.actions', h('button.btn.btn-primary', { onclick: () => newRoleDialog(data.roles).then((r) => r && reopen(r.code)) }, '+ ', t('admin.new_role'))),
+    h('p.muted', t('admin.roles_hint')),
+    h('ul.mode-help', ['all', 'scope', 'own', 'assigned'].map((m) => h('li', h('b', t(`scope_mode.${m}`)), ' — ', t(`scope_mode_help.${m}`)))),
+    field(t('admin.role'), roleSel), holder);
   function draw() {
     const role = data.roles.find((r) => r.code === roleCode);
     const modules = [...new Set(data.permissions.map((p) => p.module))];
+    const label = (p, m) => (p.modes.length === 1 && m === 'all' ? t('scope_mode.allowed') : t(`scope_mode.${m}`));
+    const head = h('div.card.role-head',
+      h('div', h('h3', nm(role.name)), h('p.muted.small', role.system ? t('admin.builtin_role') : t('admin.custom_role_hint')),
+        h('p.small', h('b', t('admin.role_users', { n: role.users.length })), ' ', role.users.length ? fmtList(role.users.map((u) => u.full_name)) : t('admin.role_no_users'))),
+      h('div.actions.start',
+        h('button.btn.btn-sm', { type: 'button', onclick: () => renameRoleDialog(role).then((ok) => ok && reopen(role.code)) }, '✎ ', t('admin.rename_role')),
+        role.system ? null : h('button.btn.btn-sm.btn-danger', { type: 'button', onclick: async () => {
+          if (role.users.length) { toast(t('errors.role_in_use'), 'error'); return; }
+          if (!(await confirmDialog(t('admin.delete_role'), t('admin.delete_role_confirm', { name: nm(role.name) }), { danger: true }))) return;
+          try { await del(`/api/admin/roles/${role.code}`); sessionStorage.removeItem('mm.admin.role'); toast(t('common.saved'), 'success'); rerender(); } catch (er) { toastError(er); }
+        } }, '🗑 ', t('admin.delete_role'))));
     const form = h('form', { onsubmit: async (e) => {
       e.preventDefault();
       const map = {};
       for (const p of data.permissions) { const v = form.elements[p.code].value; if (v) map[p.code] = v; }
-      try { const updated = await put(`/api/admin/roles/${roleCode}/permissions`, { permissions: map }); role.permissions = updated.permissions; toast(t('common.saved'), 'success'); } catch (er) { toastError(er); }
+      try { const updated = await put(`/api/admin/roles/${roleCode}/permissions`, { permissions: map }); role.permissions = updated.permissions; toast(t('admin.permissions_saved'), 'success'); } catch (er) { toastError(er); }
     } },
-    modules.map((m) => card(t(`perm_module.${m}`), h('div.perm-grid', data.permissions.filter((p) => p.module === m).map((p) =>
-      h('div.perm-row', h('label', { for: `perm-${p.code}` }, t(`perm.${p.code}`), h('small.muted', { dir: 'ltr' }, ` ${p.code}`)),
-        select(p.code, data.scope_modes.map((s) => ({ value: s, label: t(`scope_mode.${s}`) })), { value: role.permissions[p.code] || '', placeholder: t('scope_mode.none') })))))),
-    h('div.actions.sticky', h('button.btn.btn-primary', { type: 'submit' }, t('common.save'))));
-    form.querySelectorAll('select').forEach((s) => { s.id = `perm-${s.name}`; });
-    fill(holder, form);
+    modules.map((m) => card(t(`perm_module.${m}`), h('div.perm-grid', data.permissions.filter((p) => p.module === m).map((p) => {
+      const current = role.permissions[p.code];
+      const sel = select(p.code, p.modes.map((mo) => ({ value: mo, label: label(p, mo) })), { value: p.modes.includes(current) ? current : '', placeholder: t('scope_mode.none') });
+      sel.id = `perm-${p.code}`;
+      return h('div.perm-row', h('label', { for: sel.id }, t(`perm.${p.code}`)), sel);
+    })))),
+    h('div.actions.sticky', h('button.btn.btn-primary', { type: 'submit' }, t('admin.save_permissions'))));
+    fill(holder, head, form);
   }
   draw();
+}
+
+function newRoleDialog(roles) {
+  return modal({
+    title: t('admin.new_role'),
+    body: h('div.form-grid',
+      field(t('fields.name_ar'), h('input', { name: 'name_ar', required: true, placeholder: t('admin.role_example') })),
+      field(t('fields.name_en'), h('input', { name: 'name_en', dir: 'ltr' }), t('admin.optional_copy')),
+      field(t('fields.name_ur'), h('input', { name: 'name_ur' })),
+      field(t('admin.copy_from'), select('copy_from', roles.map((r) => ({ value: r.code, label: nm(r.name) })), { placeholder: t('admin.start_empty') }), t('admin.copy_from_hint'))),
+    actions: [{ label: t('common.add'), primary: true, onClick: async (form) => {
+      const o = formObject(form);
+      return post('/api/admin/roles', { name_ar: o.name_ar, name_en: o.name_en, name_ur: o.name_ur, copy_from: o.copy_from || undefined });
+    } }],
+  });
+}
+
+function renameRoleDialog(role) {
+  const inp = (name, extra = {}) => h('input', { name, value: role[name] ?? '', ...extra });
+  return modal({
+    title: t('admin.rename_role'),
+    body: h('div.form-grid',
+      field(t('fields.name_ar'), inp('name_ar', { required: true })),
+      field(t('fields.name_en'), inp('name_en', { dir: 'ltr' })),
+      field(t('fields.name_ur'), inp('name_ur'))),
+    actions: [{ label: t('common.save'), primary: true, onClick: async (form) => { await put(`/api/admin/roles/${role.code}`, formObject(form)); } }],
+  });
 }
 
 function scopeLabel(r) {
@@ -100,7 +146,11 @@ async function usersTab(body, rerender) {
       { label: t('fields.username'), render: (u) => h('span', { dir: 'ltr' }, u.username) },
       { label: t('fields.full_name'), key: 'full_name' },
       { label: t('admin.roles'), render: (u) => h('div.chips', u.roles.map((r) => h('span.chip', `${roleName(r.role_code)} — ${scopeLabel(r)}`,
-        h('button.chip-x', { 'aria-label': t('common.remove'), onclick: async (e) => { e.stopPropagation(); try { await del(`/api/admin/users/${u.id}/roles/${r.id}`); rerender(); } catch (er) { toastError(er); } } }, '×'))),
+        h('button.chip-x', { 'aria-label': t('common.remove'), onclick: async (e) => {
+        e.stopPropagation();
+        if (!(await confirmDialog(t('admin.remove_role'), t('admin.remove_role_confirm', { role: roleName(r.role_code), name: u.full_name }), { danger: true }))) return;
+        try { await del(`/api/admin/users/${u.id}/roles/${r.id}`); rerender(); } catch (er) { toastError(er); }
+      } }, '×'))),
       h('button.btn.btn-sm', { onclick: (e) => { e.stopPropagation(); roleDialog(u, roles.roles).then((ok) => ok && rerender()); } }, '+')) },
       { label: t('fields.status'), render: (u) => badge('active', u.active ? 'yes' : 'no') },
     ], users, { onRow: (u) => userDialog(u).then((ok) => ok && rerender()) }));

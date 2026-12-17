@@ -81,3 +81,53 @@ test('audit log is only for auditors', async () => {
   const r = await app.call('admin', 'GET', '/api/admin/audit?entity_type=request');
   assert.ok(r.body.items.length > 0);
 });
+
+test('custom roles: create from a copy, rename, permissions limited to sensible options, delete only when unused', async () => {
+  const created = await app.call('admin', 'POST', '/api/admin/roles', { name_ar: 'مدير الصيانة', copy_from: 'team_leader' });
+  assert.equal(created.status, 201);
+  const code = created.body.code;
+  assert.match(code, /^custom_\d+$/);
+  assert.equal(created.body.system, 0);
+  assert.equal(created.body.permissions['wo.assign'], 'scope', 'copied from team leader');
+  assert.equal((await app.call('admin', 'POST', '/api/admin/roles', { name_ar: 'مدير الصيانة' })).status, 409, 'duplicate name');
+
+  // "own" makes no sense for creating requests: refused when saving.
+  const bad = await app.call('admin', 'PUT', `/api/admin/roles/${code}/permissions`, { permissions: { 'request.create': 'own' } });
+  assert.equal(bad.status, 400);
+  assert.equal(bad.body.error, 'errors.mode_not_allowed');
+  const ok = await app.call('admin', 'PUT', `/api/admin/roles/${code}/permissions`, { permissions: { 'wo.view': 'all', 'wo.assign': 'all', 'dashboard.view': 'all' } });
+  assert.equal(ok.status, 200);
+  assert.deepEqual(ok.body.permissions, { 'wo.view': 'all', 'wo.assign': 'all', 'dashboard.view': 'all' });
+
+  const renamed = await app.call('admin', 'PUT', `/api/admin/roles/${code}`, { name_ar: 'مدير الصيانة العام', name_en: 'Head of maintenance' });
+  assert.equal(renamed.body.name_en, 'Head of maintenance');
+
+  // Give it to a user: the user sees all work orders at once.
+  const uid = app.ids.u['req.tahlia'];
+  const added = await app.call('admin', 'POST', `/api/admin/users/${uid}/roles`, { role_code: code, scope_type: 'all' });
+  assert.equal(added.status, 200);
+  const me = await app.call('req.tahlia', 'GET', '/api/me');
+  assert.ok(me.body.permissions['wo.assign']);
+  assert.equal(me.body.roles.find((r) => r.role_code === code).role_name.en, 'Head of maintenance');
+  assert.equal((await app.call('admin', 'DELETE', `/api/admin/roles/${code}`)).status, 409, 'in use');
+  await app.call('admin', 'DELETE', `/api/admin/users/${uid}/roles/${added.body.id}`);
+  assert.equal((await app.call('admin', 'DELETE', `/api/admin/roles/${code}`)).status, 200);
+  assert.equal((await app.call('admin', 'DELETE', '/api/admin/roles/requester')).status, 409, 'built-in roles stay');
+  assert.equal((await app.call('tl.hvac', 'POST', '/api/admin/roles', { name_ar: 'x' })).status, 403);
+});
+
+test('a nonsensical grant already stored in the database is ignored', async () => {
+  // e.g. "own" on request.create would have allowed creating requests for any branch.
+  app.db.run("INSERT INTO roles (code, name_ar, name_en, system) VALUES ('legacy_bad', 'قديم', 'Legacy', 0)");
+  app.db.run("INSERT INTO role_permissions (role_code, permission_code, scope_mode) VALUES ('legacy_bad', 'request.create', 'own')");
+  app.db.run("INSERT INTO user_roles (user_id, role_code, scope_type, scope_id) VALUES (?, 'legacy_bad', 'all', NULL)", app.ids.u['tech.saeed']);
+  const r = await app.call('tech.saeed', 'POST', '/api/requests', { branch_id: app.ids.b.redsea, asset_id: app.ids.a['redsea.ac1'], category_code: 'hvac', priority: 'low', title: 'x', description: 'y' });
+  assert.equal(r.status, 403);
+});
+
+test('profile shows role and scope names, not numbers', async () => {
+  const me = await app.call('req.redsea', 'GET', '/api/me');
+  const r = me.body.roles[0];
+  assert.equal(r.role_name.en, 'Requester');
+  assert.equal(r.scope_name.en, 'Red Sea Mall Store');
+});

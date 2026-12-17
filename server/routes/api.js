@@ -193,6 +193,9 @@ export function buildRouter() {
   r.get('/api/admin/settings', (ctx) => admin.readSettings(ctx));
   r.put('/api/admin/settings', (ctx) => admin.updateSettings(ctx, ctx.body));
   r.get('/api/admin/roles', (ctx) => admin.listRoles(ctx));
+  r.post('/api/admin/roles', (ctx) => { ctx.status = 201; return admin.createRole(ctx, ctx.body); });
+  r.put('/api/admin/roles/:code', (ctx) => admin.renameRole(ctx, ctx.params.code, ctx.body));
+  r.delete('/api/admin/roles/:code', (ctx) => admin.deleteRole(ctx, ctx.params.code));
   r.put('/api/admin/roles/:code/permissions', (ctx) => admin.setRolePermissions(ctx, ctx.params.code, ctx.body));
   r.get('/api/admin/users', (ctx) => admin.listUsers(ctx));
   r.post('/api/admin/users', (ctx) => admin.saveUser(ctx, null, ctx.body));

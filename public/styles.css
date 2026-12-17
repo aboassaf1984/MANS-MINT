@@ -290,3 +290,8 @@ legend { padding-inline: .25rem; font-weight: 600; font-size: .9rem; }
 .ai-btn { border-color: var(--gold); color: var(--brand-2); font-weight: 600; }
 .urgency-now { background: var(--bad); color: #fff; } .urgency-today { background: var(--warn-bg); color: var(--warn); }
 .urgency-this_week { background: var(--info-bg); color: var(--info); } .urgency-can_wait { background: #eef1ef; color: var(--muted); }
+
+.mode-help { margin: 0 0 .75rem; padding-inline-start: 1.1rem; font-size: .85rem; color: var(--muted); }
+.mode-help li { margin-block: .15rem; }
+.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; align-items: flex-start; margin-block-end: .75rem; }
+.role-head h3 { margin: 0 0 .2rem; }

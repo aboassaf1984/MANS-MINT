@@ -6,6 +6,7 @@ import { hashPassword } from '../lib/auth.js';
 import { nowIso, isHM } from '../lib/time.js';
 import { toHalalas, toSar } from '../lib/money.js';
 import { mustGet, names } from './common.js';
+import { PERMISSION_MODES, modeAllowed } from '../db/rbac-defaults.js';
 
 const SCOPE_MODES = ['all', 'scope', 'own', 'assigned'];
 const SCOPE_TYPES = ['all', 'company', 'branch', 'team'];
@@ -45,10 +46,13 @@ export function updateSettings(ctx, body) {
 export function listRoles(ctx) {
   const { db, user } = ctx;
   authorize(user, 'roles.manage');
-  const perms = db.all('SELECT * FROM permissions ORDER BY module, code');
-  const roles = db.all('SELECT * FROM roles ORDER BY rowid').map((r) => ({
+  const perms = db.all('SELECT * FROM permissions ORDER BY module, code')
+    .map((p) => ({ ...p, modes: PERMISSION_MODES[p.code] || SCOPE_MODES }));
+  const roles = db.all('SELECT * FROM roles ORDER BY system DESC, rowid').map((r) => ({
     ...r, name: names(r),
     permissions: Object.fromEntries(db.all('SELECT permission_code, scope_mode FROM role_permissions WHERE role_code = ?', r.code).map((p) => [p.permission_code, p.scope_mode])),
+    users: db.all(`SELECT DISTINCT u.id, u.full_name, u.active FROM user_roles ur JOIN users u ON u.id = ur.user_id
+        WHERE ur.role_code = ? ORDER BY u.full_name`, r.code),
   }));
   return { permissions: perms, roles, scope_modes: SCOPE_MODES };
 }
@@ -64,6 +68,7 @@ export function setRolePermissions(ctx, roleCode, body) {
   for (const [p, m] of Object.entries(map)) {
     if (!known.has(p)) throw badRequest('errors.invalid_value', { field: p });
     oneOf(m, p, SCOPE_MODES);
+    if (!modeAllowed(p, m)) throw badRequest('errors.mode_not_allowed', { field: p });
   }
   // Safety: an admin must not remove their own ability to manage roles.
   if (roleCode === 'admin' && map['roles.manage'] !== 'all') throw conflict('errors.cannot_remove_admin_roles');
@@ -74,6 +79,61 @@ export function setRolePermissions(ctx, roleCode, body) {
     audit(db, ctx, 'role.permissions_update', 'role', roleCode, before, map);
     return listRoles(ctx).roles.find((r) => r.code === roleCode);
   });
+}
+
+/** New role: body = { name_ar, name_en?, name_ur?, copy_from? } (copy_from = a role whose permissions to start from). */
+export function createRole(ctx, body = {}) {
+  const { db, user } = ctx;
+  authorize(user, 'roles.manage');
+  const row = roleNames(body);
+  const from = body.copy_from ? mustGet(db, 'SELECT code FROM roles WHERE code = ?', body.copy_from).code : null;
+  return db.tx(() => {
+    if (db.get('SELECT 1 FROM roles WHERE name_ar = ? OR name_en = ?', row.name_ar, row.name_en)) throw conflict('errors.duplicate_name', { field: 'name_ar' });
+    let n = db.get("SELECT COUNT(*) AS n FROM roles WHERE system = 0").n + 1;
+    while (db.get('SELECT 1 FROM roles WHERE code = ?', `custom_${n}`)) n++;
+    const code = `custom_${n}`;
+    db.insert('roles', { code, ...row, system: 0 });
+    if (from) {
+      for (const g of db.all('SELECT permission_code, scope_mode FROM role_permissions WHERE role_code = ?', from)) {
+        db.insert('role_permissions', { role_code: code, permission_code: g.permission_code, scope_mode: g.scope_mode });
+      }
+    }
+    audit(db, ctx, 'role.create', 'role', code, null, { ...row, copy_from: from });
+    return listRoles(ctx).roles.find((r) => r.code === code);
+  });
+}
+
+export function renameRole(ctx, code, body = {}) {
+  const { db, user } = ctx;
+  authorize(user, 'roles.manage');
+  const before = mustGet(db, 'SELECT * FROM roles WHERE code = ?', code);
+  const row = roleNames(body);
+  return db.tx(() => {
+    if (db.get('SELECT 1 FROM roles WHERE (name_ar = ? OR name_en = ?) AND code <> ?', row.name_ar, row.name_en, code)) throw conflict('errors.duplicate_name', { field: 'name_ar' });
+    db.run('UPDATE roles SET name_ar = ?, name_en = ?, name_ur = ? WHERE code = ?', row.name_ar, row.name_en, row.name_ur, code);
+    audit(db, ctx, 'role.rename', 'role', code, before, row);
+    return listRoles(ctx).roles.find((r) => r.code === code);
+  });
+}
+
+/** Only roles created by the organisation, and only when no user holds them. */
+export function deleteRole(ctx, code) {
+  const { db, user } = ctx;
+  authorize(user, 'roles.manage');
+  const role = mustGet(db, 'SELECT * FROM roles WHERE code = ?', code);
+  if (role.system) throw conflict('errors.role_builtin');
+  if (db.get('SELECT 1 FROM user_roles WHERE role_code = ?', code)) throw conflict('errors.role_in_use');
+  return db.tx(() => {
+    db.run('DELETE FROM role_permissions WHERE role_code = ?', code);
+    db.run('DELETE FROM roles WHERE code = ?', code);
+    audit(db, ctx, 'role.delete', 'role', code, role, null);
+    return { ok: true };
+  });
+}
+
+function roleNames(body) {
+  const name_ar = str(body.name_ar, 'name_ar', { max: 100 });
+  return { name_ar, name_en: str(body.name_en || name_ar, 'name_en', { max: 100 }), name_ur: str(body.name_ur, 'name_ur', { optional: true, max: 100 }) || null };
 }
 
 // ───────────── Users ─────────────
@@ -207,10 +267,17 @@ export function me(ctx) {
     ...prefs,
     id: p.id, username: p.username, full_name: p.full_name, email: p.email, whatsapp: p.whatsapp,
     locale: p.locale, calendar: p.calendar, home_branch_id: p.home_branch_id,
-    roles: p.roles, teams: p.memberTeams,
+    roles: p.roles.map((r) => ({ ...r, role_name: names(db.get('SELECT * FROM roles WHERE code = ?', r.role_code) || { name_ar: r.role_code, name_en: r.role_code }), scope_name: scopeName(db, r) })),
+    teams: p.memberTeams,
     permissions: Object.fromEntries([...p.perms].map((perm) => [perm, [...new Set(p.grants.filter((g) => g.permission_code === perm).map((g) => g.scope_mode))]])),
     is_technician: p.roles.some((r) => r.role_code === 'technician'),
   };
+}
+
+function scopeName(db, r) {
+  const table = { company: 'companies', branch: 'branches', team: 'teams' }[r.scope_type];
+  const row = table && db.get(`SELECT name_ar, name_en, name_ur FROM ${table} WHERE id = ?`, r.scope_id);
+  return row ? names(row) : null;
 }
 
 export function updateProfile(ctx, body = {}) {

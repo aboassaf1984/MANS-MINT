@@ -1,4 +1,5 @@
 import { forbidden } from './http.js';
+import { modeAllowed } from '../db/rbac-defaults.js';
 
 /**
  * Scope-based authorization.
@@ -19,7 +20,8 @@ export function loadPrincipal(db, userId) {
       token_version, active FROM users WHERE id = ?`, userId);
   if (!user || !user.active) return null;
   const grants = db.all(`SELECT ur.role_code, ur.scope_type, ur.scope_id, rp.permission_code, rp.scope_mode
-      FROM user_roles ur JOIN role_permissions rp ON rp.role_code = ur.role_code WHERE ur.user_id = ?`, userId);
+      FROM user_roles ur JOIN role_permissions rp ON rp.role_code = ur.role_code WHERE ur.user_id = ?`, userId)
+    .filter((g) => modeAllowed(g.permission_code, g.scope_mode));
   const roles = db.all('SELECT role_code, scope_type, scope_id FROM user_roles WHERE user_id = ?', userId);
   // Branches served by each team in scope (team scope also covers team branches for branch-level data, e.g. assets).
   const teamIds = [...new Set(roles.filter((r) => r.scope_type === 'team').map((r) => r.scope_id))];

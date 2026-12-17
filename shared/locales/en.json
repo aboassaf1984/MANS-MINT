@@ -398,7 +398,10 @@
    "update": "Settings changed"
   },
   "role": {
-   "permissions_update": "Role permissions changed"
+   "permissions_update": "Role permissions changed",
+   "create": "Role created",
+   "rename": "Role renamed",
+   "delete": "Role deleted"
   },
   "user": {
    "create": "User created",
@@ -646,7 +649,7 @@
   "roles": "Roles & permissions",
   "users": "Users",
   "sites": "Sites & branches",
-  "roles_hint": "For each permission choose how far it reaches: everything, the scope given on the user's role (company / branch / team), only own records, or only assigned tasks. Enforced by the server on every request.",
+  "roles_hint": "A role is a set of permissions you give to users. Pick a role, choose how far each permission reaches, then press \"Save permissions\". The scope (company / branch / team) is set per user when you give them the role under Users.",
   "role": "Role",
   "new_user": "New user",
   "password_keep": "Leave empty to keep the current password",
@@ -698,7 +701,24 @@
   "shifts": "Working hours (technicians)",
   "shifts_hint": "Technicians only. A technician is only scheduled in these hours. Leave empty for other users.",
   "preset_day_shift": "Day shift: Sun–Thu 07:30–16:30",
-  "preset_night_shift": "Night shift: Sat–Thu 22:00–07:00"
+  "preset_night_shift": "Night shift: Sat–Thu 22:00–07:00",
+  "new_role": "New role",
+  "custom_role": "custom",
+  "builtin_role": "Built-in role: you can change its permissions and name, but not delete it.",
+  "custom_role_hint": "A role you created: you can edit it, or delete it when no user has it.",
+  "role_users": "Users with this role ({n}):",
+  "role_no_users": "none yet",
+  "rename_role": "Rename",
+  "delete_role": "Delete role",
+  "delete_role_confirm": "Delete the role \"{name}\"?",
+  "save_permissions": "Save permissions",
+  "permissions_saved": "Permissions saved. They apply at once; users see the new menu when they reload the page.",
+  "role_example": "e.g. Maintenance manager",
+  "copy_from": "Start from an existing role",
+  "copy_from_hint": "Its permissions are copied; then adjust them",
+  "start_empty": "No permissions",
+  "remove_role": "Remove role",
+  "remove_role_confirm": "Remove the role \"{role}\" from {name}?"
  },
  "settings_group": {
   "approval": "Approvals",
@@ -866,11 +886,12 @@
   }
  },
  "scope_mode": {
-  "all": "Everything",
-  "scope": "Within role scope",
-  "own": "Own records only",
-  "assigned": "Assigned to them only",
-  "none": "— Not allowed —"
+  "all": "All – the whole company",
+  "scope": "Within their scope",
+  "own": "Only their own",
+  "assigned": "Only assigned to them",
+  "none": "— Not allowed —",
+  "allowed": "Allowed"
  },
  "scope_type": {
   "all": "All",
@@ -1066,7 +1087,11 @@
   "ai_bad_output": "Unexpected AI answer, try again",
   "wrong_current_password": "The current password is wrong",
   "same_password": "The new password is the same as the current one",
-  "passwords_differ": "The new passwords do not match"
+  "passwords_differ": "The new passwords do not match",
+  "mode_not_allowed": "That option does not apply to this permission",
+  "duplicate_name": "Something with that name already exists",
+  "role_builtin": "Built-in roles cannot be deleted",
+  "role_in_use": "The role is given to users. Remove it from them first."
  },
  "team": {
   "title": "Live team board",
@@ -1145,5 +1170,11 @@
   "floor": "Floor",
   "room": "Room",
   "zone": "Zone"
+ },
+ "scope_mode_help": {
+  "all": "every branch and team.",
+  "scope": "only the branch, team or company set on the user's role.",
+  "own": "only requests they raised themselves.",
+  "assigned": "only jobs assigned to them (technicians)."
  }
 }

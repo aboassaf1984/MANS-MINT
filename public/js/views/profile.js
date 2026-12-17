@@ -8,7 +8,7 @@ import { pendingCount, flush } from '../offline.js';
 export async function profileView(el) {
   const me = state.me;
   const pending = await pendingCount();
-  const roleLine = (r) => `${t(`role.${r.role_code}`)} — ${t(`scope_type.${r.scope_type}`)}${r.scope_id ? ` #${r.scope_id}` : ''}`;
+  const roleLine = (r) => `${nm(r.role_name) || r.role_code} — ${t(`scope_type.${r.scope_type}`)}${r.scope_name ? `: ${nm(r.scope_name)}` : ''}`;
   const toggle = (key, label) => h('label.check', h('input', { type: 'checkbox', checked: me[key] !== 0 && me[key] !== false, onchange: async (e) => {
     try { await patch('/api/me', { [key]: e.target.checked }); toast(t('common.saved'), 'success'); } catch (er) { toastError(er); }
   } }), label);

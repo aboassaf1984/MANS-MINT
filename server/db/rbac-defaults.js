@@ -12,6 +12,38 @@ export const PERMISSIONS = {
   admin: ['settings.manage', 'roles.manage', 'users.manage', 'masterdata.manage', 'audit.view', 'integration.view'],
 };
 
+// Which scope modes make sense for each permission. Anything else is refused when saving and ignored
+// at runtime (e.g. "own" on request.create would let a user create requests for any branch).
+const GLOBAL = ['all'];
+export const PERMISSION_MODES = {
+  'request.create': ['all', 'scope'],
+  'request.view': ['all', 'scope', 'own'],
+  'request.cancel': ['all', 'scope', 'own'],
+  'request.approve_team': ['all', 'scope'],
+  'request.approve_finance': ['all', 'scope'],
+  'request.approve_pm': ['all', 'scope'],
+  'wo.view': ['all', 'scope', 'own', 'assigned'],
+  'wo.assign': ['all', 'scope'],
+  'wo.add_material': ['all', 'scope', 'assigned'],
+  'wo.manage_costs': ['all', 'scope'],
+  'wo.approve_completion': ['all', 'scope'],
+  'wo.approve_overrun': ['all', 'scope'],
+  'wo.confirm': ['all', 'scope', 'own'],
+  'wo.cancel': ['all', 'scope'],
+  'schedule.run': ['all', 'scope'],
+  'task.update': ['all', 'scope', 'assigned'],
+  'attendance.record': GLOBAL,
+  'attendance.view': ['all', 'scope'],
+  'asset.view': ['all', 'scope'],
+  'asset.manage': ['all', 'scope'],
+  'dashboard.view': ['all', 'scope'],
+  'supplier.view': GLOBAL, 'supplier.manage': GLOBAL, 'quotation.view': GLOBAL, 'quotation.manage': GLOBAL,
+  'material_order.manage': GLOBAL,
+  'settings.manage': GLOBAL, 'roles.manage': GLOBAL, 'users.manage': GLOBAL, 'masterdata.manage': GLOBAL,
+  'audit.view': GLOBAL, 'integration.view': GLOBAL,
+};
+export const modeAllowed = (perm, mode) => (PERMISSION_MODES[perm] || ['all', 'scope', 'own', 'assigned']).includes(mode);
+
 export const ROLES = [
   { code: 'requester', name_ar: 'مقدم طلب', name_en: 'Requester', name_ur: 'درخواست گزار' },
   { code: 'team_leader', name_ar: 'قائد فريق', name_en: 'Team Leader', name_ur: 'ٹیم لیڈر' },
