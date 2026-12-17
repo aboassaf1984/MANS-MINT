@@ -111,4 +111,4 @@ Examples of edits:
 
 ## Source package
 
-The drawings used here are **MHG-PMD-HAI R6 "Ivory Salon"** (24/11/2026). Geometry follows that package. Colours and finishes follow identity ID-04 (FN-01 off-white #F2EDE2, FN-02 emerald #123D34, FN-03 champagne gold #B39558) as given in the R7.1 brief. The Projects Manager confirmed that the R6 geometry stands for R7.1.
+The drawings used here are **MHG-PMD-HAI R6 "Ivory Salon"** (24/11/2026). Geometry follows that package. Colours and finishes follow identity ID-04 (FN-01 off-white #F2EDE2, FN-02 emerald #123D34, FN-03 champagne gold #B39558) as given in the R7.1 brief. If the R7.1 ID-04 package changes any dimension, update `config.yaml`.
