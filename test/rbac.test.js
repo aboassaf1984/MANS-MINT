@@ -83,13 +83,13 @@ test('audit log is only for auditors', async () => {
 });
 
 test('custom roles: create from a copy, rename, permissions limited to sensible options, delete only when unused', async () => {
-  const created = await app.call('admin', 'POST', '/api/admin/roles', { name_ar: 'مدير الصيانة', copy_from: 'team_leader' });
+  const created = await app.call('admin', 'POST', '/api/admin/roles', { name_ar: 'مشرف الفروع', copy_from: 'team_leader' });
   assert.equal(created.status, 201);
   const code = created.body.code;
   assert.match(code, /^custom_\d+$/);
   assert.equal(created.body.system, 0);
   assert.equal(created.body.permissions['wo.assign'], 'scope', 'copied from team leader');
-  assert.equal((await app.call('admin', 'POST', '/api/admin/roles', { name_ar: 'مدير الصيانة' })).status, 409, 'duplicate name');
+  assert.equal((await app.call('admin', 'POST', '/api/admin/roles', { name_ar: 'مشرف الفروع' })).status, 409, 'duplicate name');
 
   // "own" makes no sense for creating requests: refused when saving.
   const bad = await app.call('admin', 'PUT', `/api/admin/roles/${code}/permissions`, { permissions: { 'request.create': 'own' } });
@@ -99,8 +99,8 @@ test('custom roles: create from a copy, rename, permissions limited to sensible 
   assert.equal(ok.status, 200);
   assert.deepEqual(ok.body.permissions, { 'wo.view': 'all', 'wo.assign': 'all', 'dashboard.view': 'all' });
 
-  const renamed = await app.call('admin', 'PUT', `/api/admin/roles/${code}`, { name_ar: 'مدير الصيانة العام', name_en: 'Head of maintenance' });
-  assert.equal(renamed.body.name_en, 'Head of maintenance');
+  const renamed = await app.call('admin', 'PUT', `/api/admin/roles/${code}`, { name_ar: 'مشرف الفروع العام', name_en: 'Head of branches' });
+  assert.equal(renamed.body.name_en, 'Head of branches');
 
   // Give it to a user: the user sees all work orders at once.
   const uid = app.ids.u['req.tahlia'];
@@ -108,7 +108,7 @@ test('custom roles: create from a copy, rename, permissions limited to sensible 
   assert.equal(added.status, 200);
   const me = await app.call('req.tahlia', 'GET', '/api/me');
   assert.ok(me.body.permissions['wo.assign']);
-  assert.equal(me.body.roles.find((r) => r.role_code === code).role_name.en, 'Head of maintenance');
+  assert.equal(me.body.roles.find((r) => r.role_code === code).role_name.en, 'Head of branches');
   assert.equal((await app.call('admin', 'DELETE', `/api/admin/roles/${code}`)).status, 409, 'in use');
   await app.call('admin', 'DELETE', `/api/admin/users/${uid}/roles/${added.body.id}`);
   assert.equal((await app.call('admin', 'DELETE', `/api/admin/roles/${code}`)).status, 200);
@@ -130,4 +130,24 @@ test('profile shows role and scope names, not numbers', async () => {
   const r = me.body.roles[0];
   assert.equal(r.role_name.en, 'Requester');
   assert.equal(r.scope_name.en, 'Red Sea Mall Store');
+});
+
+test('maintenance manager: every team and branch, but no finance approval or administration', async () => {
+  const board = await app.call('mm.manager', 'GET', '/api/team-board');
+  assert.equal(board.status, 200);
+  assert.ok(board.body.technicians.length >= 6, 'sees the technicians of every team');
+
+  const r = await app.call('req.factory', 'POST', '/api/requests', newRequestBody(app.ids, { branch_id: app.ids.b.factory, asset_id: undefined, location_id: app.db.get('SELECT id FROM locations WHERE branch_id = ?', app.ids.b.factory).id, category_code: 'plumbing' }));
+  assert.equal(r.status, 201);
+  const ok = await app.call('mm.manager', 'POST', `/api/requests/${r.body.id}/approve`, { estimated_cost: 300 });
+  assert.equal(ok.status, 200, 'approves requests of any team');
+  const wo = app.db.get('SELECT * FROM work_orders WHERE request_id = ?', r.body.id);
+  const assigned = await app.call('mm.manager', 'POST', `/api/work-orders/${wo.id}/assign`, { technician_id: app.ids.u['tech.saeed'], planned_start: new Date().toISOString() });
+  assert.equal(assigned.status, 200, 'assigns work in any team');
+
+  assert.equal((await app.call('mm.manager', 'GET', '/api/admin/users')).status, 403);
+  assert.equal((await app.call('mm.manager', 'GET', '/api/admin/settings')).status, 403);
+  const me = (await app.call('mm.manager', 'GET', '/api/me')).body;
+  assert.ok(!me.permissions['request.approve_finance'] && !me.permissions['request.approve_pm']);
+  assert.ok(me.permissions['asset.manage'] && me.permissions['schedule.run']);
 });

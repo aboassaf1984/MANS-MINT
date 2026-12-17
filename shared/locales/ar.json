@@ -908,7 +908,8 @@
   "finance": "مالية",
   "projects_manager": "مدير المشاريع",
   "executive": "تنفيذي",
-  "admin": "مسؤول النظام"
+  "admin": "مسؤول النظام",
+  "maintenance_manager": "مدير الصيانة"
  },
  "weekday": {
   "0": "الأحد",

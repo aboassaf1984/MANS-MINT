@@ -27,6 +27,7 @@ Open http://localhost:3000. Every demo user has the password `Passw0rd!`.
 | `admin` | System administrator |
 | `req.redsea`, `req.tahlia`, `req.factory` (Urdu UI) | Requester, own branch |
 | `req.hq` | Requester, whole company |
+| `mm.manager` | Maintenance manager: all teams and branches |
 | `tl.hvac`, `tl.elec`, `tl.general` | Team leaders |
 | `planner` | Planner / dispatcher |
 | `tech.imran`, `tech.bilal`, `tech.yousef`, `tech.rizwan`, `tech.joseph`, `tech.saeed` | Technicians (day and night shifts) |

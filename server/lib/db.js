@@ -9,6 +9,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const MIGRATIONS = [
   { id: 1, name: 'initial schema', sql: () => readFileSync(join(here, '../db/schema.sql'), 'utf8') },
   { id: 2, name: 'field timeline, crews, selfies, availability, AI', sql: () => readFileSync(join(here, '../db/migrations/002_field_team_ai.sql'), 'utf8') },
+  { id: 3, name: 'maintenance manager role', sql: () => readFileSync(join(here, '../db/migrations/003_maintenance_manager.sql'), 'utf8') },
 ];
 
 const norm = (v) => (v === undefined ? null : typeof v === 'boolean' ? (v ? 1 : 0) : v);

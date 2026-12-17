@@ -908,7 +908,8 @@
   "finance": "Finance",
   "projects_manager": "Projects Manager",
   "executive": "Executive",
-  "admin": "System Administrator"
+  "admin": "System Administrator",
+  "maintenance_manager": "Maintenance Manager"
  },
  "weekday": {
   "0": "Sunday",

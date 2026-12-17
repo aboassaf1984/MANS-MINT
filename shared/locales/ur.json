@@ -908,7 +908,8 @@
   "finance": "مالیات",
   "projects_manager": "پروجیکٹس مینیجر",
   "executive": "ایگزیکٹو",
-  "admin": "سسٹم ایڈمنسٹریٹر"
+  "admin": "سسٹم ایڈمنسٹریٹر",
+  "maintenance_manager": "مینٹیننس مینیجر"
  },
  "weekday": {
   "0": "اتوار",

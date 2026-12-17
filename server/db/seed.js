@@ -176,6 +176,7 @@ export async function seedDemo(db, { password = 'Passw0rd!', withActivity = true
     user('tl.hvac', 'خالد الحربي', { whatsapp: '+966500000201' }); role('tl.hvac', 'team_leader', 'team', ids.t.hvac);
     user('tl.elec', 'ماجد القحطاني'); role('tl.elec', 'team_leader', 'team', ids.t.elec);
     user('tl.general', 'Rashid Mahmood', { locale: 'ur' }); role('tl.general', 'team_leader', 'team', ids.t.general);
+    user('mm.manager', 'سامي الغامدي'); role('mm.manager', 'maintenance_manager', 'all');
     user('planner', 'عبدالله الزهراني', { locale: 'ar' }); role('planner', 'planner', 'all');
     user('procurement', 'ريم باعشن', { locale: 'en' }); role('procurement', 'procurement', 'all');
     user('finance', 'تركي المالكي'); role('finance', 'finance', 'all');
@@ -295,7 +296,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else {
     seedReference(db);
     await seedDemo(db);
-    console.log(`Seeded ${config.dbFile}. Demo users (password Passw0rd!): admin, req.redsea, req.tahlia, req.factory, req.hq, tl.hvac, tl.elec, tl.general, planner, procurement, finance, pm, exec, tech.imran, tech.bilal, tech.yousef, tech.rizwan, tech.joseph, tech.saeed`);
+    console.log(`Seeded ${config.dbFile}. Demo users (password Passw0rd!): admin, req.redsea, req.tahlia, req.factory, req.hq, mm.manager, tl.hvac, tl.elec, tl.general, planner, procurement, finance, pm, exec, tech.imran, tech.bilal, tech.yousef, tech.rizwan, tech.joseph, tech.saeed`);
   }
   db.close();
 }

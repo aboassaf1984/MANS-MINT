@@ -46,6 +46,7 @@ export const modeAllowed = (perm, mode) => (PERMISSION_MODES[perm] || ['all', 's
 
 export const ROLES = [
   { code: 'requester', name_ar: 'مقدم طلب', name_en: 'Requester', name_ur: 'درخواست گزار' },
+  { code: 'maintenance_manager', name_ar: 'مدير الصيانة', name_en: 'Maintenance Manager', name_ur: 'مینٹیننس مینیجر' },
   { code: 'team_leader', name_ar: 'قائد فريق', name_en: 'Team Leader', name_ur: 'ٹیم لیڈر' },
   { code: 'planner', name_ar: 'مخطط / موزع', name_en: 'Planner / Dispatcher', name_ur: 'پلانر / ڈسپیچر' },
   { code: 'technician', name_ar: 'فني', name_en: 'Technician', name_ur: 'ٹیکنیشن' },
@@ -61,6 +62,25 @@ export const ROLE_PERMISSIONS = {
   requester: {
     'request.create': 'scope', 'request.view': 'scope', 'request.cancel': 'own',
     'wo.view': 'scope', 'wo.confirm': 'scope', 'asset.view': 'scope',
+  },
+  // Head of maintenance: everything a team leader does, for every team (given with scope "all"),
+  // plus asset management. No finance / projects approvals and no system administration.
+  maintenance_manager: {
+    'request.view': 'scope',
+    'request.approve_team': 'scope',
+    'wo.view': 'scope',
+    'wo.assign': 'scope',
+    'wo.add_material': 'scope',
+    'wo.manage_costs': 'scope',
+    'wo.approve_completion': 'scope',
+    'wo.cancel': 'scope',
+    'schedule.run': 'scope',
+    'attendance.view': 'scope',
+    'asset.view': 'scope',
+    'asset.manage': 'scope',
+    'dashboard.view': 'scope',
+    'supplier.view': 'all',
+    'quotation.view': 'all',
   },
   team_leader: {
     'request.view': 'scope', 'request.approve_team': 'scope',
